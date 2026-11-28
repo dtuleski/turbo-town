@@ -56,6 +56,37 @@ Future<RouterHarness> _launch(
 String _location(RouterHarness h) => h.router.routerDelegate.currentConfiguration.uri.toString();
 
 void main() {
+  testWidgets('Play Again on a challenge loads the next served puzzle', (tester) async {
+    useTallSurface(tester);
+    final first = codeABotContentJson()..['levelNumbers'] = [1];
+    final challengeApi = FakeChallengeApi(dailyChallengeView(first));
+    final api = _Completion().api();
+    final h = await _launch(tester, '/code-a-bot/play?difficulty=medium&challenge=$kTestDay', null, api,
+        challengeApi: challengeApi);
+    for (final i in const [_f, _j, _f, _f, _f]) {
+      await tester.tap(find.byKey(Key('bot-add-${i.name}')));
+      await tester.pump();
+    }
+    await tester.tap(find.byKey(const Key('bot-run')));
+    await tester.pump();
+    await pumpFor(tester, const Duration(milliseconds: 400 * 6 + 100));
+    await tester.tap(find.byKey(const Key('bot-next')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Play Again'), findsOneWidget);
+    final callsBefore = challengeApi.dailyCalls;
+    // The server serves the next of the day's puzzles to the next attempt.
+    challengeApi.challenge = dailyChallengeView(codeABotContentJson()..['levelNumbers'] = [3]);
+    await tester.tap(find.text('Play Again'));
+    await settleStart(tester);
+    expect(challengeApi.dailyCalls, greaterThan(callsBefore));
+    expect(api.calls.where((c) => c == 'startGame:CODE_A_BOT:2:challenge=$kTestDay'), hasLength(2));
+    final BotChallengeArgs key = (
+      args: (difficulty: 'medium', quest: null),
+      challenge: (day: kTestDay, content: challengeApi.challenge!.content as CodeABotContent),
+    );
+    expect(h.container.read(botChallengeControllerProvider(key)).level.levelNumber, 3);
+  });
+
   testWidgets('code-a-bot plays the served level list in order', (tester) async {
     useTallSurface(tester);
     expect(simulate(getLevel('medium', 3), const [_f, _j, _f, _f]).last.reachedGoal, isTrue);
@@ -97,7 +128,7 @@ void main() {
     expect(done.extra, {'correctAnswers': 2, 'totalQuestions': 2});
   });
 
-  testWidgets('sudoku plays the served puzzle and reports its blanks; play again replays it',
+  testWidgets('sudoku plays the served puzzle and reports its blanks; play again reloads the served puzzle',
       (tester) async {
     useTallSurface(tester);
     final view = dailyChallengeView(sudokuContentJson());

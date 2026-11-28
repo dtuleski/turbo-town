@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../api/game_providers.dart';
 import '../../challenge/challenge_card_data.dart';
 import '../../challenge/challenge_launch.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -68,6 +69,19 @@ class _GameSessionFrameState extends ConsumerState<GameSessionFrame> {
       ref.read(gameSessionProvider(widget.args).notifier);
 
   void _playAgain() {
+    // Daily Challenge: each attempt gets the next of the day's puzzles from the server, so a
+    // replay reloads the challenge instead of replaying the grid just played.
+    if (widget.args.challengeDay != null && widget.args.questContext == null) {
+      // Reset the board too: when the next puzzle is the same (Code-a-Bot), the board is reused.
+      widget.onPlayAgain();
+      _session.reset();
+      // The challenge gate above rebuilds the board with the new content when it arrives.
+      ref.invalidate(dailyChallengeProvider);
+      ref.read(dailyChallengeProvider.future).whenComplete(() {
+        if (mounted) _session.start();
+      });
+      return;
+    }
     final replace = widget.replacePlayAgain;
     if (replace != null) {
       replace();
