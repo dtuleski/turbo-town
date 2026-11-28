@@ -1,5 +1,6 @@
 import {
   AppError,
+  variantForAttempt,
   ValidationError,
   addDays,
   challengeDayBounds,
@@ -10,7 +11,7 @@ import {
   generateContent,
   isChallengeDay,
 } from '@memory-game/shared';
-import type { ChallengeDay, Game } from '@memory-game/shared';
+import type { ChallengeContent, ChallengeDay, Game, RotationEntry } from '@memory-game/shared';
 import { ChallengeRepository } from '../repositories/challenge.repository';
 import type { StoredChallenge, StoredScore } from '../repositories/challenge.repository';
 import type { CompleteGameInput } from '../types';
@@ -76,6 +77,23 @@ export class ChallengeService {
     return stored;
   }
 
+  /** The stored challenge as a rotation entry, to regenerate its other variants. */
+  private entryFor(c: StoredChallenge): RotationEntry {
+    const known = eligibleRotation().find((e) => e.gameId === c.gameId);
+    return {
+      gameId: c.gameId,
+      themeId: c.themeId,
+      difficulty: c.difficulty as RotationEntry['difficulty'],
+      settings: { ...c.settings },
+      languageDependent: known?.languageDependent ?? false,
+    };
+  }
+
+  /** Content of a variant; variant 0 is the stored content (FR-DC-11 for the first attempt). */
+  contentFor(c: StoredChallenge, variant: number): ChallengeContent {
+    return variant === 0 ? c.content : generateContent(this.entryFor(c), c.day, variant);
+  }
+
   private async myEntry(day: ChallengeDay, userId: string): Promise<ChallengeMyEntry | null> {
     const score = await this.repo.getScore(day, userId);
     return score ? this.entryOf(score) : null;
@@ -86,23 +104,34 @@ export class ChallengeService {
     return { bestScore: score.bestScore, rank: ahead + 1, achievedAt: score.achievedAt };
   }
 
+  /**
+   * Today's challenge with the puzzle of the user's next attempt: attempt n plays variant
+   * (n - 1) mod CHALLENGE_VARIANTS, so a replay is a new puzzle of the same difficulty.
+   */
   async getToday(userId: string): Promise<DailyChallengeView> {
     const day = this.today();
     const c = await this.ensureChallenge(day);
+    const started = await this.repo.getAttempts(day, userId);
+    const content = this.contentFor(c, variantForAttempt(started + 1));
     return {
       day,
       gameId: c.gameId,
       themeId: c.themeId,
       difficulty: c.difficulty,
       settings: c.settings,
-      content: c.content,
+      content,
       endsAt: challengeDayBounds(day).end.toISOString(),
       me: await this.myEntry(day, userId),
     };
   }
 
   /** Start check (S2). Every failure throws the one generic message, before any play is used. */
-  async validateStart(input: unknown, themeId: string, difficulty: number): Promise<{ day: ChallengeDay }> {
+  async validateStart(
+    input: unknown,
+    themeId: string,
+    difficulty: number,
+    userId?: string
+  ): Promise<{ day: ChallengeDay; variant: number }> {
     const reject = (reason: StartRejectReason, ids?: Record<string, unknown>): never => {
       logger.warn('Challenge start rejected', { reason, ...ids });
       throw new ValidationError(CHALLENGE_UNAVAILABLE_MESSAGE);
@@ -120,7 +149,17 @@ export class ChallengeService {
     if (challenge.themeId !== themeId || challenge.difficulty !== difficulty) {
       return reject('MISMATCH', { day });
     }
-    return { day };
+    // Count the attempt, so the next getDailyChallenge serves the next variant. A failure here
+    // does not block the play (the replay would just show the same puzzle again).
+    let variant = 0;
+    if (userId) {
+      try {
+        variant = variantForAttempt(await this.repo.incrementAttempts(day, userId, this.now().toISOString()));
+      } catch (error) {
+        logger.warn('Challenge attempt not counted', { day, error: (error as Error).name });
+      }
+    }
+    return { day, variant };
   }
 
   /**
@@ -146,7 +185,9 @@ export class ChallengeService {
     if (challenge.themeId !== game.themeId || challenge.difficulty !== game.difficulty) {
       return notRecorded('MISMATCH');
     }
-    const totals = expectedTotals(challenge.content);
+    // Totals of the puzzle this game was served (recorded at start; 0 for games before variants).
+    const variant = typeof game.challengeVariant === 'number' ? game.challengeVariant : 0;
+    const totals = expectedTotals(this.contentFor(challenge, variant));
     if (totals.totalQuestions !== undefined && metrics.totalQuestions !== totals.totalQuestions) {
       return notRecorded('TOTALS');
     }

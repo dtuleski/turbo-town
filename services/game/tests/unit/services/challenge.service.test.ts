@@ -95,7 +95,7 @@ describe('ensureChallenge (S1)', () => {
 describe('validateStart (S2)', () => {
   it('accepts today with the challenge game and difficulty', async () => {
     const { service } = challengeRig();
-    await expect(service.validateStart({ day: DAY }, 'CODE_A_BOT', 2)).resolves.toEqual({ day: DAY });
+    await expect(service.validateStart({ day: DAY }, 'CODE_A_BOT', 2)).resolves.toEqual({ day: DAY, variant: 0 });
   });
 
   const bad: [string, unknown, string, number][] = [
@@ -123,7 +123,7 @@ describe('validateStart (S2)', () => {
 
   it('uses the Eastern day, not the UTC day', async () => {
     const { service, clock } = challengeRig('2026-11-27T03:00:00.000Z'); // 22:00 EST on the 26th
-    await expect(service.validateStart({ day: DAY }, 'CODE_A_BOT', 2)).resolves.toEqual({ day: DAY });
+    await expect(service.validateStart({ day: DAY }, 'CODE_A_BOT', 2)).resolves.toEqual({ day: DAY, variant: 0 });
     clock.now = new Date('2026-11-27T05:00:00.000Z');
     await expect(service.validateStart({ day: DAY }, 'CODE_A_BOT', 2)).rejects.toThrow(CHALLENGE_UNAVAILABLE_MESSAGE);
   });

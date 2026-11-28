@@ -9,7 +9,9 @@ import { logger } from '../utils/logger';
  * Daily Challenge repository (G1). Table DAILY_CHALLENGE_TABLE_NAME:
  *  - CHALLENGE { pk: day, sk: 'CHALLENGE', gameId, themeId, difficulty, settings, content, createdAt }
  *  - SCORE     { pk: day, sk: 'SCORE#<userId>', userId, username, bestScore, achievedAt, rankPk, rankKey }
- * GSIs: rank-index (rankPk, rankKey) and user-index (userId, pk), SCORE items only.
+ *  - ATTEMPTS  { pk: day, sk: 'ATTEMPTS#<userId>', userId, count, updatedAt }
+ * GSIs: rank-index (rankPk, rankKey), SCORE items only; user-index (userId, pk), SCORE and ATTEMPTS
+ * items (account deletion removes both through it).
  * userId always comes from the verified JWT, never from input.
  */
 
@@ -43,6 +45,8 @@ const defaultClient = (): DocSender =>
 
 const CHALLENGE_SK = 'CHALLENGE';
 const SCORE_PREFIX = 'SCORE#';
+const ATTEMPTS_PREFIX = 'ATTEMPTS#';
+const MAX_ATTEMPT_WRITES = 3;
 const RANK_INDEX = 'rank-index';
 const MAX_SCORE = 999999999999;
 
@@ -149,6 +153,46 @@ export class ChallengeRepository {
       if (isConditionFailure(error)) return 'exists';
       throw this.mapError(error);
     }
+  }
+
+  /** Challenge games the user has started on the day (0 when none). */
+  async getAttempts(day: ChallengeDay, userId: string): Promise<number> {
+    const table = this.tableName();
+    try {
+      const result = await this.client.send(
+        new GetCommand({ TableName: table, Key: { pk: day, sk: `${ATTEMPTS_PREFIX}${userId}` } })
+      );
+      const count = result.Item?.count;
+      return typeof count === 'number' && Number.isFinite(count) && count > 0 ? Math.trunc(count) : 0;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  /**
+   * Counts one more challenge start and returns the new count. Optimistic write on the previous
+   * count (Get and Put only, no UpdateItem), retried when two starts race.
+   */
+  async incrementAttempts(day: ChallengeDay, userId: string, at: string): Promise<number> {
+    const table = this.tableName();
+    for (let i = 1; i <= MAX_ATTEMPT_WRITES; i++) {
+      const current = await this.getAttempts(day, userId);
+      try {
+        await this.client.send(
+          new PutCommand({
+            TableName: table,
+            Item: { pk: day, sk: `${ATTEMPTS_PREFIX}${userId}`, userId, count: current + 1, updatedAt: at },
+            ConditionExpression: current === 0 ? 'attribute_not_exists(pk) OR #c = :zero' : '#c = :c',
+            ExpressionAttributeNames: { '#c': 'count' },
+            ExpressionAttributeValues: current === 0 ? { ':zero': 0 } : { ':c': current },
+          })
+        );
+        return current + 1;
+      } catch (error) {
+        if (!isConditionFailure(error)) throw this.mapError(error);
+      }
+    }
+    throw new AppError('INTERNAL_ERROR', 'Challenge attempt could not be counted', 500);
   }
 
   async getScore(day: ChallengeDay, userId: string): Promise<StoredScore | null> {

@@ -45,6 +45,8 @@ export interface Game {
   questContext?: QuestContext;
   /** Daily Challenge day (`YYYY-MM-DD`, US Eastern); set only on a validated challenge start. */
   challengeDay?: string;
+  /** Daily Challenge: which of the day's puzzles this game played (0 when absent). */
+  challengeVariant?: number;
   createdAt: Date;
   updatedAt: Date;
 }

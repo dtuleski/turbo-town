@@ -134,6 +134,7 @@ export class GameService {
     // Daily Challenge: same placement and rule as the quest check (fails closed, costs no play).
     // A validated challenge start skips only the paid-game gate below (FR-DC-16).
     let challengeDay: string | undefined;
+    let challengeVariant: number | undefined;
     if (input.challengeContext !== undefined && input.challengeContext !== null) {
       if (!this.challengeService) {
         logger.warn('Challenge start rejected', { userId, reason: 'NOT_CONFIGURED' });
@@ -142,9 +143,11 @@ export class GameService {
       const validated = await this.challengeService.validateStart(
         input.challengeContext,
         input.themeId,
-        input.difficulty
+        input.difficulty,
+        userId
       );
       challengeDay = validated.day;
+      challengeVariant = validated.variant;
     }
 
     // Check if game requires a paid subscription (any tier above FREE)
@@ -173,7 +176,7 @@ export class GameService {
       attempts: 0,
       score: 0,
       ...(questContext ? { questContext } : {}),
-      ...(challengeDay ? { challengeDay } : {}),
+      ...(challengeDay ? { challengeDay, challengeVariant } : {}),
     });
 
     // Increment rate limit usage

@@ -33,7 +33,7 @@ describe('ChallengeService with the first-batch rotation', () => {
       if (i > 0) expect(challenge.gameId).not.toBe(drawn[i - 1]);
       drawn.push(challenge.gameId);
 
-      await expect(service.validateStart({ day }, challenge.themeId, 2)).resolves.toEqual({ day });
+      await expect(service.validateStart({ day }, challenge.themeId, 2)).resolves.toEqual({ day, variant: 0 });
 
       const totals = expectedTotals(challenge.content);
       const metrics: CompleteGameInput = {
@@ -74,5 +74,52 @@ describe('ChallengeService with the first-batch rotation', () => {
     const view = await service.getToday('u1');
     expect(JSON.parse(JSON.stringify(view.content))).toEqual(view.content);
     expect(view.content.kind).toBe(view.gameId);
+  });
+});
+
+describe('Daily Challenge variants (one new puzzle per attempt)', () => {
+  const DAY = '2026-11-28';
+
+  it('serves the next variant after each start, the same set for everyone, and wraps after 5', async () => {
+    const { service, clock } = challengeRig(noonOf(DAY).toISOString());
+    clock.now = noonOf(DAY);
+    const challenge = await service.ensureChallenge(DAY);
+    const seen: string[] = [];
+    for (let attempt = 1; attempt <= 6; attempt++) {
+      const view = await service.getToday('u1');
+      seen.push(JSON.stringify(view.content));
+      // Opening the challenge again without starting it keeps the same puzzle.
+      expect(JSON.stringify((await service.getToday('u1')).content)).toBe(seen[attempt - 1]);
+      const started = await service.validateStart({ day: DAY }, challenge.themeId, 2, 'u1');
+      expect(started.variant).toBe((attempt - 1) % 5);
+    }
+    // Attempt 1 is the stored puzzle; 6 wraps back to it.
+    expect(seen[0]).toBe(JSON.stringify(challenge.content));
+    expect(seen[5]).toBe(seen[0]);
+    if (challenge.gameId !== 'code-a-bot') expect(new Set(seen.slice(0, 5)).size).toBe(5);
+    // Another player starts at the first puzzle, in the same order.
+    expect(JSON.stringify((await service.getToday('u2')).content)).toBe(seen[0]);
+  });
+
+  it('checks a completion against the puzzle that game was served', async () => {
+    const { service, clock } = challengeRig(noonOf(DAY).toISOString());
+    clock.now = noonOf(DAY);
+    const challenge = await service.ensureChallenge(DAY);
+    const content = service.contentFor(challenge, 3);
+    const totals = expectedTotals(content);
+    const metrics: CompleteGameInput = {
+      gameId: 'g1',
+      completionTime: 100,
+      attempts: 1,
+      ...(totals.totalWords !== undefined
+        ? { totalWords: totals.totalWords, wordsFound: totals.totalWords }
+        : { totalQuestions: totals.totalQuestions, correctAnswers: totals.totalQuestions }),
+    };
+    const game: Game = {
+      id: 'g1', userId: 'u1', themeId: challenge.themeId, difficulty: 2, status: GameStatus.InProgress,
+      startedAt: new Date(), attempts: 0, score: 0, challengeDay: DAY, challengeVariant: 3,
+      createdAt: new Date(), updatedAt: new Date(),
+    };
+    expect((await service.applyCompletion('u1', 'ana', game, 500, metrics)).recorded).toBe(true);
   });
 });

@@ -51,6 +51,7 @@ export class GameRepository implements IGameRepository {
       ...(game.questContext ? { questContext: game.questContext } : {}),
       // Daily Challenge: the validated day only; absent for ordinary games.
       ...(game.challengeDay ? { challengeDay: game.challengeDay } : {}),
+      ...(typeof game.challengeVariant === 'number' ? { challengeVariant: game.challengeVariant } : {}),
       createdAt: nowISO,
       updatedAt: nowISO,
     };
@@ -77,6 +78,7 @@ export class GameRepository implements IGameRepository {
         score: game.score,
         ...(game.questContext ? { questContext: game.questContext } : {}),
         ...(game.challengeDay ? { challengeDay: game.challengeDay } : {}),
+        ...(typeof game.challengeVariant === 'number' ? { challengeVariant: game.challengeVariant } : {}),
         createdAt: now,
         updatedAt: now,
       };
