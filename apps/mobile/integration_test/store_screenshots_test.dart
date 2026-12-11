@@ -63,6 +63,8 @@ void main() {
     await _shot(tester, '02-hub-games');
 
     if (_challengePath.isNotEmpty) {
+      // Give the hub time to load the day's challenge before opening it.
+      await _wait(tester, const Duration(seconds: 6));
       router.go(_challengePath);
       await _shot(tester, '03-daily-challenge', settle: const Duration(seconds: 8));
     }
