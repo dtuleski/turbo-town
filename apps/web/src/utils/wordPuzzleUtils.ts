@@ -18,7 +18,7 @@ export interface WordPosition {
 }
 
 // Word lists by difficulty and language
-const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
+export const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
   en: {
     easy: [
       'CAT', 'DOG', 'SUN', 'MOON', 'STAR', 'TREE', 'FISH', 'BIRD',
@@ -26,7 +26,8 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'BEAR', 'FROG', 'DUCK', 'WOLF', 'SEED', 'LEAF', 'ROCK', 'HILL',
       'LAMP', 'SHIP', 'COIN', 'DRUM', 'BELL', 'KITE', 'NEST', 'ROPE',
       'RING', 'GATE', 'PATH', 'LAKE', 'CAVE', 'DEER', 'CORN', 'BEAN',
-      'CRAB', 'WORM', 'TOAD', 'GOAT', 'MILK', 'SOUP', 'RICE', 'PLUM'
+      'CRAB', 'WORM', 'TOAD', 'GOAT', 'MILK', 'SOUP', 'RICE', 'PLUM',
+      'OWL', 'PEAR', 'SAND', 'BOAT'
     ],
     medium: [
       'APPLE', 'BEACH', 'CLOUD', 'DANCE', 'EAGLE', 'FLAME', 'GRAPE', 'HEART',
@@ -34,7 +35,8 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'QUEEN', 'RIVER', 'STORM', 'TIGER', 'URBAN', 'VOICE', 'WHALE', 'YOUTH',
       'BRAVE', 'CREAM', 'DRIFT', 'FROST', 'GLOBE', 'HONEY', 'IVORY', 'JEWEL',
       'MAPLE', 'NOBLE', 'OLIVE', 'PEARL', 'QUILT', 'ROBIN', 'SPINE', 'TORCH',
-      'VAPOR', 'WAGON', 'CORAL', 'DELTA', 'EMBER', 'FLUTE', 'GRAIN', 'HIKER'
+      'VAPOR', 'WAGON', 'CORAL', 'DELTA', 'EMBER', 'FLUTE', 'GRAIN', 'HIKER',
+      'TRAIN', 'ROBOT', 'PLANET', 'CASTLE'
     ],
     hard: [
       'ADVENTURE', 'BUTTERFLY', 'CHAMPION', 'DIAMOND', 'ELEPHANT', 'FOUNTAIN',
@@ -42,7 +44,10 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'MOUNTAIN', 'NOTEBOOK', 'ORCHESTRA', 'PARADISE', 'TREASURE', 'UMBRELLA',
       'VACATION', 'WATERFALL', 'ALPHABET', 'BLIZZARD', 'CALENDAR', 'DINOSAUR',
       'FIREWORK', 'GARDENER', 'HOSPITAL', 'KANGAROO', 'LAVENDER', 'MUSHROOM',
-      'NIGHTFALL', 'PAINTING', 'SANDWICH', 'TRIANGLE', 'UNIVERSE', 'WINDMILL'
+      'NIGHTFALL', 'PAINTING', 'SANDWICH', 'TRIANGLE', 'UNIVERSE', 'WINDMILL',
+      'PENGUIN', 'OCTOPUS', 'GIRAFFE', 'TELESCOPE', 'VOLCANO', 'RAINBOW',
+      'LIBRARY', 'PUMPKIN', 'SNOWFLAKE', 'CROCODILE', 'BALLOON', 'COMPASS',
+      'LANTERN', 'PINEAPPLE', 'KEYBOARD', 'BLUEBERRY'
     ]
   },
   es: {
@@ -52,7 +57,8 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'PEZ', 'AVE', 'TIO', 'SAL', 'MIS', 'DOS', 'TEN', 'VER',
       'LOBO', 'RANA', 'PERA', 'HOJA', 'ROCA', 'LAGO', 'PELO', 'MANO',
       'SOPA', 'DADO', 'LEON', 'VINO', 'ROSA', 'ISLA', 'CAJA', 'TUBO',
-      'PISO', 'MIEL', 'NAVE', 'TORO', 'CODO', 'SEDA', 'NUEZ', 'LIMA'
+      'PISO', 'MIEL', 'NAVE', 'TORO', 'CODO', 'SEDA', 'NUEZ', 'LIMA',
+      'UVA', 'AJO', 'VACA', 'TREN', 'MAPA'
     ],
     medium: [
       'PLAYA', 'NOCHE', 'FUEGO', 'TIGRE', 'VERDE', 'CIELO', 'MUNDO', 'PIANO',
@@ -60,7 +66,8 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'REINA', 'NIEVE', 'SILLA', 'PLUMA', 'GLOBO', 'CORTE', 'TORRE', 'GRUPO',
       'BARCO', 'FRUTA', 'JUEGO', 'GRITO', 'HUEVO', 'LIBRO', 'MANGO', 'PERRO',
       'PIEDRA', 'QUESO', 'RELOJ', 'SOMBRA', 'TRIGO', 'UNICO', 'VALLE', 'ZORRO',
-      'ABEJA', 'BRISA', 'CANTO', 'DANZA', 'ESPADA', 'FERIA', 'GLOBO', 'HORNO'
+      'ABEJA', 'BRISA', 'CANTO', 'DANZA', 'ESPADA', 'FERIA', 'HORNO',
+      'CONEJO', 'CEBRA', 'PLATO', 'VELERO', 'CEREZA'
     ],
     hard: [
       'AVENTURA', 'MARIPOSA', 'ELEFANTE', 'DIAMANTE', 'CAMPEON', 'GALAXIA',
@@ -68,7 +75,10 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'ACUARELA', 'BANDERA', 'CAPITULO', 'DESCANSO', 'ESCALERA', 'FANTASIA',
       'GIRASOL', 'HOSPITAL', 'INVIERNO', 'JABALINA', 'LABERINTO', 'MANTEQUILLA',
       'NARANJA', 'ORQUESTA', 'PARAGUAS', 'ROMPECABEZAS', 'SERPIENTE', 'TORMENTA',
-      'UNIVERSO', 'VENTISCA', 'ZAPATILLA', 'CABALLERO', 'DINOSAURIO', 'ESPERANZA'
+      'VENTISCA', 'ZAPATILLA', 'CABALLERO', 'DINOSAURIO', 'ESPERANZA',
+      'TORTUGA', 'CABALLO', 'BALLENA', 'ARDILLA', 'CANGREJO', 'COCODRILO',
+      'CANGURO', 'MANZANA', 'AGUACATE', 'GALLETA', 'CASTILLO', 'BICICLETA',
+      'MOCHILA', 'CUADERNO', 'LINTERNA', 'PALMERA', 'TROMPETA'
     ]
   },
   pt: {
@@ -78,15 +88,17 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'PEZ', 'AVE', 'TIO', 'SAL', 'MEL', 'DOI', 'TEM', 'VER',
       'LOBO', 'SAPO', 'PERA', 'FOLHA', 'ROCHA', 'LAGO', 'PELO', 'MANO',
       'SOPA', 'DADO', 'LEAO', 'VINHO', 'ROSA', 'ILHA', 'CAIXA', 'TUBO',
-      'PISO', 'NAVE', 'TOURO', 'SEDA', 'NOZE', 'LIMA', 'REDE', 'URSO'
+      'PISO', 'NAVE', 'TOURO', 'SEDA', 'NOZE', 'LIMA', 'REDE', 'URSO',
+      'UVA', 'OVO', 'VACA', 'GALO', 'BOLO', 'MAPA', 'TREM', 'CAMA'
     ],
     medium: [
       'PRAIA', 'NOITE', 'NUVEM', 'TIGRE', 'VERDE', 'MUNDO', 'PIANO', 'SONHO',
       'AREIA', 'CAMPO', 'DOCE', 'GELO', 'JARDIM', 'CHUVA', 'MUSICA', 'OCEANO',
-      'RAINHA', 'NEVE', 'CADEIRA', 'PLUMA', 'GLOBO', 'CORTE', 'TORRE', 'GRUPO',
+      'RAINHA', 'CADEIRA', 'PLUMA', 'GLOBO', 'CORTE', 'TORRE', 'GRUPO',
       'BARCO', 'FRUTA', 'JOGO', 'GRITO', 'LIVRO', 'MANGA', 'PEDRA', 'QUEIJO',
       'BRISA', 'CANTO', 'DANCA', 'ESPADA', 'FESTA', 'FORNO', 'GRUTA', 'HEROI',
-      'LEITE', 'MILHO', 'NOBRE', 'OLIVA', 'PEROLA', 'QUEDA', 'SOPRO', 'TOCHA'
+      'LEITE', 'MILHO', 'NOBRE', 'OLIVA', 'PEROLA', 'QUEDA', 'SOPRO', 'TOCHA',
+      'COELHO', 'ZEBRA', 'BALEIA', 'CANETA', 'TOMATE'
     ],
     hard: [
       'AVENTURA', 'BORBOLETA', 'ELEFANTE', 'DIAMANTE', 'CAMPEAO', 'GALAXIA',
@@ -94,7 +106,10 @@ const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'AQUARELA', 'BANDEIRA', 'CAPITULO', 'DESCANSO', 'ESCADARIA', 'FANTASIA',
       'GIRASSOL', 'HOSPITAL', 'INVERNO', 'LABIRINTO', 'MANTEIGA', 'LARANJA',
       'ORQUESTRA', 'PARAGUAS', 'SERPENTE', 'TEMPESTADE', 'UNIVERSO', 'VENTANIA',
-      'SAPATILHA', 'CAVALEIRO', 'DINOSSAURO', 'ESPERANCA', 'FOGUEIRA', 'GRANDEZA'
+      'SAPATILHA', 'CAVALEIRO', 'DINOSSAURO', 'ESPERANCA', 'FOGUEIRA', 'GRANDEZA',
+      'TARTARUGA', 'GOLFINHO', 'PINGUIM', 'ESQUILO', 'PAPAGAIO', 'JOANINHA',
+      'ABACAXI', 'MELANCIA', 'MORANGO', 'BISCOITO', 'CASTELO', 'FOGUETE',
+      'BICICLETA', 'MOCHILA', 'CADERNO', 'PALMEIRA', 'COGUMELO'
     ]
   }
 }

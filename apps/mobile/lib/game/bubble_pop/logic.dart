@@ -64,11 +64,12 @@ class Bubble {
       );
 }
 
-List<WordChallenge> bubbleWordPool(String difficulty) => switch (difficulty) {
-      'medium' => kBubbleMediumWords,
-      'hard' => kBubbleHardWords,
-      _ => kBubbleEasyWords,
-    };
+/// Word pool for [lang] (`en`, `es`, `pt`; anything else is English) and
+/// [difficulty] (`medium`, `hard`; anything else is easy).
+List<WordChallenge> bubbleWordPool(String difficulty, [String lang = 'en']) {
+  final byDifficulty = kBubbleWords[lang] ?? kBubbleWords['en']!;
+  return byDifficulty[difficulty] ?? byDifficulty['easy']!;
+}
 
 int bubbleDifficultyValue(String difficulty) => switch (difficulty) {
       'medium' => 2,
@@ -76,9 +77,9 @@ int bubbleDifficultyValue(String difficulty) => switch (difficulty) {
       _ => 1,
     };
 
-/// [count] distinct random words for one game.
-List<WordChallenge> pickWords(String difficulty, Random rng, [int count = kBubbleRounds]) =>
-    shuffled(bubbleWordPool(difficulty), rng).take(count).toList();
+/// [count] distinct random words for one game, in the list for [lang].
+List<WordChallenge> pickWords(String difficulty, String lang, Random rng, [int count = kBubbleRounds]) =>
+    shuffled(bubbleWordPool(difficulty, lang), rng).take(count).toList();
 
 /// Bubbles for [word]: one per letter plus decoys, shuffled and spread over the
 /// field without much overlap. Easy uses 2 colours, medium 4, hard 8, all

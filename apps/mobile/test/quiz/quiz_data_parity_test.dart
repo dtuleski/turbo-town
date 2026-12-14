@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dashden_mobile/game/bubble_pop/logic.dart';
 import 'package:dashden_mobile/game/data/quiz_data.dart';
 import 'package:dashden_mobile/game/hangman/hangman_logic.dart';
 import 'package:dashden_mobile/game/quiz/quiz_questions.dart';
@@ -81,6 +82,16 @@ void main() {
     for (final lang in w.keys) {
       for (final d in (w[lang] as Map<String, dynamic>).keys) {
         expect(wordPuzzleLists[lang]![d]!.length, (w[lang] as Map)[d], reason: '$lang/$d');
+      }
+    }
+  });
+
+  test('bubble pop words per language and difficulty match web', () {
+    final b = web['bubblePop'] as Map<String, dynamic>;
+    expect(kBubbleWords.keys.toSet(), b.keys.toSet());
+    for (final lang in b.keys) {
+      for (final d in (b[lang] as Map<String, dynamic>).keys) {
+        expect(bubbleWordPool(d, lang).length, (b[lang] as Map)[d], reason: '$lang/$d');
       }
     }
   });

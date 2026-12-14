@@ -31,7 +31,6 @@ class BubblePopSetupScreen extends StatelessWidget {
     return PickerSetupScreen(
       title: gameTitle(l10n, 'bubble-pop') ?? 'Bubble Pop',
       subtitle: l10n.mobileBoard_bubbleSubtitle,
-      notice: l10n.mobileBoard_wordsEnglishOnly,
       startLabel: l10n.mobileBoard_startBubble,
       selectLabel: l10n.mobileBoard_selectLevel,
       groups: [
@@ -55,7 +54,8 @@ class BubblePopGameScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final args = (difficulty: difficulty, quest: questContext);
+    final lang = Localizations.localeOf(context).languageCode;
+    final args = (difficulty: difficulty, lang: lang, quest: questContext);
     final provider = bubbleControllerProvider(args);
     ref.listen(provider, (_, __) {});
     return GameSessionFrame(

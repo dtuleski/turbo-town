@@ -58,38 +58,55 @@
   },
   "hangman": {
     "en": {
-      "easy": 40,
-      "medium": 40,
-      "hard": 40
+      "easy": 52,
+      "medium": 52,
+      "hard": 60
     },
     "es": {
-      "easy": 21,
-      "medium": 20,
-      "hard": 20
+      "easy": 52,
+      "medium": 52,
+      "hard": 56
     },
     "pt": {
-      "easy": 20,
-      "medium": 20,
-      "hard": 20
+      "easy": 53,
+      "medium": 52,
+      "hard": 60
     }
   },
   "hangmanMaxWrong": 6,
   "hangmanRounds": 5,
   "wordPuzzle": {
     "en": {
-      "easy": 48,
-      "medium": 48,
-      "hard": 36
+      "easy": 52,
+      "medium": 52,
+      "hard": 52
     },
     "es": {
-      "easy": 48,
-      "medium": 48,
-      "hard": 36
+      "easy": 53,
+      "medium": 52,
+      "hard": 52
     },
     "pt": {
-      "easy": 48,
-      "medium": 48,
-      "hard": 36
+      "easy": 56,
+      "medium": 52,
+      "hard": 53
+    }
+  },
+  "bubblePop": {
+    "en": {
+      "easy": 52,
+      "medium": 52,
+      "hard": 52
+    },
+    "es": {
+      "easy": 52,
+      "medium": 52,
+      "hard": 52
+    },
+    "pt": {
+      "easy": 52,
+      "medium": 52,
+      "hard": 52
     }
   }
 }
