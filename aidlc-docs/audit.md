@@ -3052,3 +3052,22 @@ memory match, math challenge, word puzzle, sudoku, sequence memory, code-a-bot, 
 **Context**: CONSTRUCTION - Production rollout (Daily Challenge and Push)
 
 ---
+## More Words - Hangman, Bubble Pop and Word Puzzle word lists
+**Timestamp**: 2026-12-14T20:29:36Z
+**User Input**: "I have a question for now. I received feedback Games like hangman, bubble pop and word puzzle repeat words way too often. Can we add more option to each level? I would like 50 options per level. Does that mean a new iOS version is required or it is managed on the backend?" Follow-up: "1. I don't know if it uses the same words. We need 50 per language for sure
+2. Yes
+3. ok
+
+ 
+
+Let's do option 1. Add the words, and I can work later on the xcvode thing"
+**AI Response**: "Word lists stay bundled in the web and mobile apps (option 1). Hangman and Word Puzzle already had en/es/pt lists; Bubble Pop was English only and now has en/es/pt lists picked by the app language (web i18n language, app locale), and the mobile 'English only' notice is no longer shown. Every level and language now has at least 52 playable words (Hangman en 52/52/60, es 52/52/56, pt 53/52/60 entries; Bubble Pop 52 each; Word Puzzle en 52/52/52, es 53/52/52, pt 56/52/53). Removed only exact repeats (Word Puzzle es GLOBO, es UNIVERSO, pt Medium NEVE). Mobile .g.dart files regenerated with apps/mobile/tools/export_quiz_data.mjs (Node + tsx; Bubble Pop added to it). New tests: apps/web/src/utils/__tests__/wordLists.test.ts and apps/mobile/test/games/word_lists_test.dart. Daily Challenge lists in packages/shared not changed. Selection logic not changed. Owner word list for approval: aidlc-docs/construction/more-words/word-review.md. Branch feat/more-words; not pushed, not merged."
+**Context**: CONSTRUCTION - Content and code (feat/more-words)
+
+---
+## More Words - owner removals before merge (PR #53)
+**Timestamp**: 2026-12-15T00:23:32Z
+**User Input**: "yes for both questions"
+**AI Response**: "Owner approved the word lists and merging PR #53, and the removal of the flagged entries. Removed 28 existing entries (no NEW words were removed, none added). Hangman en Hard: FRANKENSTEIN, JELLYFISH, SKATEBOARD, XYLOPHONE, BLACKSMITH, DRAGONFLY, TRAMPOLINE, WOODPECKER, THUMBTACK. Hangman es Hard: FOTOGRAFIA, TERMOMETRO, VECINDARIO, TRAMPOLIN. Hangman pt Easy: QUEIJO. Hangman pt Hard: FOTOGRAFIA, IMAGINACAO, TERMOMETRO, GAFANHOTO, VIZINHANCA, TRAMPOLIM, COMPUTADOR, MATEMATICA. Word Puzzle pt Easy: PEZ, NOZE, DOI, VINHO. Word Puzzle es Easy: VINO. Word Puzzle pt Hard: PARAGUAS. Final counts: Hangman en 52/52/51, es 52/52/52, pt 52/52/52; Word Puzzle 52 per level and language; Bubble Pop 52 per level and language (unchanged). The legacy out-of-range allowance was dropped from the web and mobile word list tests. Mobile .g.dart files and quiz_web_counts.json regenerated with tools/export_quiz_data.mjs. word-review.md updated with a 'Removed at owner request' section."
+**Context**: CONSTRUCTION - Content (feat/more-words), owner approval to merge PR #53
+---

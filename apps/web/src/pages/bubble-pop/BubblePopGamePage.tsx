@@ -15,7 +15,7 @@ import { startGame, completeGame } from '@/api/game'
 import ScoreBreakdownModal from '@/components/game/ScoreBreakdownModal'
 
 export default function BubblePopGamePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const difficulty = (searchParams.get('difficulty') || 'easy') as BubbleDifficulty
@@ -50,7 +50,7 @@ export default function BubblePopGamePage() {
         })
         setGameId(game.id)
 
-        const picked = pickWords(difficulty, ROUNDS_PER_GAME)
+        const picked = pickWords(difficulty, ROUNDS_PER_GAME, i18n.language)
         setWords(picked)
         setBubbles(generateBubbles(picked[0].word, difficulty))
         setGameStatus('playing')
@@ -63,7 +63,7 @@ export default function BubblePopGamePage() {
       }
     }
     init()
-  }, [difficulty, navigate])
+  }, [difficulty, navigate]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Timer
   useEffect(() => {

@@ -8,7 +8,8 @@ import '../framework/game_session.dart';
 import '../framework/session_timers.dart';
 import 'logic.dart';
 
-typedef BubbleArgs = ({String difficulty, QuestContext? quest});
+/// `lang` is the app language code; it picks the word list.
+typedef BubbleArgs = ({String difficulty, String lang, QuestContext? quest});
 
 GameSessionArgs bubbleSessionArgs(BubbleArgs a) => (
       themeId: 'BUBBLE_POP',
@@ -73,8 +74,8 @@ class BubbleState {
       );
 }
 
-BubbleState _newState(String difficulty, Random rng) {
-  final words = pickWords(difficulty, rng);
+BubbleState _newState(String difficulty, String lang, Random rng) {
+  final words = pickWords(difficulty, lang, rng);
   return BubbleState(words: words, bubbles: generateBubbles(words.first.word, difficulty, rng));
 }
 
@@ -84,7 +85,7 @@ class BubbleController extends StateNotifier<BubbleState> {
   BubbleController(this._session, this._feedback, this.args, {Random? random})
       : _rng = random ?? Random(),
         _timers = SessionTimers(_session),
-        super(_newState(args.difficulty, random ?? Random()));
+        super(_newState(args.difficulty, args.lang, random ?? Random()));
 
   final GameSessionController _session;
   final GameFeedback _feedback;
@@ -160,7 +161,7 @@ class BubbleController extends StateNotifier<BubbleState> {
 
   void restart() {
     _timers.cancelAll();
-    state = _newState(args.difficulty, _rng);
+    state = _newState(args.difficulty, args.lang, _rng);
   }
 
   @override
