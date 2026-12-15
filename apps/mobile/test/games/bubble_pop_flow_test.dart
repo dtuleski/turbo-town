@@ -1,4 +1,5 @@
 import 'package:dashden_mobile/game/bubble_pop/bubble_controller.dart';
+import 'package:dashden_mobile/game/bubble_pop/logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,7 +7,7 @@ import '../helpers/board_flow.dart';
 import '../helpers/fake_game_api.dart';
 import '../helpers/pump_router.dart';
 
-const BubbleArgs _easy = (difficulty: 'easy', quest: null);
+const BubbleArgs _easy = (difficulty: 'easy', lang: 'en', quest: null);
 
 BubbleState _state(RouterHarness h) => h.container.read(bubbleControllerProvider(_easy));
 
@@ -116,10 +117,25 @@ void main() {
     final h = await pumpRouterApp(tester, location: '/bubble-pop/play?difficulty=hard');
     await tester.pump(const Duration(milliseconds: 100));
     final words = h.container
-        .read(bubbleControllerProvider((difficulty: 'hard', quest: null)))
+        .read(bubbleControllerProvider((difficulty: 'hard', lang: 'en', quest: null)))
         .words
         .map((w) => w.word);
     expect(words.toSet(), hasLength(5));
+    await tester.pumpWidget(const SizedBox());
+  });
+  testWidgets('the Spanish app plays Spanish words', (tester) async {
+    useTallSurface(tester);
+    final h = await pumpRouterApp(
+      tester,
+      location: '/bubble-pop/play?difficulty=easy',
+      locale: const Locale('es'),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    const args = (difficulty: 'easy', lang: 'es', quest: null);
+    final words = h.container.read(bubbleControllerProvider(args)).words.map((w) => w.word);
+    final spanish = bubbleWordPool('easy', 'es').map((w) => w.word).toSet();
+    expect(words, hasLength(5));
+    expect(words.every(spanish.contains), isTrue);
     await tester.pumpWidget(const SizedBox());
   });
 
