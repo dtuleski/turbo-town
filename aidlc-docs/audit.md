@@ -3065,3 +3065,9 @@ Let's do option 1. Add the words, and I can work later on the xcvode thing"
 **Context**: CONSTRUCTION - Content and code (feat/more-words)
 
 ---
+## More Words - owner removals before merge (PR #53)
+**Timestamp**: 2026-12-15T00:23:32Z
+**User Input**: "yes for both questions"
+**AI Response**: "Owner approved the word lists and merging PR #53, and the removal of the flagged entries. Removed 28 existing entries (no NEW words were removed, none added). Hangman en Hard: FRANKENSTEIN, JELLYFISH, SKATEBOARD, XYLOPHONE, BLACKSMITH, DRAGONFLY, TRAMPOLINE, WOODPECKER, THUMBTACK. Hangman es Hard: FOTOGRAFIA, TERMOMETRO, VECINDARIO, TRAMPOLIN. Hangman pt Easy: QUEIJO. Hangman pt Hard: FOTOGRAFIA, IMAGINACAO, TERMOMETRO, GAFANHOTO, VIZINHANCA, TRAMPOLIM, COMPUTADOR, MATEMATICA. Word Puzzle pt Easy: PEZ, NOZE, DOI, VINHO. Word Puzzle es Easy: VINO. Word Puzzle pt Hard: PARAGUAS. Final counts: Hangman en 52/52/51, es 52/52/52, pt 52/52/52; Word Puzzle 52 per level and language; Bubble Pop 52 per level and language (unchanged). The legacy out-of-range allowance was dropped from the web and mobile word list tests. Mobile .g.dart files and quiz_web_counts.json regenerated with tools/export_quiz_data.mjs. word-review.md updated with a 'Removed at owner request' section."
+**Context**: CONSTRUCTION - Content (feat/more-words), owner approval to merge PR #53
+---

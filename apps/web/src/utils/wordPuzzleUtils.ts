@@ -56,7 +56,7 @@ export const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'FLOR', 'LUNA', 'MESA', 'GATO', 'PATO', 'NUBE', 'ROJO', 'AZUL',
       'PEZ', 'AVE', 'TIO', 'SAL', 'MIS', 'DOS', 'TEN', 'VER',
       'LOBO', 'RANA', 'PERA', 'HOJA', 'ROCA', 'LAGO', 'PELO', 'MANO',
-      'SOPA', 'DADO', 'LEON', 'VINO', 'ROSA', 'ISLA', 'CAJA', 'TUBO',
+      'SOPA', 'DADO', 'LEON', 'ROSA', 'ISLA', 'CAJA', 'TUBO',
       'PISO', 'MIEL', 'NAVE', 'TORO', 'CODO', 'SEDA', 'NUEZ', 'LIMA',
       'UVA', 'AJO', 'VACA', 'TREN', 'MAPA'
     ],
@@ -85,10 +85,10 @@ export const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
     easy: [
       'SOL', 'MAR', 'LUA', 'COR', 'REI', 'PAZ', 'RIO', 'CHA',
       'FLOR', 'GATO', 'PATO', 'BOLA', 'NEVE', 'FOGO', 'AGUA', 'AZUL',
-      'PEZ', 'AVE', 'TIO', 'SAL', 'MEL', 'DOI', 'TEM', 'VER',
+      'AVE', 'TIO', 'SAL', 'MEL', 'TEM', 'VER',
       'LOBO', 'SAPO', 'PERA', 'FOLHA', 'ROCHA', 'LAGO', 'PELO', 'MANO',
-      'SOPA', 'DADO', 'LEAO', 'VINHO', 'ROSA', 'ILHA', 'CAIXA', 'TUBO',
-      'PISO', 'NAVE', 'TOURO', 'SEDA', 'NOZE', 'LIMA', 'REDE', 'URSO',
+      'SOPA', 'DADO', 'LEAO', 'ROSA', 'ILHA', 'CAIXA', 'TUBO',
+      'PISO', 'NAVE', 'TOURO', 'SEDA', 'LIMA', 'REDE', 'URSO',
       'UVA', 'OVO', 'VACA', 'GALO', 'BOLO', 'MAPA', 'TREM', 'CAMA'
     ],
     medium: [
@@ -105,7 +105,7 @@ export const WORD_LISTS_BY_LOCALE: Record<string, Record<string, string[]>> = {
       'HARMONIA', 'INFINITO', 'MONTANHA', 'ESTRELA', 'CASCATA', 'MISTERIO',
       'AQUARELA', 'BANDEIRA', 'CAPITULO', 'DESCANSO', 'ESCADARIA', 'FANTASIA',
       'GIRASSOL', 'HOSPITAL', 'INVERNO', 'LABIRINTO', 'MANTEIGA', 'LARANJA',
-      'ORQUESTRA', 'PARAGUAS', 'SERPENTE', 'TEMPESTADE', 'UNIVERSO', 'VENTANIA',
+      'ORQUESTRA', 'SERPENTE', 'TEMPESTADE', 'UNIVERSO', 'VENTANIA',
       'SAPATILHA', 'CAVALEIRO', 'DINOSSAURO', 'ESPERANCA', 'FOGUEIRA', 'GRANDEZA',
       'TARTARUGA', 'GOLFINHO', 'PINGUIM', 'ESQUILO', 'PAPAGAIO', 'JOANINHA',
       'ABACAXI', 'MELANCIA', 'MORANGO', 'BISCOITO', 'CASTELO', 'FOGUETE',

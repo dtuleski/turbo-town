@@ -1,8 +1,6 @@
-# Word lists for owner approval: Hangman, Bubble Pop, Word Puzzle
+# Word lists: Hangman, Bubble Pop, Word Puzzle
 
-Every word each game can show, per level and language. Rows marked **NEW** were added in this change; the others were already in the game. Nothing ships until the owner approves these lists.
-
-How to review: read the NEW rows. To drop or change a word, list it in the PR (game, language, level, word); every level keeps at least 50 playable words after small removals, because most levels have 52.
+Every word each game can show, per level and language, as shipped in PR #53. Rows marked **NEW** were added in this change; the others were already in the game. The owner approved these lists and asked for the words under "Removed at owner request" to be taken out; the tables below no longer contain them.
 
 ## Rules the new words follow
 
@@ -17,23 +15,25 @@ How to review: read the NEW rows. To drop or change a word, list it in the PR (g
 
 ## Counts before and after
 
-Playable = words that fit the level rules above. "Before" is origin/main. Bubble Pop had no Spanish or Portuguese lists before: players in those languages got the English words.
+"Before" is origin/main. Every word in every list now fits the level rules above, so every word is playable. Bubble Pop had no Spanish or Portuguese lists before: players in those languages got the English words.
 
 | Game | Language | Easy before → after | Medium before → after | Hard before → after |
 |---|---|---|---|---|
-| Hangman | English | 40 → 52 | 40 → 52 | 40 → 60 (52 playable) |
-| Hangman | Spanish | 21 → 52 | 20 → 52 | 20 → 56 (52 playable) |
-| Hangman | Portuguese | 20 → 53 (52 playable) | 20 → 52 | 20 → 60 (52 playable) |
+| Hangman | English | 40 → 52 | 40 → 52 | 40 → 51 |
+| Hangman | Spanish | 21 → 52 | 20 → 52 | 20 → 52 |
+| Hangman | Portuguese | 20 → 52 | 20 → 52 | 20 → 52 |
 | Bubble Pop | English | 20 → 52 | 20 → 52 | 20 → 52 |
 | Bubble Pop | Spanish | 0 (English list) → 52 | 0 (English list) → 52 | 0 (English list) → 52 |
 | Bubble Pop | Portuguese | 0 (English list) → 52 | 0 (English list) → 52 | 0 (English list) → 52 |
 | Word Puzzle | English | 48 → 52 | 48 → 52 | 36 → 52 |
-| Word Puzzle | Spanish | 48 → 53 | 48 (47 distinct) → 52 | 36 (35 distinct) → 52 |
-| Word Puzzle | Portuguese | 48 → 56 | 48 → 52 | 36 → 53 |
+| Word Puzzle | Spanish | 48 → 52 | 48 (47 distinct) → 52 | 36 (35 distinct) → 52 |
+| Word Puzzle | Portuguese | 48 → 52 | 48 → 52 | 36 → 52 |
 
-## Entries removed
+No level dropped below 50 after the owner's removals, so no replacement words were added.
 
-Only exact repeats were removed; every removed word is still in the game once.
+## Duplicate entries removed
+
+These were exact repeats; every word here is still in the game once.
 
 | Game | Language | Level | Word | Why |
 |---|---|---|---|---|
@@ -41,23 +41,23 @@ Only exact repeats were removed; every removed word is still in the game once.
 | Word Puzzle | Spanish | Hard | UNIVERSO | It was listed twice in Hard; one copy stays. |
 | Word Puzzle | Portuguese | Medium | NEVE | It was in both Easy and Medium; it stays in Easy. |
 
-## Existing entries the owner may want to change (not changed here)
+## Removed at owner request
 
-These were already in the game. The brief says to keep existing words, so they are untouched; each level still has 50+ playable words without them.
+These were already in the game on origin/main. The owner approved removing them ("yes for both questions"). 28 entries in total: 22 from Hangman and 6 from Word Puzzle. The same word stays where it appears in another game or level (for example PEZ in Word Puzzle Spanish Easy, PARAGUAS in Hangman Spanish Medium, QUEIJO in Word Puzzle and Bubble Pop Portuguese).
 
-| Game | Language | Level | Word | Note |
-|---|---|---|---|---|
-| Hangman | English | Hard | JELLYFISH, SKATEBOARD, XYLOPHONE, BLACKSMITH, DRAGONFLY, TRAMPOLINE, WOODPECKER, THUMBTACK | 9 or 10 letters; the setup page says Hard is 11+. Not counted as playable. |
-| Hangman | Spanish | Hard | FOTOGRAFIA, TERMOMETRO, VECINDARIO, TRAMPOLIN | 9 or 10 letters; Hard is 11+. Not counted as playable. |
-| Hangman | Portuguese | Easy | QUEIJO | 6 letters; Easy is up to 5. Not counted as playable. |
-| Hangman | Portuguese | Hard | FOTOGRAFIA, IMAGINACAO, TERMOMETRO, GAFANHOTO, VIZINHANCA, TRAMPOLIM, COMPUTADOR, MATEMATICA | 9 or 10 letters; Hard is 11+. Not counted as playable. |
-| Hangman | English | Hard | FRANKENSTEIN | A monster story; may count as scary for younger players. |
-| Word Puzzle | Portuguese | Easy | PEZ | Spanish word (Portuguese is PEIXE). |
-| Word Puzzle | Portuguese | Easy | NOZE | Not a Portuguese word (NOZ or NOZES). |
-| Word Puzzle | Portuguese | Easy | DOI | Only a verb form (dói, "it hurts"). |
-| Word Puzzle | Portuguese | Easy | VINHO | Wine (alcohol). |
-| Word Puzzle | Spanish | Easy | VINO | Wine (alcohol). |
-| Word Puzzle | Portuguese | Hard | PARAGUAS | Spanish word (Portuguese is GUARDA-CHUVA). |
+| Game | Language | Level | Words removed | Count | Why |
+|---|---|---|---|---|---|
+| Hangman | English | Hard | JELLYFISH, SKATEBOARD, XYLOPHONE, BLACKSMITH, DRAGONFLY, TRAMPOLINE, WOODPECKER, THUMBTACK | 8 | 9 or 10 letters; the setup page says Hard is 11+. |
+| Hangman | English | Hard | FRANKENSTEIN | 1 | A monster story; may count as scary for younger players. |
+| Hangman | Spanish | Hard | FOTOGRAFIA, TERMOMETRO, VECINDARIO, TRAMPOLIN | 4 | 9 or 10 letters; Hard is 11+. |
+| Hangman | Portuguese | Easy | QUEIJO | 1 | 6 letters; Easy is up to 5. |
+| Hangman | Portuguese | Hard | FOTOGRAFIA, IMAGINACAO, TERMOMETRO, GAFANHOTO, VIZINHANCA, TRAMPOLIM, COMPUTADOR, MATEMATICA | 8 | 9 or 10 letters; Hard is 11+. |
+| Word Puzzle | Portuguese | Easy | PEZ | 1 | Spanish word (Portuguese is PEIXE). |
+| Word Puzzle | Portuguese | Easy | NOZE | 1 | Not a Portuguese word (NOZ or NOZES). |
+| Word Puzzle | Portuguese | Easy | DOI | 1 | Only a verb form (dói, "it hurts"). |
+| Word Puzzle | Portuguese | Easy | VINHO | 1 | Wine (alcohol). |
+| Word Puzzle | Spanish | Easy | VINO | 1 | Wine (alcohol). |
+| Word Puzzle | Portuguese | Hard | PARAGUAS | 1 | Spanish word (Portuguese is GUARDA-CHUVA). |
 
 ## Hangman
 
@@ -175,7 +175,7 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | ASTRONAUT | Person who travels to space | People | **NEW** |
 | 52 | TEACHER | Person who helps you learn at school | People | **NEW** |
 
-### Hangman, English, Hard (60 words, 20 new)
+### Hangman, English, Hard (51 words, 20 new)
 
 | # | Word | Hint | Category | |
 |---|---|---|---|---|
@@ -188,57 +188,48 @@ These were already in the game. The brief says to keep existing words, so they a
 | 7 | GRASSHOPPER | Jumping green insect | Animals |  |
 | 8 | HANDWRITING | Writing by hand | Actions |  |
 | 9 | IMAGINATION | Creating pictures in your mind | Actions |  |
-| 10 | JELLYFISH | Transparent sea creature | Animals |  |
-| 11 | KINDERGARTEN | First year of school | School |  |
-| 12 | LOUDSPEAKER | Device that amplifies sound | Technology |  |
-| 13 | MARSHMALLOW | Soft white candy | Food |  |
-| 14 | NIGHTINGALE | Bird known for its song | Animals |  |
-| 15 | OBSERVATORY | Place to watch stars | Places |  |
-| 16 | PHOTOGRAPHY | Art of taking pictures | Art |  |
-| 17 | QUARTERBACK | Football position that throws | Sports |  |
-| 18 | ROLLERCOASTER | Amusement park ride | Entertainment |  |
-| 19 | SKATEBOARD | Board with wheels for tricks | Sports |  |
-| 20 | THERMOMETER | Measures temperature | Science |  |
-| 21 | UNDERGROUND | Below the surface | Places |  |
-| 22 | VETERINARIAN | Animal doctor | People |  |
-| 23 | WHEELBARROW | Garden cart with one wheel | Objects |  |
-| 24 | XYLOPHONE | Musical instrument with bars | Music |  |
-| 25 | YELLOWSTONE | Famous US national park | Places |  |
-| 26 | ARCHIPELAGO | Group of islands | Nature |  |
-| 27 | BLACKSMITH | Person who forges metal | People |  |
-| 28 | COUNTRYSIDE | Rural area outside cities | Places |  |
-| 29 | DRAGONFLY | Insect with large wings | Animals |  |
-| 30 | ENCYCLOPEDIA | Book of knowledge | Objects |  |
-| 31 | FRANKENSTEIN | Famous monster story | Entertainment |  |
-| 32 | HUMMINGBIRD | Tiny bird that hovers | Animals |  |
-| 33 | INSTRUMENTS | Tools for making music | Music |  |
-| 34 | MARKETPLACE | Place to buy and sell | Places |  |
-| 35 | NEIGHBORHOOD | Area where you live | Places |  |
-| 36 | OUTSTANDING | Exceptionally good | Language |  |
-| 37 | POMEGRANATE | Red fruit with many seeds | Food |  |
-| 38 | TRAMPOLINE | Bouncy surface for jumping | Sports |  |
-| 39 | WOODPECKER | Bird that pecks trees | Animals |  |
-| 40 | THUMBTACK | Small pin for bulletin boards | Objects |  |
-| 41 | CONSTELLATION | Group of stars that forms a picture | Science | **NEW** |
-| 42 | HIPPOPOTAMUS | Huge animal that loves rivers | Animals | **NEW** |
-| 43 | CAULIFLOWER | White vegetable that looks like broccoli | Food | **NEW** |
-| 44 | GINGERBREAD | Spiced cookie often shaped like a person | Food | **NEW** |
-| 45 | THUNDERSTORM | Rain with thunder and lightning | Nature | **NEW** |
-| 46 | TEMPERATURE | How hot or cold something is | Science | **NEW** |
-| 47 | REFRIGERATOR | Kitchen machine that keeps food cold | Objects | **NEW** |
-| 48 | CHAMPIONSHIP | Contest to find the best team | Sports | **NEW** |
-| 49 | ARCHITECTURE | The art of designing buildings | Art | **NEW** |
-| 50 | MATHEMATICS | The study of numbers and shapes | School | **NEW** |
-| 51 | PUNCTUATION | Commas, periods and question marks | Language | **NEW** |
-| 52 | ELECTRICIAN | Person who fixes wires and lights | People | **NEW** |
-| 53 | CELEBRATION | A party for a special event | Events | **NEW** |
-| 54 | SNOWBOARDING | Sliding down snow on one board | Sports | **NEW** |
-| 55 | MOUNTAINEER | Person who climbs mountains | People | **NEW** |
-| 56 | STORYTELLER | Person who tells tales | People | **NEW** |
-| 57 | POLLINATION | How bees help flowers make seeds | Science | **NEW** |
-| 58 | EVAPORATION | When water turns into vapor | Science | **NEW** |
-| 59 | SUPERMARKET | Big store that sells food | Places | **NEW** |
-| 60 | PLANETARIUM | Theater that shows the night sky | Places | **NEW** |
+| 10 | KINDERGARTEN | First year of school | School |  |
+| 11 | LOUDSPEAKER | Device that amplifies sound | Technology |  |
+| 12 | MARSHMALLOW | Soft white candy | Food |  |
+| 13 | NIGHTINGALE | Bird known for its song | Animals |  |
+| 14 | OBSERVATORY | Place to watch stars | Places |  |
+| 15 | PHOTOGRAPHY | Art of taking pictures | Art |  |
+| 16 | QUARTERBACK | Football position that throws | Sports |  |
+| 17 | ROLLERCOASTER | Amusement park ride | Entertainment |  |
+| 18 | THERMOMETER | Measures temperature | Science |  |
+| 19 | UNDERGROUND | Below the surface | Places |  |
+| 20 | VETERINARIAN | Animal doctor | People |  |
+| 21 | WHEELBARROW | Garden cart with one wheel | Objects |  |
+| 22 | YELLOWSTONE | Famous US national park | Places |  |
+| 23 | ARCHIPELAGO | Group of islands | Nature |  |
+| 24 | COUNTRYSIDE | Rural area outside cities | Places |  |
+| 25 | ENCYCLOPEDIA | Book of knowledge | Objects |  |
+| 26 | HUMMINGBIRD | Tiny bird that hovers | Animals |  |
+| 27 | INSTRUMENTS | Tools for making music | Music |  |
+| 28 | MARKETPLACE | Place to buy and sell | Places |  |
+| 29 | NEIGHBORHOOD | Area where you live | Places |  |
+| 30 | OUTSTANDING | Exceptionally good | Language |  |
+| 31 | POMEGRANATE | Red fruit with many seeds | Food |  |
+| 32 | CONSTELLATION | Group of stars that forms a picture | Science | **NEW** |
+| 33 | HIPPOPOTAMUS | Huge animal that loves rivers | Animals | **NEW** |
+| 34 | CAULIFLOWER | White vegetable that looks like broccoli | Food | **NEW** |
+| 35 | GINGERBREAD | Spiced cookie often shaped like a person | Food | **NEW** |
+| 36 | THUNDERSTORM | Rain with thunder and lightning | Nature | **NEW** |
+| 37 | TEMPERATURE | How hot or cold something is | Science | **NEW** |
+| 38 | REFRIGERATOR | Kitchen machine that keeps food cold | Objects | **NEW** |
+| 39 | CHAMPIONSHIP | Contest to find the best team | Sports | **NEW** |
+| 40 | ARCHITECTURE | The art of designing buildings | Art | **NEW** |
+| 41 | MATHEMATICS | The study of numbers and shapes | School | **NEW** |
+| 42 | PUNCTUATION | Commas, periods and question marks | Language | **NEW** |
+| 43 | ELECTRICIAN | Person who fixes wires and lights | People | **NEW** |
+| 44 | CELEBRATION | A party for a special event | Events | **NEW** |
+| 45 | SNOWBOARDING | Sliding down snow on one board | Sports | **NEW** |
+| 46 | MOUNTAINEER | Person who climbs mountains | People | **NEW** |
+| 47 | STORYTELLER | Person who tells tales | People | **NEW** |
+| 48 | POLLINATION | How bees help flowers make seeds | Science | **NEW** |
+| 49 | EVAPORATION | When water turns into vapor | Science | **NEW** |
+| 50 | SUPERMARKET | Big store that sells food | Places | **NEW** |
+| 51 | PLANETARIUM | Theater that shows the night sky | Places | **NEW** |
 
 ### Hangman, Spanish, Easy (52 words, 31 new)
 
@@ -354,68 +345,64 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | TORMENTA | Lluvia con truenos y rayos | Naturaleza | **NEW** |
 | 52 | DESIERTO | Lugar seco con mucha arena | Naturaleza | **NEW** |
 
-### Hangman, Spanish, Hard (56 words, 36 new)
+### Hangman, Spanish, Hard (52 words, 36 new)
 
 | # | Word | Hint | Category | |
 |---|---|---|---|---|
 | 1 | AGRICULTURA | Cultivo de la tierra | Ciencia |  |
 | 2 | ELECTRICIDAD | Energia que alimenta tu casa | Ciencia |  |
-| 3 | FOTOGRAFIA | Arte de tomar fotos | Arte |  |
-| 4 | IMAGINACION | Crear imagenes en tu mente | Acciones |  |
-| 5 | VETERINARIO | Doctor de animales | Personas |  |
-| 6 | TERMOMETRO | Mide la temperatura | Ciencia |  |
-| 7 | ENCICLOPEDIA | Libro con todo el conocimiento | Objetos |  |
-| 8 | SALTAMONTES | Insecto verde que salta | Animales |  |
-| 9 | OBSERVATORIO | Lugar para ver las estrellas | Lugares |  |
-| 10 | VECINDARIO | Zona donde vives | Lugares |  |
-| 11 | SOBRESALIENTE | Excepcionalmente bueno | Lenguaje |  |
-| 12 | TRAMPOLIN | Superficie para saltar | Deportes |  |
-| 13 | COMPUTADORA | Maquina para trabajar y jugar | Tecnologia |  |
-| 14 | RESTAURANTE | Lugar donde comes fuera de casa | Lugares |  |
-| 15 | HELICOPTERO | Vehiculo volador con helices | Transporte |  |
-| 16 | SUPERMERCADO | Tienda grande para comprar comida | Lugares |  |
-| 17 | COMUNICACION | Intercambio de informacion | Lenguaje |  |
-| 18 | MATEMATICAS | Ciencia de los numeros | Ciencia |  |
-| 19 | TEMPERATURA | Medida de calor o frio | Ciencia |  |
-| 20 | ROMPECABEZAS | Juego de piezas que encajan | Juegos |  |
-| 21 | BIBLIOTECARIO | Persona que cuida los libros de la biblioteca | Personas | **NEW** |
-| 22 | INVESTIGADOR | Persona que busca pistas y respuestas | Personas | **NEW** |
-| 23 | PARACAIDISTA | Salta de un avión con paracaídas | Deportes | **NEW** |
-| 24 | REFRIGERADOR | Mantiene fría la comida | Objetos | **NEW** |
-| 25 | CALCULADORA | Hace las cuentas por ti | Tecnologia | **NEW** |
-| 26 | ENTRENAMIENTO | Práctica para mejorar en un deporte | Deportes | **NEW** |
-| 27 | CONOCIMIENTO | Todo lo que sabes y aprendes | Ciencia | **NEW** |
-| 28 | PENSAMIENTO | Una idea que tienes en la mente | Acciones | **NEW** |
-| 29 | MANTEQUILLA | Se unta en el pan tostado | Comida | **NEW** |
-| 30 | ARQUITECTURA | El arte de diseñar edificios | Arte | **NEW** |
-| 31 | MICROSCOPIO | Hace ver enormes las cosas diminutas | Ciencia | **NEW** |
-| 32 | RINOCERONTE | Animal grande con un cuerno en la nariz | Animales | **NEW** |
-| 33 | ORNITORRINCO | Animal con pico de pato que pone huevos | Animales | **NEW** |
-| 34 | GUARDABOSQUES | Persona que cuida el bosque | Personas | **NEW** |
-| 35 | RASCACIELOS | Edificio altísimo de la ciudad | Lugares | **NEW** |
-| 36 | MOTOCICLETA | Vehículo de dos ruedas con motor | Transporte | **NEW** |
-| 37 | FERROCARRIL | Camino de rieles por donde pasan los trenes | Transporte | **NEW** |
-| 38 | UNIVERSIDAD | Donde se estudia después del colegio | Lugares | **NEW** |
-| 39 | LABORATORIO | Lugar donde se hacen experimentos | Lugares | **NEW** |
-| 40 | INSTRUMENTO | Objeto para hacer música | Musica | **NEW** |
-| 41 | HAMBURGUESA | Carne dentro de un pan redondo | Comida | **NEW** |
-| 42 | AURICULARES | Te los pones para escuchar música | Tecnologia | **NEW** |
-| 43 | TRABALENGUAS | Frase difícil de decir rápido | Lenguaje | **NEW** |
-| 44 | DICCIONARIO | Libro que explica las palabras | Objetos | **NEW** |
-| 45 | VOCABULARIO | Las palabras que conoces | Lenguaje | **NEW** |
-| 46 | EXPERIMENTO | Prueba que hace un científico | Ciencia | **NEW** |
-| 47 | INVERNADERO | Casa de vidrio para las plantas | Lugares | **NEW** |
-| 48 | MALABARISTA | Artista que lanza y atrapa pelotas | Personas | **NEW** |
-| 49 | EQUILIBRISTA | Artista que camina sobre una cuerda | Personas | **NEW** |
-| 50 | ANIVERSARIO | Se celebra cada año en una fecha especial | Tiempo | **NEW** |
-| 51 | GENEROSIDAD | Compartir lo que tienes | Acciones | **NEW** |
-| 52 | CREATIVIDAD | Capacidad de inventar cosas nuevas | Acciones | **NEW** |
-| 53 | SOLIDARIDAD | Ayudar a quien lo necesita | Acciones | **NEW** |
-| 54 | ELECTRICISTA | Persona que arregla cables y luces | Personas | **NEW** |
-| 55 | PROGRAMADOR | Persona que escribe código | Tecnologia | **NEW** |
-| 56 | EXPLORADORA | Persona que descubre lugares nuevos | Personas | **NEW** |
+| 3 | IMAGINACION | Crear imagenes en tu mente | Acciones |  |
+| 4 | VETERINARIO | Doctor de animales | Personas |  |
+| 5 | ENCICLOPEDIA | Libro con todo el conocimiento | Objetos |  |
+| 6 | SALTAMONTES | Insecto verde que salta | Animales |  |
+| 7 | OBSERVATORIO | Lugar para ver las estrellas | Lugares |  |
+| 8 | SOBRESALIENTE | Excepcionalmente bueno | Lenguaje |  |
+| 9 | COMPUTADORA | Maquina para trabajar y jugar | Tecnologia |  |
+| 10 | RESTAURANTE | Lugar donde comes fuera de casa | Lugares |  |
+| 11 | HELICOPTERO | Vehiculo volador con helices | Transporte |  |
+| 12 | SUPERMERCADO | Tienda grande para comprar comida | Lugares |  |
+| 13 | COMUNICACION | Intercambio de informacion | Lenguaje |  |
+| 14 | MATEMATICAS | Ciencia de los numeros | Ciencia |  |
+| 15 | TEMPERATURA | Medida de calor o frio | Ciencia |  |
+| 16 | ROMPECABEZAS | Juego de piezas que encajan | Juegos |  |
+| 17 | BIBLIOTECARIO | Persona que cuida los libros de la biblioteca | Personas | **NEW** |
+| 18 | INVESTIGADOR | Persona que busca pistas y respuestas | Personas | **NEW** |
+| 19 | PARACAIDISTA | Salta de un avión con paracaídas | Deportes | **NEW** |
+| 20 | REFRIGERADOR | Mantiene fría la comida | Objetos | **NEW** |
+| 21 | CALCULADORA | Hace las cuentas por ti | Tecnologia | **NEW** |
+| 22 | ENTRENAMIENTO | Práctica para mejorar en un deporte | Deportes | **NEW** |
+| 23 | CONOCIMIENTO | Todo lo que sabes y aprendes | Ciencia | **NEW** |
+| 24 | PENSAMIENTO | Una idea que tienes en la mente | Acciones | **NEW** |
+| 25 | MANTEQUILLA | Se unta en el pan tostado | Comida | **NEW** |
+| 26 | ARQUITECTURA | El arte de diseñar edificios | Arte | **NEW** |
+| 27 | MICROSCOPIO | Hace ver enormes las cosas diminutas | Ciencia | **NEW** |
+| 28 | RINOCERONTE | Animal grande con un cuerno en la nariz | Animales | **NEW** |
+| 29 | ORNITORRINCO | Animal con pico de pato que pone huevos | Animales | **NEW** |
+| 30 | GUARDABOSQUES | Persona que cuida el bosque | Personas | **NEW** |
+| 31 | RASCACIELOS | Edificio altísimo de la ciudad | Lugares | **NEW** |
+| 32 | MOTOCICLETA | Vehículo de dos ruedas con motor | Transporte | **NEW** |
+| 33 | FERROCARRIL | Camino de rieles por donde pasan los trenes | Transporte | **NEW** |
+| 34 | UNIVERSIDAD | Donde se estudia después del colegio | Lugares | **NEW** |
+| 35 | LABORATORIO | Lugar donde se hacen experimentos | Lugares | **NEW** |
+| 36 | INSTRUMENTO | Objeto para hacer música | Musica | **NEW** |
+| 37 | HAMBURGUESA | Carne dentro de un pan redondo | Comida | **NEW** |
+| 38 | AURICULARES | Te los pones para escuchar música | Tecnologia | **NEW** |
+| 39 | TRABALENGUAS | Frase difícil de decir rápido | Lenguaje | **NEW** |
+| 40 | DICCIONARIO | Libro que explica las palabras | Objetos | **NEW** |
+| 41 | VOCABULARIO | Las palabras que conoces | Lenguaje | **NEW** |
+| 42 | EXPERIMENTO | Prueba que hace un científico | Ciencia | **NEW** |
+| 43 | INVERNADERO | Casa de vidrio para las plantas | Lugares | **NEW** |
+| 44 | MALABARISTA | Artista que lanza y atrapa pelotas | Personas | **NEW** |
+| 45 | EQUILIBRISTA | Artista que camina sobre una cuerda | Personas | **NEW** |
+| 46 | ANIVERSARIO | Se celebra cada año en una fecha especial | Tiempo | **NEW** |
+| 47 | GENEROSIDAD | Compartir lo que tienes | Acciones | **NEW** |
+| 48 | CREATIVIDAD | Capacidad de inventar cosas nuevas | Acciones | **NEW** |
+| 49 | SOLIDARIDAD | Ayudar a quien lo necesita | Acciones | **NEW** |
+| 50 | ELECTRICISTA | Persona que arregla cables y luces | Personas | **NEW** |
+| 51 | PROGRAMADOR | Persona que escribe código | Tecnologia | **NEW** |
+| 52 | EXPLORADORA | Persona que descubre lugares nuevos | Personas | **NEW** |
 
-### Hangman, Portuguese, Easy (53 words, 33 new)
+### Hangman, Portuguese, Easy (52 words, 33 new)
 
 | # | Word | Hint | Category | |
 |---|---|---|---|---|
@@ -432,46 +419,45 @@ These were already in the game. The brief says to keep existing words, so they a
 | 11 | MUNDO | Nosso planeta | Ciencia |  |
 | 12 | NOITE | Quando o sol se vai | Tempo |  |
 | 13 | LEITE | Bebida branca da vaca | Comida |  |
-| 14 | QUEIJO | Feito com leite | Comida |  |
-| 15 | BARCO | Navega na agua | Transporte |  |
-| 16 | PRAIA | Areia junto ao mar | Lugares |  |
-| 17 | PORTA | Abre e fecha a entrada | Objetos |  |
-| 18 | PEDRA | Encontrada no chao, dura | Natureza |  |
-| 19 | NUVEM | Branca e fofa no ceu | Natureza |  |
-| 20 | CHUVA | Agua que cai do ceu | Natureza |  |
-| 21 | CASA | O lugar onde você mora | Lugares | **NEW** |
-| 22 | PATO | Ave que nada e faz quá-quá | Animais | **NEW** |
-| 23 | VACA | Animal que dá leite | Animais | **NEW** |
-| 24 | LOBO | Uiva para a lua | Animais | **NEW** |
-| 25 | SAPO | Pula e coaxa | Animais | **NEW** |
-| 26 | URSO | Animal grande e peludo | Animais | **NEW** |
-| 27 | ZEBRA | Animal com listras pretas e brancas | Animais | **NEW** |
-| 28 | PANDA | Urso preto e branco que come bambu | Animais | **NEW** |
-| 29 | COALA | Animal australiano que vive nas árvores | Animais | **NEW** |
-| 30 | CABRA | Animal com chifres que sobe morros | Animais | **NEW** |
-| 31 | POLVO | Animal do mar com oito braços | Animais | **NEW** |
-| 32 | PERA | Fruta com forma de sino | Comida | **NEW** |
-| 33 | UVA | Fruta pequena que cresce em cachos | Comida | **NEW** |
-| 34 | MANGA | Fruta tropical amarela e doce | Comida | **NEW** |
-| 35 | PIZZA | Comida redonda com queijo e tomate | Comida | **NEW** |
-| 36 | SOPA | Comida quente que se toma de colher | Comida | **NEW** |
-| 37 | BOLO | Doce de aniversário | Comida | **NEW** |
-| 38 | ARROZ | Grãos brancos do almoço | Comida | **NEW** |
-| 39 | MILHO | Grão amarelo da espiga | Comida | **NEW** |
-| 40 | TREM | Anda sobre trilhos | Transporte | **NEW** |
-| 41 | CARRO | Veículo de quatro rodas | Transporte | **NEW** |
-| 42 | CANOA | Barquinho que anda com remos | Transporte | **NEW** |
-| 43 | BOLA | É redonda e quica | Objetos | **NEW** |
-| 44 | CAMA | Você dorme nela | Objetos | **NEW** |
-| 45 | CAIXA | Você guarda coisas dentro dela | Objetos | **NEW** |
-| 46 | CHAVE | Abre a porta | Objetos | **NEW** |
-| 47 | PIANO | Instrumento com teclas pretas e brancas | Musica | **NEW** |
-| 48 | NARIZ | Você sente cheiros com ele | Corpo | **NEW** |
-| 49 | OLHO | Você enxerga com ele | Corpo | **NEW** |
-| 50 | ILHA | Terra cercada de água | Natureza | **NEW** |
-| 51 | FOLHA | Cresce nos galhos das árvores | Natureza | **NEW** |
-| 52 | GELO | Água congelada | Natureza | **NEW** |
-| 53 | DADO | Cubo com números para jogar | Jogos | **NEW** |
+| 14 | BARCO | Navega na agua | Transporte |  |
+| 15 | PRAIA | Areia junto ao mar | Lugares |  |
+| 16 | PORTA | Abre e fecha a entrada | Objetos |  |
+| 17 | PEDRA | Encontrada no chao, dura | Natureza |  |
+| 18 | NUVEM | Branca e fofa no ceu | Natureza |  |
+| 19 | CHUVA | Agua que cai do ceu | Natureza |  |
+| 20 | CASA | O lugar onde você mora | Lugares | **NEW** |
+| 21 | PATO | Ave que nada e faz quá-quá | Animais | **NEW** |
+| 22 | VACA | Animal que dá leite | Animais | **NEW** |
+| 23 | LOBO | Uiva para a lua | Animais | **NEW** |
+| 24 | SAPO | Pula e coaxa | Animais | **NEW** |
+| 25 | URSO | Animal grande e peludo | Animais | **NEW** |
+| 26 | ZEBRA | Animal com listras pretas e brancas | Animais | **NEW** |
+| 27 | PANDA | Urso preto e branco que come bambu | Animais | **NEW** |
+| 28 | COALA | Animal australiano que vive nas árvores | Animais | **NEW** |
+| 29 | CABRA | Animal com chifres que sobe morros | Animais | **NEW** |
+| 30 | POLVO | Animal do mar com oito braços | Animais | **NEW** |
+| 31 | PERA | Fruta com forma de sino | Comida | **NEW** |
+| 32 | UVA | Fruta pequena que cresce em cachos | Comida | **NEW** |
+| 33 | MANGA | Fruta tropical amarela e doce | Comida | **NEW** |
+| 34 | PIZZA | Comida redonda com queijo e tomate | Comida | **NEW** |
+| 35 | SOPA | Comida quente que se toma de colher | Comida | **NEW** |
+| 36 | BOLO | Doce de aniversário | Comida | **NEW** |
+| 37 | ARROZ | Grãos brancos do almoço | Comida | **NEW** |
+| 38 | MILHO | Grão amarelo da espiga | Comida | **NEW** |
+| 39 | TREM | Anda sobre trilhos | Transporte | **NEW** |
+| 40 | CARRO | Veículo de quatro rodas | Transporte | **NEW** |
+| 41 | CANOA | Barquinho que anda com remos | Transporte | **NEW** |
+| 42 | BOLA | É redonda e quica | Objetos | **NEW** |
+| 43 | CAMA | Você dorme nela | Objetos | **NEW** |
+| 44 | CAIXA | Você guarda coisas dentro dela | Objetos | **NEW** |
+| 45 | CHAVE | Abre a porta | Objetos | **NEW** |
+| 46 | PIANO | Instrumento com teclas pretas e brancas | Musica | **NEW** |
+| 47 | NARIZ | Você sente cheiros com ele | Corpo | **NEW** |
+| 48 | OLHO | Você enxerga com ele | Corpo | **NEW** |
+| 49 | ILHA | Terra cercada de água | Natureza | **NEW** |
+| 50 | FOLHA | Cresce nos galhos das árvores | Natureza | **NEW** |
+| 51 | GELO | Água congelada | Natureza | **NEW** |
+| 52 | DADO | Cubo com números para jogar | Jogos | **NEW** |
 
 ### Hangman, Portuguese, Medium (52 words, 32 new)
 
@@ -530,70 +516,62 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | TEMPESTADE | Chuva forte com trovões e raios | Natureza | **NEW** |
 | 52 | FLORESTA | Lugar com muitas árvores | Natureza | **NEW** |
 
-### Hangman, Portuguese, Hard (60 words, 40 new)
+### Hangman, Portuguese, Hard (52 words, 40 new)
 
 | # | Word | Hint | Category | |
 |---|---|---|---|---|
 | 1 | AGRICULTURA | Cultivo da terra | Ciencia |  |
 | 2 | ELETRICIDADE | Energia que alimenta sua casa | Ciencia |  |
-| 3 | FOTOGRAFIA | Arte de tirar fotos | Arte |  |
-| 4 | IMAGINACAO | Criar imagens na mente | Acoes |  |
-| 5 | VETERINARIO | Medico de animais | Pessoas |  |
-| 6 | TERMOMETRO | Mede a temperatura | Ciencia |  |
-| 7 | ENCICLOPEDIA | Livro com todo o conhecimento | Objetos |  |
-| 8 | GAFANHOTO | Inseto verde que pula | Animais |  |
-| 9 | OBSERVATORIO | Lugar para ver as estrelas | Lugares |  |
-| 10 | VIZINHANCA | Area onde voce mora | Lugares |  |
-| 11 | EXCEPCIONAL | Excepcionalmente bom | Linguagem |  |
-| 12 | TRAMPOLIM | Superficie para pular | Esportes |  |
-| 13 | COMPUTADOR | Maquina para trabalhar e jogar | Tecnologia |  |
-| 14 | RESTAURANTE | Lugar onde come fora de casa | Lugares |  |
-| 15 | HELICOPTERO | Veiculo voador com helices | Transporte |  |
-| 16 | SUPERMERCADO | Loja grande para comprar comida | Lugares |  |
-| 17 | COMUNICACAO | Troca de informacao | Linguagem |  |
-| 18 | MATEMATICA | Ciencia dos numeros | Ciencia |  |
-| 19 | TEMPERATURA | Medida de calor ou frio | Ciencia |  |
-| 20 | QUEBRACABECA | Jogo de pecas que encaixam | Jogos |  |
-| 21 | CALCULADORA | Faz as contas para você | Tecnologia | **NEW** |
-| 22 | PROGRAMADOR | Pessoa que escreve código | Tecnologia | **NEW** |
-| 23 | DESCOBRIMENTO | Quando se encontra algo novo | Ciencia | **NEW** |
-| 24 | CONHECIMENTO | Tudo o que você sabe e aprende | Ciencia | **NEW** |
-| 25 | TREINAMENTO | Prática para melhorar num esporte | Esportes | **NEW** |
-| 26 | ACAMPAMENTO | Lugar com barracas no meio da natureza | Lugares | **NEW** |
-| 27 | RINOCERONTE | Animal grande com chifre no nariz | Animais | **NEW** |
-| 28 | ORNITORRINCO | Animal com bico de pato que bota ovos | Animais | **NEW** |
-| 29 | MOTOCICLETA | Veículo de duas rodas com motor | Transporte | **NEW** |
-| 30 | UNIVERSIDADE | Onde se estuda depois da escola | Lugares | **NEW** |
-| 31 | INSTRUMENTO | Objeto para fazer música | Musica | **NEW** |
-| 32 | EXPERIMENTO | Teste feito por um cientista | Ciencia | **NEW** |
-| 33 | MALABARISTA | Artista que joga e pega bolinhas | Pessoas | **NEW** |
-| 34 | EQUILIBRISTA | Artista que anda sobre uma corda | Pessoas | **NEW** |
-| 35 | GENEROSIDADE | Dividir o que você tem | Acoes | **NEW** |
-| 36 | CRIATIVIDADE | Capacidade de inventar coisas novas | Acoes | **NEW** |
-| 37 | SOLIDARIEDADE | Ajudar quem precisa | Acoes | **NEW** |
-| 38 | CURIOSIDADE | Vontade de saber mais | Acoes | **NEW** |
-| 39 | AGRADECIMENTO | Quando você diz obrigado | Linguagem | **NEW** |
-| 40 | ELETRICISTA | Pessoa que conserta fios e luzes | Pessoas | **NEW** |
-| 41 | EXPLORADORA | Pessoa que descobre lugares novos | Pessoas | **NEW** |
-| 42 | INVESTIGADOR | Pessoa que procura pistas e respostas | Pessoas | **NEW** |
-| 43 | PARAQUEDISTA | Salta de avião com paraquedas | Esportes | **NEW** |
-| 44 | ESCORREGADOR | Brinquedo do parque para escorregar | Jogos | **NEW** |
-| 45 | BASQUETEBOL | Esporte de jogar a bola na cesta | Esportes | **NEW** |
-| 46 | ARQUIBANCADA | Onde a torcida senta no estádio | Lugares | **NEW** |
-| 47 | APARTAMENTO | Casa dentro de um prédio | Lugares | **NEW** |
-| 48 | CARPINTEIRO | Pessoa que trabalha com madeira | Pessoas | **NEW** |
-| 49 | ESCARAVELHO | Besouro de casca dura e brilhante | Animais | **NEW** |
-| 50 | ORANGOTANGO | Macaco grande de pelo laranja | Animais | **NEW** |
-| 51 | REFRIGERADOR | Mantém a comida gelada | Objetos | **NEW** |
-| 52 | DESPERTADOR | Relógio que toca para você acordar | Objetos | **NEW** |
-| 53 | AVENTUREIRO | Pessoa que adora aventuras | Pessoas | **NEW** |
-| 54 | ARQUITETURA | A arte de projetar prédios | Arte | **NEW** |
-| 55 | CABELEIREIRO | Pessoa que corta cabelo | Pessoas | **NEW** |
-| 56 | ILUSIONISTA | Mágico que faz truques incríveis | Pessoas | **NEW** |
-| 57 | BRINCADEIRA | Algo divertido para fazer com os amigos | Jogos | **NEW** |
-| 58 | DIVERTIMENTO | Diversão e alegria | Jogos | **NEW** |
-| 59 | CACHORRINHO | Um cachorro filhote | Animais | **NEW** |
-| 60 | ECOSSISTEMA | Os seres vivos e o lugar onde vivem | Natureza | **NEW** |
+| 3 | VETERINARIO | Medico de animais | Pessoas |  |
+| 4 | ENCICLOPEDIA | Livro com todo o conhecimento | Objetos |  |
+| 5 | OBSERVATORIO | Lugar para ver as estrelas | Lugares |  |
+| 6 | EXCEPCIONAL | Excepcionalmente bom | Linguagem |  |
+| 7 | RESTAURANTE | Lugar onde come fora de casa | Lugares |  |
+| 8 | HELICOPTERO | Veiculo voador com helices | Transporte |  |
+| 9 | SUPERMERCADO | Loja grande para comprar comida | Lugares |  |
+| 10 | COMUNICACAO | Troca de informacao | Linguagem |  |
+| 11 | TEMPERATURA | Medida de calor ou frio | Ciencia |  |
+| 12 | QUEBRACABECA | Jogo de pecas que encaixam | Jogos |  |
+| 13 | CALCULADORA | Faz as contas para você | Tecnologia | **NEW** |
+| 14 | PROGRAMADOR | Pessoa que escreve código | Tecnologia | **NEW** |
+| 15 | DESCOBRIMENTO | Quando se encontra algo novo | Ciencia | **NEW** |
+| 16 | CONHECIMENTO | Tudo o que você sabe e aprende | Ciencia | **NEW** |
+| 17 | TREINAMENTO | Prática para melhorar num esporte | Esportes | **NEW** |
+| 18 | ACAMPAMENTO | Lugar com barracas no meio da natureza | Lugares | **NEW** |
+| 19 | RINOCERONTE | Animal grande com chifre no nariz | Animais | **NEW** |
+| 20 | ORNITORRINCO | Animal com bico de pato que bota ovos | Animais | **NEW** |
+| 21 | MOTOCICLETA | Veículo de duas rodas com motor | Transporte | **NEW** |
+| 22 | UNIVERSIDADE | Onde se estuda depois da escola | Lugares | **NEW** |
+| 23 | INSTRUMENTO | Objeto para fazer música | Musica | **NEW** |
+| 24 | EXPERIMENTO | Teste feito por um cientista | Ciencia | **NEW** |
+| 25 | MALABARISTA | Artista que joga e pega bolinhas | Pessoas | **NEW** |
+| 26 | EQUILIBRISTA | Artista que anda sobre uma corda | Pessoas | **NEW** |
+| 27 | GENEROSIDADE | Dividir o que você tem | Acoes | **NEW** |
+| 28 | CRIATIVIDADE | Capacidade de inventar coisas novas | Acoes | **NEW** |
+| 29 | SOLIDARIEDADE | Ajudar quem precisa | Acoes | **NEW** |
+| 30 | CURIOSIDADE | Vontade de saber mais | Acoes | **NEW** |
+| 31 | AGRADECIMENTO | Quando você diz obrigado | Linguagem | **NEW** |
+| 32 | ELETRICISTA | Pessoa que conserta fios e luzes | Pessoas | **NEW** |
+| 33 | EXPLORADORA | Pessoa que descobre lugares novos | Pessoas | **NEW** |
+| 34 | INVESTIGADOR | Pessoa que procura pistas e respostas | Pessoas | **NEW** |
+| 35 | PARAQUEDISTA | Salta de avião com paraquedas | Esportes | **NEW** |
+| 36 | ESCORREGADOR | Brinquedo do parque para escorregar | Jogos | **NEW** |
+| 37 | BASQUETEBOL | Esporte de jogar a bola na cesta | Esportes | **NEW** |
+| 38 | ARQUIBANCADA | Onde a torcida senta no estádio | Lugares | **NEW** |
+| 39 | APARTAMENTO | Casa dentro de um prédio | Lugares | **NEW** |
+| 40 | CARPINTEIRO | Pessoa que trabalha com madeira | Pessoas | **NEW** |
+| 41 | ESCARAVELHO | Besouro de casca dura e brilhante | Animais | **NEW** |
+| 42 | ORANGOTANGO | Macaco grande de pelo laranja | Animais | **NEW** |
+| 43 | REFRIGERADOR | Mantém a comida gelada | Objetos | **NEW** |
+| 44 | DESPERTADOR | Relógio que toca para você acordar | Objetos | **NEW** |
+| 45 | AVENTUREIRO | Pessoa que adora aventuras | Pessoas | **NEW** |
+| 46 | ARQUITETURA | A arte de projetar prédios | Arte | **NEW** |
+| 47 | CABELEIREIRO | Pessoa que corta cabelo | Pessoas | **NEW** |
+| 48 | ILUSIONISTA | Mágico que faz truques incríveis | Pessoas | **NEW** |
+| 49 | BRINCADEIRA | Algo divertido para fazer com os amigos | Jogos | **NEW** |
+| 50 | DIVERTIMENTO | Diversão e alegria | Jogos | **NEW** |
+| 51 | CACHORRINHO | Um cachorro filhote | Animais | **NEW** |
+| 52 | ECOSSISTEMA | Os seres vivos e o lugar onde vivem | Natureza | **NEW** |
 
 ## Bubble Pop
 
@@ -1283,7 +1261,7 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | KEYBOARD | **NEW** |
 | 52 | BLUEBERRY | **NEW** |
 
-### Word Puzzle, Spanish, Easy (53 words, 5 new)
+### Word Puzzle, Spanish, Easy (52 words, 5 new)
 
 | # | Word | |
 |---|---|---|
@@ -1322,24 +1300,23 @@ These were already in the game. The brief says to keep existing words, so they a
 | 33 | SOPA |  |
 | 34 | DADO |  |
 | 35 | LEON |  |
-| 36 | VINO |  |
-| 37 | ROSA |  |
-| 38 | ISLA |  |
-| 39 | CAJA |  |
-| 40 | TUBO |  |
-| 41 | PISO |  |
-| 42 | MIEL |  |
-| 43 | NAVE |  |
-| 44 | TORO |  |
-| 45 | CODO |  |
-| 46 | SEDA |  |
-| 47 | NUEZ |  |
-| 48 | LIMA |  |
-| 49 | UVA | **NEW** |
-| 50 | AJO | **NEW** |
-| 51 | VACA | **NEW** |
-| 52 | TREN | **NEW** |
-| 53 | MAPA | **NEW** |
+| 36 | ROSA |  |
+| 37 | ISLA |  |
+| 38 | CAJA |  |
+| 39 | TUBO |  |
+| 40 | PISO |  |
+| 41 | MIEL |  |
+| 42 | NAVE |  |
+| 43 | TORO |  |
+| 44 | CODO |  |
+| 45 | SEDA |  |
+| 46 | NUEZ |  |
+| 47 | LIMA |  |
+| 48 | UVA | **NEW** |
+| 49 | AJO | **NEW** |
+| 50 | VACA | **NEW** |
+| 51 | TREN | **NEW** |
+| 52 | MAPA | **NEW** |
 
 ### Word Puzzle, Spanish, Medium (52 words, 5 new)
 
@@ -1455,7 +1432,7 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | PALMERA | **NEW** |
 | 52 | TROMPETA | **NEW** |
 
-### Word Puzzle, Portuguese, Easy (56 words, 8 new)
+### Word Puzzle, Portuguese, Easy (52 words, 8 new)
 
 | # | Word | |
 |---|---|---|
@@ -1475,46 +1452,42 @@ These were already in the game. The brief says to keep existing words, so they a
 | 14 | FOGO |  |
 | 15 | AGUA |  |
 | 16 | AZUL |  |
-| 17 | PEZ |  |
-| 18 | AVE |  |
-| 19 | TIO |  |
-| 20 | SAL |  |
-| 21 | MEL |  |
-| 22 | DOI |  |
-| 23 | TEM |  |
-| 24 | VER |  |
-| 25 | LOBO |  |
-| 26 | SAPO |  |
-| 27 | PERA |  |
-| 28 | FOLHA |  |
-| 29 | ROCHA |  |
-| 30 | LAGO |  |
-| 31 | PELO |  |
-| 32 | MANO |  |
-| 33 | SOPA |  |
-| 34 | DADO |  |
-| 35 | LEAO |  |
-| 36 | VINHO |  |
-| 37 | ROSA |  |
-| 38 | ILHA |  |
-| 39 | CAIXA |  |
-| 40 | TUBO |  |
-| 41 | PISO |  |
-| 42 | NAVE |  |
-| 43 | TOURO |  |
-| 44 | SEDA |  |
-| 45 | NOZE |  |
-| 46 | LIMA |  |
-| 47 | REDE |  |
-| 48 | URSO |  |
-| 49 | UVA | **NEW** |
-| 50 | OVO | **NEW** |
-| 51 | VACA | **NEW** |
-| 52 | GALO | **NEW** |
-| 53 | BOLO | **NEW** |
-| 54 | MAPA | **NEW** |
-| 55 | TREM | **NEW** |
-| 56 | CAMA | **NEW** |
+| 17 | AVE |  |
+| 18 | TIO |  |
+| 19 | SAL |  |
+| 20 | MEL |  |
+| 21 | TEM |  |
+| 22 | VER |  |
+| 23 | LOBO |  |
+| 24 | SAPO |  |
+| 25 | PERA |  |
+| 26 | FOLHA |  |
+| 27 | ROCHA |  |
+| 28 | LAGO |  |
+| 29 | PELO |  |
+| 30 | MANO |  |
+| 31 | SOPA |  |
+| 32 | DADO |  |
+| 33 | LEAO |  |
+| 34 | ROSA |  |
+| 35 | ILHA |  |
+| 36 | CAIXA |  |
+| 37 | TUBO |  |
+| 38 | PISO |  |
+| 39 | NAVE |  |
+| 40 | TOURO |  |
+| 41 | SEDA |  |
+| 42 | LIMA |  |
+| 43 | REDE |  |
+| 44 | URSO |  |
+| 45 | UVA | **NEW** |
+| 46 | OVO | **NEW** |
+| 47 | VACA | **NEW** |
+| 48 | GALO | **NEW** |
+| 49 | BOLO | **NEW** |
+| 50 | MAPA | **NEW** |
+| 51 | TREM | **NEW** |
+| 52 | CAMA | **NEW** |
 
 ### Word Puzzle, Portuguese, Medium (52 words, 5 new)
 
@@ -1573,7 +1546,7 @@ These were already in the game. The brief says to keep existing words, so they a
 | 51 | CANETA | **NEW** |
 | 52 | TOMATE | **NEW** |
 
-### Word Puzzle, Portuguese, Hard (53 words, 17 new)
+### Word Puzzle, Portuguese, Hard (52 words, 17 new)
 
 | # | Word | |
 |---|---|---|
@@ -1602,31 +1575,30 @@ These were already in the game. The brief says to keep existing words, so they a
 | 23 | MANTEIGA |  |
 | 24 | LARANJA |  |
 | 25 | ORQUESTRA |  |
-| 26 | PARAGUAS |  |
-| 27 | SERPENTE |  |
-| 28 | TEMPESTADE |  |
-| 29 | UNIVERSO |  |
-| 30 | VENTANIA |  |
-| 31 | SAPATILHA |  |
-| 32 | CAVALEIRO |  |
-| 33 | DINOSSAURO |  |
-| 34 | ESPERANCA |  |
-| 35 | FOGUEIRA |  |
-| 36 | GRANDEZA |  |
-| 37 | TARTARUGA | **NEW** |
-| 38 | GOLFINHO | **NEW** |
-| 39 | PINGUIM | **NEW** |
-| 40 | ESQUILO | **NEW** |
-| 41 | PAPAGAIO | **NEW** |
-| 42 | JOANINHA | **NEW** |
-| 43 | ABACAXI | **NEW** |
-| 44 | MELANCIA | **NEW** |
-| 45 | MORANGO | **NEW** |
-| 46 | BISCOITO | **NEW** |
-| 47 | CASTELO | **NEW** |
-| 48 | FOGUETE | **NEW** |
-| 49 | BICICLETA | **NEW** |
-| 50 | MOCHILA | **NEW** |
-| 51 | CADERNO | **NEW** |
-| 52 | PALMEIRA | **NEW** |
-| 53 | COGUMELO | **NEW** |
+| 26 | SERPENTE |  |
+| 27 | TEMPESTADE |  |
+| 28 | UNIVERSO |  |
+| 29 | VENTANIA |  |
+| 30 | SAPATILHA |  |
+| 31 | CAVALEIRO |  |
+| 32 | DINOSSAURO |  |
+| 33 | ESPERANCA |  |
+| 34 | FOGUEIRA |  |
+| 35 | GRANDEZA |  |
+| 36 | TARTARUGA | **NEW** |
+| 37 | GOLFINHO | **NEW** |
+| 38 | PINGUIM | **NEW** |
+| 39 | ESQUILO | **NEW** |
+| 40 | PAPAGAIO | **NEW** |
+| 41 | JOANINHA | **NEW** |
+| 42 | ABACAXI | **NEW** |
+| 43 | MELANCIA | **NEW** |
+| 44 | MORANGO | **NEW** |
+| 45 | BISCOITO | **NEW** |
+| 46 | CASTELO | **NEW** |
+| 47 | FOGUETE | **NEW** |
+| 48 | BICICLETA | **NEW** |
+| 49 | MOCHILA | **NEW** |
+| 50 | CADERNO | **NEW** |
+| 51 | PALMEIRA | **NEW** |
+| 52 | COGUMELO | **NEW** |

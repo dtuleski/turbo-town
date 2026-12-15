@@ -16,16 +16,6 @@ const LETTERS = /^[A-Z]+$/
 
 /** Hangman setup page: up to 5, 6-10, 11+ letters (13 is the longest word the game had before). */
 const HANGMAN_LENGTH: Record<Level, [number, number]> = { easy: [3, 5], medium: [6, 10], hard: [11, 13] }
-/**
- * Words the game had before this list was extended that do not fit the setup page's length. They
- * stay in the game but do not count toward the 50.
- */
-const HANGMAN_LEGACY_OUT_OF_RANGE: Record<string, readonly string[]> = {
-  'en/hard': ['JELLYFISH', 'SKATEBOARD', 'XYLOPHONE', 'BLACKSMITH', 'DRAGONFLY', 'TRAMPOLINE', 'WOODPECKER', 'THUMBTACK'],
-  'es/hard': ['FOTOGRAFIA', 'TERMOMETRO', 'VECINDARIO', 'TRAMPOLIN'],
-  'pt/easy': ['QUEIJO'],
-  'pt/hard': ['FOTOGRAFIA', 'IMAGINACAO', 'TERMOMETRO', 'GAFANHOTO', 'VIZINHANCA', 'TRAMPOLIM', 'COMPUTADOR', 'MATEMATICA'],
-}
 /** Word Puzzle: the length range each level had before, never longer than the grid. */
 const WORD_PUZZLE_LENGTH: Record<Level, [number, number]> = { easy: [3, 5], medium: [4, 7], hard: [6, 12] }
 const WORD_PUZZLE_GRID: Record<Level, number> = { easy: 10, medium: 12, hard: 15 }
@@ -83,7 +73,7 @@ function expectAtLeast50(playable: Record<string, number>) {
 
 describe('Hangman word lists', () => {
   it('have 50+ playable words per level and language, no repeats, and fit the level', () => {
-    expectAtLeast50(checkGame(wordsOnly(hangmanLists()), HANGMAN_LENGTH, HANGMAN_LEGACY_OUT_OF_RANGE))
+    expectAtLeast50(checkGame(wordsOnly(hangmanLists()), HANGMAN_LENGTH))
   })
 
   it('give every word a hint and a category', () => {

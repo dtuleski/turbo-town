@@ -60,17 +60,17 @@
     "en": {
       "easy": 52,
       "medium": 52,
-      "hard": 60
+      "hard": 51
     },
     "es": {
       "easy": 52,
       "medium": 52,
-      "hard": 56
+      "hard": 52
     },
     "pt": {
-      "easy": 53,
+      "easy": 52,
       "medium": 52,
-      "hard": 60
+      "hard": 52
     }
   },
   "hangmanMaxWrong": 6,
@@ -82,14 +82,14 @@
       "hard": 52
     },
     "es": {
-      "easy": 53,
+      "easy": 52,
       "medium": 52,
       "hard": 52
     },
     "pt": {
-      "easy": 56,
+      "easy": 52,
       "medium": 52,
-      "hard": 53
+      "hard": 52
     }
   },
   "bubblePop": {
