@@ -1,0 +1,424 @@
+{
+  "adjectives": [
+    "Blue",
+    "Brave",
+    "Bright",
+    "Bouncy",
+    "Calm",
+    "Clever",
+    "Cosmic",
+    "Cozy",
+    "Daring",
+    "Dizzy",
+    "Eager",
+    "Fancy",
+    "Fluffy",
+    "Friendly",
+    "Gentle",
+    "Giggly",
+    "Golden",
+    "Happy",
+    "Jolly",
+    "Lucky",
+    "Mighty",
+    "Noble",
+    "Peppy",
+    "Quick",
+    "Silver",
+    "Sleepy",
+    "Speedy",
+    "Sunny",
+    "Super",
+    "Swift",
+    "Witty",
+    "Zippy"
+  ],
+  "nouns": [
+    "Badger",
+    "Beaver",
+    "Comet",
+    "Dolphin",
+    "Dragon",
+    "Falcon",
+    "Fox",
+    "Gecko",
+    "Hippo",
+    "Jaguar",
+    "Kitten",
+    "Koala",
+    "Lion",
+    "Llama",
+    "Moose",
+    "Narwhal",
+    "Otter",
+    "Owl",
+    "Panda",
+    "Penguin",
+    "Pirate",
+    "Planet",
+    "Puffin",
+    "Rabbit",
+    "Robot",
+    "Rocket",
+    "Squid",
+    "Tiger",
+    "Turtle",
+    "Unicorn",
+    "Wizard",
+    "Yeti"
+  ],
+  "blockedStems": [
+    "fuck",
+    "shit",
+    "bitch",
+    "cunt",
+    "nigg",
+    "fagg",
+    "porn",
+    "sex",
+    "penis",
+    "vagina",
+    "dick",
+    "pussy",
+    "whore",
+    "slut",
+    "bastard",
+    "wank",
+    "twat",
+    "boob",
+    "nazi",
+    "hitler",
+    "kkk",
+    "puta",
+    "puto",
+    "mierda",
+    "pendej",
+    "cabron",
+    "verga",
+    "chinga",
+    "marica",
+    "joder",
+    "porra",
+    "caralh",
+    "buceta",
+    "merda",
+    "foder",
+    "foda",
+    "viado",
+    "cuzao",
+    "piroca",
+    "xoxota",
+    "bosta"
+  ],
+  "blockedWords": [
+    "ass",
+    "asses",
+    "cock",
+    "cum",
+    "tit",
+    "tits",
+    "fag",
+    "rape",
+    "damn",
+    "crap",
+    "hoe",
+    "culo"
+  ],
+  "reserved": [
+    "admin",
+    "administrator",
+    "dashden",
+    "moderator",
+    "mod",
+    "support",
+    "staff",
+    "official",
+    "system",
+    "root",
+    "null",
+    "undefined",
+    "unknown",
+    "player",
+    "user",
+    "guest",
+    "anonymous",
+    "deleted",
+    "dtuleski",
+    "bentuleski"
+  ],
+  "reservedPrefixes": [
+    "admin",
+    "dashden",
+    "moderator",
+    "official",
+    "support"
+  ],
+  "federatedPrefixes": [
+    "google_",
+    "signinwithapple_",
+    "facebook_",
+    "loginwithamazon_"
+  ],
+  "suggestions": [
+    {
+      "sub": "00000000-0000-4000-8000-000000000000",
+      "nickname": "NobleRocket15"
+    },
+    {
+      "sub": "00000001-0000-4000-8000-000000000000",
+      "nickname": "EagerKitten56"
+    },
+    {
+      "sub": "00000002-0000-4000-8000-000000000000",
+      "nickname": "CozyUnicorn43"
+    },
+    {
+      "sub": "00000003-0000-4000-8000-000000000000",
+      "nickname": "CalmRobot53"
+    },
+    {
+      "sub": "00000004-0000-4000-8000-000000000000",
+      "nickname": "BraveLion44"
+    },
+    {
+      "sub": "00000005-0000-4000-8000-000000000000",
+      "nickname": "CosmicUnicorn96"
+    },
+    {
+      "sub": "00000006-0000-4000-8000-000000000000",
+      "nickname": "BouncyMoose86"
+    },
+    {
+      "sub": "00000007-0000-4000-8000-000000000000",
+      "nickname": "BlueGecko50"
+    },
+    {
+      "sub": "00000008-0000-4000-8000-000000000000",
+      "nickname": "SwiftBeaver39"
+    },
+    {
+      "sub": "00000009-0000-4000-8000-000000000000",
+      "nickname": "JollyRocket65"
+    },
+    {
+      "sub": "0000000a-0000-4000-8000-000000000000",
+      "nickname": "SpeedyKoala33"
+    },
+    {
+      "sub": "0000000b-0000-4000-8000-000000000000",
+      "nickname": "QuickKitten54"
+    },
+    {
+      "sub": "0000000c-0000-4000-8000-000000000000",
+      "nickname": "MightyTiger86"
+    },
+    {
+      "sub": "0000000d-0000-4000-8000-000000000000",
+      "nickname": "HappyBeaver68"
+    },
+    {
+      "sub": "0000000e-0000-4000-8000-000000000000",
+      "nickname": "PeppyHippo97"
+    },
+    {
+      "sub": "0000000f-0000-4000-8000-000000000000",
+      "nickname": "LuckyPlanet44"
+    },
+    {
+      "sub": "00000010-0000-4000-8000-000000000000",
+      "nickname": "MightyOwl49"
+    },
+    {
+      "sub": "00000011-0000-4000-8000-000000000000",
+      "nickname": "QuickBadger17"
+    },
+    {
+      "sub": "00000012-0000-4000-8000-000000000000",
+      "nickname": "SpeedyBeaver86"
+    },
+    {
+      "sub": "00000013-0000-4000-8000-000000000000",
+      "nickname": "CleverYeti71"
+    }
+  ],
+  "validations": [
+    {
+      "input": "  ana_s ",
+      "error": null,
+      "nickname": "ana_s"
+    },
+    {
+      "input": "BlueRocket42",
+      "error": null,
+      "nickname": "BlueRocket42"
+    },
+    {
+      "input": "Peacock",
+      "error": null,
+      "nickname": "Peacock"
+    },
+    {
+      "input": "Grasshopper",
+      "error": null,
+      "nickname": "Grasshopper"
+    },
+    {
+      "input": "Classic_Bass",
+      "error": null,
+      "nickname": "Classic_Bass"
+    },
+    {
+      "input": "GrapeJuice",
+      "error": null,
+      "nickname": "GrapeJuice"
+    },
+    {
+      "input": "abc",
+      "error": null,
+      "nickname": "abc"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaa",
+      "error": null,
+      "nickname": "aaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "input": "ab",
+      "error": "NICKNAME_LENGTH",
+      "nickname": null
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaa",
+      "error": "NICKNAME_LENGTH",
+      "nickname": null
+    },
+    {
+      "input": "   ",
+      "error": "NICKNAME_LENGTH",
+      "nickname": null
+    },
+    {
+      "input": null,
+      "error": "NICKNAME_LENGTH",
+      "nickname": null
+    },
+    {
+      "input": "blue rocket",
+      "error": "NICKNAME_CHARS",
+      "nickname": null
+    },
+    {
+      "input": "José",
+      "error": "NICKNAME_CHARS",
+      "nickname": null
+    },
+    {
+      "input": "bad-name",
+      "error": "NICKNAME_CHARS",
+      "nickname": null
+    },
+    {
+      "input": "Admin",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "admin_99",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Administrator",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Dashden_Fan",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Google_123",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "SignInWithApple_9",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "facebook_1",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "dtuleski",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "User42",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Support_Team",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "sh1tface",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "BigCock",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "kick_ass",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Fuck_you",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "pendejo",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "Merda123",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "b00bs",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "DTuleski",
+      "current": "dtuleski",
+      "error": null,
+      "nickname": "DTuleski"
+    },
+    {
+      "input": "DTuleski",
+      "current": "someone",
+      "error": "NICKNAME_NOT_ALLOWED",
+      "nickname": null
+    },
+    {
+      "input": "a b",
+      "current": "a b",
+      "error": "NICKNAME_CHARS",
+      "nickname": null
+    }
+  ]
+}

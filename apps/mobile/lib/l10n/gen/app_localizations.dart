@@ -8823,6 +8823,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See plans'**
   String get quest_seePlans;
+
+  /// No description provided for @nickname_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your nickname'**
+  String get nickname_title;
+
+  /// No description provided for @nickname_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the name other players see on the leaderboards. We picked one for you. Keep it or make your own.'**
+  String get nickname_body;
+
+  /// No description provided for @nickname_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: keep your real name and email private.'**
+  String get nickname_tip;
+
+  /// No description provided for @nickname_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get nickname_label;
+
+  /// No description provided for @nickname_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 20 letters, numbers or underscores'**
+  String get nickname_hint;
+
+  /// No description provided for @nickname_shuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another'**
+  String get nickname_shuffle;
+
+  /// No description provided for @nickname_notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get nickname_notNow;
+
+  /// No description provided for @nickname_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change nickname'**
+  String get nickname_change;
+
+  /// No description provided for @nickname_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname saved!'**
+  String get nickname_saved;
+
+  /// No description provided for @nickname_errLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3 to 20 characters.'**
+  String get nickname_errLength;
+
+  /// No description provided for @nickname_errChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters, numbers and underscores (no spaces).'**
+  String get nickname_errChars;
+
+  /// No description provided for @nickname_errNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That nickname is not allowed. Please pick another one.'**
+  String get nickname_errNotAllowed;
+
+  /// No description provided for @nickname_errTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That nickname is already taken. Try another one.'**
+  String get nickname_errTaken;
+
+  /// No description provided for @nickname_errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nickname could not be saved. Please try again.'**
+  String get nickname_errGeneric;
 }
 
 class _AppLocalizationsDelegate

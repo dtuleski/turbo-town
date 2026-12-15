@@ -114,4 +114,23 @@ void main() {
     await service.signOut();
     expect(client.calls, isEmpty);
   });
+
+  test('forceRefresh without a stored refresh token makes no call', () async {
+    expect(await service.forceRefresh(), isNull);
+    expect(client.calls, isEmpty);
+  });
+
+  test('forceRefresh refreshes with the stored refresh token', () async {
+    await storage.saveSession(
+      idToken: 'id',
+      accessToken: 'access-token',
+      refreshToken: 'refresh-1',
+      username: 'SignInWithApple_1',
+    );
+    // The fake returns no tokens, so the refresh reports failure (null).
+    expect(await service.forceRefresh(), isNull);
+    final call = client.calls.where((c) => c.operation == 'InitiateAuth').single;
+    expect(call.params['AuthFlow'], 'REFRESH_TOKEN_AUTH');
+    expect((call.params['AuthParameters'] as Map)['REFRESH_TOKEN'], 'refresh-1');
+  });
 }

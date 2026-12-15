@@ -2460,5 +2460,19 @@
   "auth_showPassword": "Mostrar contraseña",
   "auth_hidePassword": "Ocultar contraseña",
   "quest_paidWorld": "Este mundo está incluido en los planes de pago.",
-  "quest_seePlans": "Ver planes"
+  "quest_seePlans": "Ver planes",
+  "nickname_title": "Elige tu apodo",
+  "nickname_body": "Este es el nombre que ven los demás jugadores en las clasificaciones. Elegimos uno para ti. Quédatelo o crea el tuyo.",
+  "nickname_tip": "Consejo: mantén en privado tu nombre real y tu correo.",
+  "nickname_label": "Apodo",
+  "nickname_hint": "De 3 a 20 letras, números o guiones bajos",
+  "nickname_shuffle": "Probar otro",
+  "nickname_notNow": "Ahora no",
+  "nickname_change": "Cambiar apodo",
+  "nickname_saved": "¡Apodo guardado!",
+  "nickname_errLength": "Usa de 3 a 20 caracteres.",
+  "nickname_errChars": "Usa solo letras, números y guiones bajos (sin espacios).",
+  "nickname_errNotAllowed": "Ese apodo no está permitido. Elige otro.",
+  "nickname_errTaken": "Ese apodo ya está en uso. Prueba otro.",
+  "nickname_errGeneric": "No se pudo guardar tu apodo. Inténtalo de nuevo."
 }

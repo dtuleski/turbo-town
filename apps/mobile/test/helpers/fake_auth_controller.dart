@@ -64,4 +64,13 @@ class FakeAuthController extends StateNotifier<AuthState>
 
   @override
   void clearError() => state = state.copyWith(clearError: true);
+
+  /// Nicknames passed to [nicknameSaved], in order.
+  final List<String> savedNicknames = [];
+
+  @override
+  Future<void> nicknameSaved(String nickname) async {
+    savedNicknames.add(nickname);
+    state = state.copyWith(displayName: nickname, needsNickname: false);
+  }
 }

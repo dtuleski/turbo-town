@@ -178,6 +178,20 @@ class FakeProfileApi implements ProfileApi {
     return appleActive;
   }
 
+  /// Nicknames sent to the server, in order.
+  final List<String> nicknames = [];
+
+  /// When set, [setNickname] fails with this server error code.
+  String? nicknameErrorCode;
+
+  @override
+  Future<String> setNickname(String nickname) async {
+    final code = nicknameErrorCode;
+    if (code != null) throw GameApiException('x', code: code);
+    nicknames.add(nickname);
+    return nickname;
+  }
+
   @override
   Future<void> submitContactForm({
     required ContactType type,

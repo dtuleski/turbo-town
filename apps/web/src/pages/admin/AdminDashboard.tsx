@@ -4,7 +4,9 @@ import { getReviewStats, ReviewStats } from '@/api/game';
 import { fetchAuthSession } from 'aws-amplify/auth';
 import Button from '@/components/common/Button';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
+import { providerLabelKey, shortUserId } from '@/utils/adminUsers';
 
 // Direct API call to bypass GraphQL parsing issues
 const fetchAdminAnalyticsDirect = async (): Promise<AdminAnalytics> => {
@@ -124,6 +126,7 @@ const fetchAdminAnalyticsDirect = async (): Promise<AdminAnalytics> => {
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const isAdmin = useAdminGuard();
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
   const [users, setUsers] = useState<AdminUserInfo[]>([]);
@@ -565,6 +568,9 @@ const AdminDashboard = () => {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {user.username}
+                          <div className="text-xs font-mono text-gray-400" title={`${t('admin.userId')}: ${user.userId}`}>
+                            #{shortUserId(user.userId)}
+                          </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {user.email}
@@ -737,6 +743,7 @@ const AdminDashboard = () => {
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('admin.signIn')}</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Confirmed</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tier</th>
@@ -752,14 +759,36 @@ const AdminDashboard = () => {
                       <tr key={user.userId} className="hover:bg-gray-50">
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                           {user.username}
+                          <div className="text-xs font-mono text-gray-400" title={`${t('admin.userId')}: ${user.userId}`}>
+                            #{shortUserId(user.userId)}
+                          </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {user.email}
                         </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm">
+                          {(user.signInProviders ?? []).length > 0 ? (
+                            <div className="flex gap-1">
+                              {(user.signInProviders ?? []).map((provider) => {
+                                const key = providerLabelKey(provider);
+                                return (
+                                  <span
+                                    key={provider}
+                                    className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800"
+                                  >
+                                    {key ? t(key) : provider}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
+                        </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {user.cognitoStatus === 'CONFIRMED' || user.cognitoStatus === 'EXTERNAL_PROVIDER' ? (
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              {user.cognitoStatus === 'EXTERNAL_PROVIDER' ? '✓ Google' : '✓ Confirmed'}
+                              ✓ Confirmed
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">

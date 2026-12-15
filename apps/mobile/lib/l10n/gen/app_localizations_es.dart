@@ -4999,4 +4999,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quest_seePlans => 'Ver planes';
+
+  @override
+  String get nickname_title => 'Elige tu apodo';
+
+  @override
+  String get nickname_body =>
+      'Este es el nombre que ven los demás jugadores en las clasificaciones. Elegimos uno para ti. Quédatelo o crea el tuyo.';
+
+  @override
+  String get nickname_tip =>
+      'Consejo: mantén en privado tu nombre real y tu correo.';
+
+  @override
+  String get nickname_label => 'Apodo';
+
+  @override
+  String get nickname_hint => 'De 3 a 20 letras, números o guiones bajos';
+
+  @override
+  String get nickname_shuffle => 'Probar otro';
+
+  @override
+  String get nickname_notNow => 'Ahora no';
+
+  @override
+  String get nickname_change => 'Cambiar apodo';
+
+  @override
+  String get nickname_saved => '¡Apodo guardado!';
+
+  @override
+  String get nickname_errLength => 'Usa de 3 a 20 caracteres.';
+
+  @override
+  String get nickname_errChars =>
+      'Usa solo letras, números y guiones bajos (sin espacios).';
+
+  @override
+  String get nickname_errNotAllowed =>
+      'Ese apodo no está permitido. Elige otro.';
+
+  @override
+  String get nickname_errTaken => 'Ese apodo ya está en uso. Prueba otro.';
+
+  @override
+  String get nickname_errGeneric =>
+      'No se pudo guardar tu apodo. Inténtalo de nuevo.';
 }

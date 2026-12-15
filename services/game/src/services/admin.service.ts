@@ -1,6 +1,7 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, ScanCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { CognitoIdentityProviderClient, ListUsersCommand, AdminDeleteUserCommand } from '@aws-sdk/client-cognito-identity-provider';
+import { listAllCognitoUsers, toAdminCognitoUser } from '../utils/cognito-users';
 
 const dynamoDBClient = new DynamoDBClient({});
 const docClient = DynamoDBDocumentClient.from(dynamoDBClient);
@@ -21,6 +22,8 @@ interface AdminUserInfo {
   createdAt: string;
   todayPlays: number;
   cognitoStatus: string;
+  /** "email", "google", "apple", ... (see utils/cognito-users.ts signInProvidersOf). */
+  signInProviders: string[];
   rateLimit: {
     tier: string;
     limit: number;
@@ -293,6 +296,7 @@ export class AdminService {
         createdAt: user.createdAt,
         todayPlays: todayGames.length,
         cognitoStatus: user.cognitoStatus || 'UNKNOWN',
+        signInProviders: user.signInProviders,
         rateLimit: {
           tier,
           limit,
@@ -394,26 +398,15 @@ export class AdminService {
 
   private async getCognitoUsers() {
     console.log('AdminService: Querying Cognito user pool:', USER_POOL_ID);
-    const result = await cognitoClient.send(
-      new ListUsersCommand({
-        UserPoolId: USER_POOL_ID,
-        Limit: 60
-      })
-    );
+    // All pages: ListUsers returns at most 60 users per call.
+    const users = await listAllCognitoUsers(cognitoClient, USER_POOL_ID);
 
     console.log('AdminService: Cognito users query result:', {
-      count: result.Users?.length || 0
+      count: users.length
     });
 
-    return (result.Users || []).map((user: any) => ({
-      userId: user.Attributes?.find((a: any) => a.Name === 'sub')?.Value || user.Username || '',
-      email: user.Attributes?.find((a: any) => a.Name === 'email')?.Value || '',
-      username: user.Attributes?.find((a: any) => a.Name === 'preferred_username')?.Value || 
-                user.Attributes?.find((a: any) => a.Name === 'name')?.Value || 
-                'Unknown',
-      createdAt: user.UserCreateDate?.toISOString() || new Date().toISOString(),
-      cognitoStatus: user.UserStatus || 'UNKNOWN'
-    }));
+    // Names follow the public display name rule (never "Unknown", never the email).
+    return users.map(toAdminCognitoUser);
   }
 
   private calculateActivityPeriod(games: any[]) {

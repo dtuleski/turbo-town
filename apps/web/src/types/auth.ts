@@ -5,6 +5,8 @@ export interface User {
   tier: 'FREE' | 'LIGHT' | 'STANDARD' | 'PREMIUM'
   createdAt: string
   updatedAt: string
+  /** True when the account has no name of its own: `username` is then the suggested nickname. */
+  needsNickname?: boolean
 }
 
 export interface LoginInput {
@@ -52,4 +54,6 @@ export interface AuthContextType {
   updateProfile: (input: UpdateProfileInput) => Promise<void>
   confirmEmail: (email: string, code: string) => Promise<void>
   resendCode: (email: string) => Promise<void>
+  /** Refreshes the tokens and re-reads the attributes (after the nickname changes). */
+  refreshUser: () => Promise<void>
 }

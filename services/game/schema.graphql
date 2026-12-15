@@ -30,6 +30,14 @@ type Mutation {
   # Time zone and language for local-time sends (8am digest, 12pm challenge push). Always available.
   # Only the given fields are saved; the daily digest toggle is not changed.
   saveNotificationSettings(input: NotificationSettingsInput!): NotificationSettings!
+  # Sets the caller's public nickname (Cognito preferred_username). Validated on the server
+  # (packages/shared nickname rules) and unique ignoring case. Error codes: NICKNAME_LENGTH,
+  # NICKNAME_CHARS, NICKNAME_NOT_ALLOWED, NICKNAME_TAKEN.
+  setNickname(nickname: String!): NicknameResult!
+}
+
+type NicknameResult {
+  nickname: String!
 }
 
 # Queries
@@ -481,6 +489,9 @@ type AdminUserInfo {
   lastActive: String # ISO 8601
   createdAt: String! # ISO 8601
   todayPlays: Int!
+  cognitoStatus: String!
+  # How the user signs in: "email" (native account), "google", "apple", ...
+  signInProviders: [String!]!
   rateLimit: RateLimitInfo!
 }
 

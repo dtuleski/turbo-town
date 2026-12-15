@@ -310,7 +310,15 @@ class CognitoService {
     if (cached != null && !_isExpired(cached)) {
       return cached;
     }
+    return _refresh();
+  }
 
+  /// Refresh the tokens now, even when the cached ID token is still valid
+  /// (after a nickname change, so API calls carry the new name). Returns the
+  /// new ID token, or null when there is no session or the refresh fails.
+  Future<String?> forceRefresh() => _refresh();
+
+  Future<String?> _refresh() async {
     final username = await _storage.username;
     final refreshToken = await _storage.refreshToken;
     if (username == null || refreshToken == null) {

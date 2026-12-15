@@ -2495,5 +2495,19 @@
   "auth_showPassword": "Show password",
   "auth_hidePassword": "Hide password",
   "quest_paidWorld": "This world is included with a paid plan.",
-  "quest_seePlans": "See plans"
+  "quest_seePlans": "See plans",
+  "nickname_title": "Choose your nickname",
+  "nickname_body": "This is the name other players see on the leaderboards. We picked one for you. Keep it or make your own.",
+  "nickname_tip": "Tip: keep your real name and email private.",
+  "nickname_label": "Nickname",
+  "nickname_hint": "3 to 20 letters, numbers or underscores",
+  "nickname_shuffle": "Try another",
+  "nickname_notNow": "Not now",
+  "nickname_change": "Change nickname",
+  "nickname_saved": "Nickname saved!",
+  "nickname_errLength": "Use 3 to 20 characters.",
+  "nickname_errChars": "Use only letters, numbers and underscores (no spaces).",
+  "nickname_errNotAllowed": "That nickname is not allowed. Please pick another one.",
+  "nickname_errTaken": "That nickname is already taken. Try another one.",
+  "nickname_errGeneric": "Your nickname could not be saved. Please try again."
 }

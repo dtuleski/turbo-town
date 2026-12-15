@@ -256,6 +256,9 @@ export class LambdaStack extends cdk.Stack {
         actions: [
           'cognito-idp:ListUsers',
           'cognito-idp:AdminGetUser',
+          // setNickname writes preferred_username. Prod gets this from an owner-run inline
+          // policy (scripts/iam/game-lambda-set-nickname-policy.json); never `cdk deploy` here.
+          'cognito-idp:AdminUpdateUserAttributes',
         ],
         resources: [props.userPool.userPoolArn],
       })

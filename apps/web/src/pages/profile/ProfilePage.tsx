@@ -2,10 +2,13 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/context/AuthContext'
 import { getEmailPrefs, setEmailPrefs } from '@/api/game'
+import NicknameDialog from '@/components/profile/NicknameDialog'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
   const { user } = useAuth()
+  const [nicknameOpen, setNicknameOpen] = useState(false)
+  const [nicknameSaved, setNicknameSaved] = useState(false)
   const [dailyDigest, setDailyDigest] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -42,7 +45,25 @@ const ProfilePage = () => {
           <div className="text-6xl mb-4">👤</div>
           <h2 className="text-2xl font-bold">{user?.username}</h2>
           <p className="text-text-secondary">{user?.email}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setNicknameSaved(false)
+              setNicknameOpen(true)
+            }}
+            className="mt-2 text-sm font-medium text-primary-blue hover:underline"
+          >
+            ✏️ {t('nickname.change')}
+          </button>
+          {nicknameSaved && <p className="mt-1 text-sm text-status-success">{t('nickname.saved')}</p>}
         </div>
+        <NicknameDialog
+          isOpen={nicknameOpen}
+          initialValue={user?.username ?? ''}
+          allowSkip={false}
+          onSaved={() => setNicknameSaved(true)}
+          onClose={() => setNicknameOpen(false)}
+        />
 
         <div className="border-t pt-6">
           <div className="space-y-4">

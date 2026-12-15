@@ -26,19 +26,25 @@ class AuthState {
     this.error,
     this.errorCode,
     this.isBusy = false,
+    this.needsNickname = false,
   });
 
   final AuthStatus status;
   final String? email;
   final String? username;
 
-  /// Friendly name for the UI. Never a raw `Google_<id>` username.
+  /// Public name for the UI (same rule as the server). Never a raw
+  /// `Google_<id>` / `SignInWithApple_<id>` username or the email.
   final String? displayName;
   final String? error;
 
   /// Cognito/app error code behind [error], used to pick a localized message.
   final String? errorCode;
   final bool isBusy;
+
+  /// The account has no name of its own: [displayName] is the suggested
+  /// nickname and the app offers the nickname prompt once.
+  final bool needsNickname;
 
   AuthState copyWith({
     AuthStatus? status,
@@ -49,6 +55,7 @@ class AuthState {
     String? errorCode,
     bool clearError = false,
     bool? isBusy,
+    bool? needsNickname,
   }) {
     return AuthState(
       status: status ?? this.status,
@@ -58,6 +65,7 @@ class AuthState {
       error: clearError ? null : (error ?? this.error),
       errorCode: clearError ? null : (errorCode ?? this.errorCode),
       isBusy: isBusy ?? this.isBusy,
+      needsNickname: needsNickname ?? this.needsNickname,
     );
   }
 }
@@ -80,11 +88,13 @@ class AuthController extends StateNotifier<AuthState> {
   Future<void> _restore() async {
     final token = await _cognito.getValidIdToken();
     if (token != null) {
+      final idToken = await _storage.idToken;
       state = state.copyWith(
         status: AuthStatus.authenticated,
         email: await _storage.email,
         username: await _storage.username,
-        displayName: displayNameFromIdToken(await _storage.idToken),
+        displayName: displayNameFromIdToken(idToken),
+        needsNickname: needsNicknameFromIdToken(idToken),
       );
     } else {
       state = state.copyWith(status: AuthStatus.unauthenticated);
@@ -95,11 +105,13 @@ class AuthController extends StateNotifier<AuthState> {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
       await _cognito.signIn(username, password);
+      final idToken = await _storage.idToken;
       state = state.copyWith(
         status: AuthStatus.authenticated,
         email: await _storage.email,
         username: await _storage.username,
-        displayName: displayNameFromIdToken(await _storage.idToken),
+        displayName: displayNameFromIdToken(idToken),
+        needsNickname: needsNicknameFromIdToken(idToken),
         isBusy: false,
       );
     } on AuthException catch (e) {
@@ -116,11 +128,13 @@ class AuthController extends StateNotifier<AuthState> {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
       await signIn();
+      final idToken = await _storage.idToken;
       state = state.copyWith(
         status: AuthStatus.authenticated,
         email: await _storage.email,
         username: await _storage.username,
-        displayName: displayNameFromIdToken(await _storage.idToken),
+        displayName: displayNameFromIdToken(idToken),
+        needsNickname: needsNicknameFromIdToken(idToken),
         isBusy: false,
       );
     } on AuthException catch (e) {
@@ -244,6 +258,13 @@ class AuthController extends StateNotifier<AuthState> {
   }
 
   void clearError() => state = state.copyWith(clearError: true);
+
+  /// After the server saved [nickname]: refresh the tokens so API calls
+  /// (leaderboards) carry the new preferred_username, and show it.
+  Future<void> nicknameSaved(String nickname) async {
+    await _cognito.forceRefresh();
+    state = state.copyWith(displayName: nickname, needsNickname: false);
+  }
 }
 
 final authControllerProvider =

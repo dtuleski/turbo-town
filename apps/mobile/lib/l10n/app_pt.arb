@@ -2460,5 +2460,19 @@
   "auth_showPassword": "Mostrar senha",
   "auth_hidePassword": "Ocultar senha",
   "quest_paidWorld": "Este mundo está incluído nos planos pagos.",
-  "quest_seePlans": "Ver planos"
+  "quest_seePlans": "Ver planos",
+  "nickname_title": "Escolha seu apelido",
+  "nickname_body": "Este é o nome que os outros jogadores veem nas classificações. Escolhemos um para você. Fique com ele ou crie o seu.",
+  "nickname_tip": "Dica: mantenha seu nome real e seu e-mail em segredo.",
+  "nickname_label": "Apelido",
+  "nickname_hint": "De 3 a 20 letras, números ou sublinhados",
+  "nickname_shuffle": "Tentar outro",
+  "nickname_notNow": "Agora não",
+  "nickname_change": "Alterar apelido",
+  "nickname_saved": "Apelido salvo!",
+  "nickname_errLength": "Use de 3 a 20 caracteres.",
+  "nickname_errChars": "Use apenas letras, números e sublinhados (sem espaços).",
+  "nickname_errNotAllowed": "Esse apelido não é permitido. Escolha outro.",
+  "nickname_errTaken": "Esse apelido já está em uso. Tente outro.",
+  "nickname_errGeneric": "Não foi possível salvar seu apelido. Tente novamente."
 }

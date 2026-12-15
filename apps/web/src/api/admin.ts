@@ -11,6 +11,8 @@ export interface AdminUserInfo {
   createdAt: string;
   todayPlays: number;
   cognitoStatus: string;
+  /** "email", "google", "apple", ... Optional: absent until the game Lambda with this field is deployed. */
+  signInProviders?: string[];
   rateLimit: {
     tier: string;
     limit: number;
@@ -140,6 +142,7 @@ const LIST_ALL_USERS = gql`
         createdAt
         todayPlays
         cognitoStatus
+        signInProviders
         rateLimit {
           tier
           limit

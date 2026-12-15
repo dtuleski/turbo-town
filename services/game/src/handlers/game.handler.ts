@@ -24,6 +24,7 @@ import { ContactService } from '../services/contact.service';
 import { AppError, SubscriptionTier } from '@memory-game/shared';
 import { AppleService } from '../services/apple.service';
 import { AccountDeletionService, createAccountDeletionService } from '../services/account-deletion.service';
+import { NicknameService, createNicknameService } from '../services/nickname.service';
 import { CognitoIdentityProviderClient, ListUsersCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -37,13 +38,13 @@ import { logger } from '../utils/logger';
 import { GraphQLContext, GraphQLResponse } from '../types';
 
 const ADMIN_EMAILS = ['diegotuleski@gmail.com', 'diego.tuleski@gmail.com', 'benjamintuleski@gmail.com'];
-const ADMIN_USERNAMES = ['dtuleski', 'bentuleski'];
 
 // In-memory rate limit for checkout sessions (resets on cold start)
 const checkoutRateLimits = new Map<string, number[]>();
 
-function isAdminUser(username?: string, email?: string): boolean {
-  return ADMIN_USERNAMES.includes(username || '') || ADMIN_EMAILS.includes(email || '');
+// Admin by account email only: usernames are player-chosen public nicknames, not an identity.
+function isAdminUser(_username?: string, email?: string): boolean {
+  return ADMIN_EMAILS.includes(email || '');
 }
 
 /**
@@ -352,6 +353,10 @@ export class GameHandler {
         if (!isAdminUser(username, email)) throw new Error('Unauthorized: Admin only');
         return { users: await this.emailPrefsService.getOptedInUsers() };
 
+      // Public nickname (validated and checked for uniqueness on the server)
+      case 'setNickname':
+        return this.getNicknameService().setNickname(userId, variables.nickname);
+
       // Contact form
       case 'submitContactForm':
         return this.contactService.submitContactForm(userId, username || 'Unknown', email || '', variables.input);
@@ -529,6 +534,14 @@ export class GameHandler {
   private getAppleService(): AppleService {
     if (!this.appleService) this.appleService = new AppleService(this.subscriptionRepository);
     return this.appleService;
+  }
+
+  private nicknameService?: NicknameService;
+
+  /** Created on first use, like the Apple service. */
+  private getNicknameService(): NicknameService {
+    if (!this.nicknameService) this.nicknameService = createNicknameService();
+    return this.nicknameService;
   }
 
   /**
