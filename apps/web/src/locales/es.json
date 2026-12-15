@@ -1365,5 +1365,30 @@
       "notPlayed": "No jugaste este desafío. El desafío de hoy te espera en el centro de juegos.",
       "toHub": "Ir al desafío de hoy"
     }
+  },
+  "nickname": {
+    "title": "Elige tu apodo",
+    "body": "Este es el nombre que ven los demás jugadores en las clasificaciones. Elegimos uno para ti. Quédatelo o crea el tuyo.",
+    "tip": "Consejo: mantén en privado tu nombre real y tu correo.",
+    "label": "Apodo",
+    "hint": "De 3 a 20 letras, números o guiones bajos",
+    "shuffle": "Probar otro",
+    "notNow": "Ahora no",
+    "change": "Cambiar apodo",
+    "saved": "¡Apodo guardado!",
+    "errLength": "Usa de 3 a 20 caracteres.",
+    "errChars": "Usa solo letras, números y guiones bajos (sin espacios).",
+    "errNotAllowed": "Ese apodo no está permitido. Elige otro.",
+    "errTaken": "Ese apodo ya está en uso. Prueba otro.",
+    "errGeneric": "No se pudo guardar tu apodo. Inténtalo de nuevo."
+  },
+  "admin": {
+    "signIn": "Inicio de sesión",
+    "userId": "ID de usuario",
+    "provider": {
+      "email": "Correo",
+      "google": "Google",
+      "apple": "Apple"
+    }
   }
 }

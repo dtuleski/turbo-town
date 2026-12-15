@@ -4,6 +4,7 @@ import type { User, AuthContextType, LoginInput, RegisterInput, UpdateProfileInp
 import { storage } from '@/utils/storage'
 import { STORAGE_KEYS } from '@/config/constants'
 import { canStartGame } from '@/api/game'
+import { userFromClaims } from '@/utils/authUser'
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
@@ -39,7 +40,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           if (payload) {
             attributes = {
               email: payload.email as string,
-              preferred_username: payload['cognito:username'] as string,
+              preferred_username: payload.preferred_username as string,
               name: payload.name as string,
               given_name: payload.given_name as string,
             }
@@ -48,24 +49,14 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         
         if (currentUser && session.tokens) {
           // For OAuth/federated users, also check ID token payload for name
-          const payload = session.tokens?.idToken?.payload as Record<string, any> | undefined
-          const displayName = attributes.name
-            || payload?.name as string
-            || attributes.given_name
-            || payload?.given_name as string
-            || (attributes.preferred_username?.startsWith('Google_') ? undefined : attributes.preferred_username)
-            || attributes.email?.split('@')[0]
-            || 'User'
-
-          // Create user object from Cognito user
-          const user: User = {
-            id: currentUser.userId,
-            email: attributes.email || payload?.email as string || currentUser.signInDetails?.loginId || '',
-            username: displayName,
-            tier: 'FREE', // Default tier, should be fetched from backend
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-          }
+          const payload = session.tokens?.idToken?.payload as Record<string, unknown> | undefined
+          // Default tier, the real one is fetched from the backend below
+          const user = userFromClaims({
+            userId: currentUser.userId,
+            attributes,
+            payload,
+            fallbackEmail: currentUser.signInDetails?.loginId,
+          })
           
           setUser(user)
           
@@ -115,14 +106,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         const session = await fetchAuthSession()
         const attributes = await fetchUserAttributes()
         
-        const user: User = {
-          id: currentUser.userId,
-          email: attributes.email || normalizedEmail,
-          username: attributes.preferred_username || attributes.name || attributes.email?.split('@')[0] || 'User',
-          tier: 'FREE',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        }
+        const user = userFromClaims({
+          userId: currentUser.userId,
+          attributes: attributes as Record<string, string | undefined>,
+          payload: session.tokens?.idToken?.payload as Record<string, unknown> | undefined,
+          fallbackEmail: normalizedEmail,
+        })
         
         setUser(user)
         
@@ -264,6 +253,29 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     }
   }
 
+  // After the nickname changes: new tokens carry the new preferred_username to the API.
+  const refreshUser = async () => {
+    const currentUser = await getCurrentUser()
+    const session = await fetchAuthSession({ forceRefresh: true })
+    let attributes: Record<string, string | undefined> = {}
+    try {
+      attributes = await fetchUserAttributes() as Record<string, string | undefined>
+    } catch (attrErr) {
+      console.log('Could not fetch user attributes, using the token:', attrErr)
+    }
+    const refreshed = userFromClaims({
+      userId: currentUser.userId,
+      attributes,
+      payload: session.tokens?.idToken?.payload as Record<string, unknown> | undefined,
+      fallbackEmail: user?.email || currentUser.signInDetails?.loginId,
+      tier: user?.tier,
+    })
+    setUser(refreshed)
+    storage.set(STORAGE_KEYS.USER, refreshed)
+    const idToken = session.tokens?.idToken?.toString()
+    if (idToken) storage.set(STORAGE_KEYS.AUTH_TOKEN, idToken)
+  }
+
   const value: AuthContextType = {
     user,
     isAuthenticated: !!user,
@@ -275,6 +287,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     updateProfile,
     confirmEmail,
     resendCode,
+    refreshUser,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

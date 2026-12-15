@@ -1367,5 +1367,30 @@
       "notPlayed": "You did not play this challenge. Today's challenge is waiting in the game hub.",
       "toHub": "Go to today's challenge"
     }
+  },
+  "nickname": {
+    "title": "Choose your nickname",
+    "body": "This is the name other players see on the leaderboards. We picked one for you. Keep it or make your own.",
+    "tip": "Tip: keep your real name and email private.",
+    "label": "Nickname",
+    "hint": "3 to 20 letters, numbers or underscores",
+    "shuffle": "Try another",
+    "notNow": "Not now",
+    "change": "Change nickname",
+    "saved": "Nickname saved!",
+    "errLength": "Use 3 to 20 characters.",
+    "errChars": "Use only letters, numbers and underscores (no spaces).",
+    "errNotAllowed": "That nickname is not allowed. Please pick another one.",
+    "errTaken": "That nickname is already taken. Try another one.",
+    "errGeneric": "Your nickname could not be saved. Please try again."
+  },
+  "admin": {
+    "signIn": "Sign-in",
+    "userId": "User ID",
+    "provider": {
+      "email": "Email",
+      "google": "Google",
+      "apple": "Apple"
+    }
   }
 }

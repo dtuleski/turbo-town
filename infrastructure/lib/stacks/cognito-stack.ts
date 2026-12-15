@@ -168,6 +168,43 @@ export class CognitoStack extends cdk.Stack {
     this.userPoolClient.node.addDependency(googleProvider);
     */
 
+    // ── Sign in with Apple provider (reconciled with LIVE prod) ─────────────
+    //
+    // ⚠️ Present in prod as "SignInWithApple" (configured manually), NOT
+    // previously in this stack. Same drift rules as the Google block above:
+    //
+    //   1. Live authorize scopes: "email name". Apple sends the name only on a
+    //      user's FIRST authorization and only when the "name" scope is
+    //      requested; Cognito keeps the mapped values on later sign-ins.
+    //   2. Live mapping: email <- email, given_name <- firstName,
+    //      family_name <- lastName, username <- sub. "name" is deliberately NOT
+    //      mapped: the public display name reads `name` before `given_name`,
+    //      so mapping it would publish full names instead of first names.
+    //   3. The Apple private key is NOT in Secrets Manager
+    //      ('dashden/apple-signin-private-key' does not exist). Create it
+    //      before enabling this block. Take clientId/teamId/keyId from
+    //      `aws cognito-idp describe-identity-provider --user-pool-id
+    //      us-east-1_FoWLQ5lmI --provider-name SignInWithApple --profile dashden-new`.
+    //
+    // Only enable this block after a `cdk diff` confirms an in-place (NON-
+    // replacing) update. See the DRIFT WARNING comment above.
+    /*
+    const appleProvider = new cognito.UserPoolIdentityProviderApple(this, 'AppleProvider', {
+      userPool: this.userPool,
+      clientId: '<from describe-identity-provider>',
+      teamId: '<from describe-identity-provider>',
+      keyId: '<from describe-identity-provider>',
+      privateKeyValue: cdk.SecretValue.secretsManager('dashden/apple-signin-private-key'),
+      scopes: ['email', 'name'],
+      attributeMapping: {
+        email: cognito.ProviderAttribute.APPLE_EMAIL,
+        givenName: cognito.ProviderAttribute.APPLE_FIRST_NAME,
+        familyName: cognito.ProviderAttribute.APPLE_LAST_NAME,
+      },
+    });
+    this.userPoolClient.node.addDependency(appleProvider);
+    */
+
     // Add User Pool Domain
     const domain = this.userPool.addDomain('Domain', {
       cognitoDomain: {

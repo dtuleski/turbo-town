@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import 'widgets/nickname_prompt_host.dart';
 
 /// Tab routes in bar order.
 const List<String> kShellTabs = [
@@ -24,7 +25,8 @@ class MainShell extends StatelessWidget {
     final path = GoRouterState.of(context).uri.path;
     final index = kShellTabs.indexOf(path);
     return Scaffold(
-      body: child,
+      // One-time nickname prompt for players without a name of their own.
+      body: NicknamePromptHost(child: child),
       bottomNavigationBar: NavigationBar(
         key: const Key('main-nav'),
         selectedIndex: index < 0 ? 0 : index,

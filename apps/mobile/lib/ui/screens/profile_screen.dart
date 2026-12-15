@@ -13,6 +13,7 @@ import '../../auth/auth_controller.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/language_picker.dart';
 import '../../push/push_controller.dart';
+import '../widgets/nickname_dialog.dart';
 import '../widgets/section_card.dart';
 
 /// Account tier from the rate-limit lookup; null when it fails. It is shown
@@ -116,6 +117,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     await ref.read(authControllerProvider.notifier).signOut();
   }
 
+  Future<void> _changeNickname(String current) async {
+    final l10n = AppLocalizations.of(context);
+    final saved = await showNicknameDialog(context, initial: current, allowSkip: false);
+    if (saved != true || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(key: const Key('nickname-saved'), content: Text(l10n.nickname_saved)),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -184,6 +194,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     auth.displayName ?? auth.username ?? l10n.common_player,
                     key: const Key('profile-name'),
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
+                  TextButton.icon(
+                    key: const Key('profile-change-nickname'),
+                    icon: const Icon(Icons.edit, size: 18),
+                    label: Text(l10n.nickname_change),
+                    onPressed: () => _changeNickname(auth.displayName ?? ''),
                   ),
                   if (auth.email != null)
                     Text(auth.email!, key: const Key('profile-email')),

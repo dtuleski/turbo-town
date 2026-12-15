@@ -4936,4 +4936,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quest_seePlans => 'See plans';
+
+  @override
+  String get nickname_title => 'Choose your nickname';
+
+  @override
+  String get nickname_body =>
+      'This is the name other players see on the leaderboards. We picked one for you. Keep it or make your own.';
+
+  @override
+  String get nickname_tip => 'Tip: keep your real name and email private.';
+
+  @override
+  String get nickname_label => 'Nickname';
+
+  @override
+  String get nickname_hint => '3 to 20 letters, numbers or underscores';
+
+  @override
+  String get nickname_shuffle => 'Try another';
+
+  @override
+  String get nickname_notNow => 'Not now';
+
+  @override
+  String get nickname_change => 'Change nickname';
+
+  @override
+  String get nickname_saved => 'Nickname saved!';
+
+  @override
+  String get nickname_errLength => 'Use 3 to 20 characters.';
+
+  @override
+  String get nickname_errChars =>
+      'Use only letters, numbers and underscores (no spaces).';
+
+  @override
+  String get nickname_errNotAllowed =>
+      'That nickname is not allowed. Please pick another one.';
+
+  @override
+  String get nickname_errTaken =>
+      'That nickname is already taken. Try another one.';
+
+  @override
+  String get nickname_errGeneric =>
+      'Your nickname could not be saved. Please try again.';
 }

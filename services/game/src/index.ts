@@ -6,6 +6,7 @@ import { sanitizeError } from './utils/error-mapper';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { handlePostConfirmation, isPostConfirmationEvent } from './post-confirmation';
+import { publicDisplayName } from '@memory-game/shared';
 
 // Allowed origins for CORS
 const allowedOrigins = [
@@ -194,12 +195,8 @@ export async function handler(event: any, context: any): Promise<any> {
     // Extract user ID and username from JWT token (set by API Gateway authorizer)
     const userId = event.requestContext.authorizer?.jwt?.claims?.sub;
     const claims = event.requestContext.authorizer?.jwt?.claims || {};
-    const username = claims.preferred_username || 
-                     claims.nickname ||
-                     claims.name ||
-                     claims.given_name ||
-                     (claims.email ? claims.email.split('@')[0] : null) ||
-                     claims['cognito:username'];
+    // Public name (leaderboards, challenge results): never the email or the Cognito username.
+    const username = userId ? publicDisplayName(claims) : undefined;
     const email = claims.email;
     
     // Allow unauthenticated access for checkUsernameAvailable (via public route or direct)

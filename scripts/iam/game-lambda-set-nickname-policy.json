@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SetNickname",
+      "Effect": "Allow",
+      "Action": "cognito-idp:AdminUpdateUserAttributes",
+      "Resource": "arn:aws:cognito-idp:us-east-1:342278407349:userpool/us-east-1_FoWLQ5lmI"
+    }
+  ]
+}

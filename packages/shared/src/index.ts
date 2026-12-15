@@ -23,3 +23,5 @@ export * from './quest';
 
 // Daily Challenge shared core
 export * from './challenge';
+// Nicknames (public display name rule and validation)
+export * from './nickname';

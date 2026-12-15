@@ -1365,5 +1365,30 @@
       "notPlayed": "Você não jogou este desafio. O desafio de hoje espera por você no hub de jogos.",
       "toHub": "Ir para o desafio de hoje"
     }
+  },
+  "nickname": {
+    "title": "Escolha seu apelido",
+    "body": "Este é o nome que os outros jogadores veem nas classificações. Escolhemos um para você. Fique com ele ou crie o seu.",
+    "tip": "Dica: mantenha seu nome real e seu e-mail em segredo.",
+    "label": "Apelido",
+    "hint": "De 3 a 20 letras, números ou sublinhados",
+    "shuffle": "Tentar outro",
+    "notNow": "Agora não",
+    "change": "Alterar apelido",
+    "saved": "Apelido salvo!",
+    "errLength": "Use de 3 a 20 caracteres.",
+    "errChars": "Use apenas letras, números e sublinhados (sem espaços).",
+    "errNotAllowed": "Esse apelido não é permitido. Escolha outro.",
+    "errTaken": "Esse apelido já está em uso. Tente outro.",
+    "errGeneric": "Não foi possível salvar seu apelido. Tente novamente."
+  },
+  "admin": {
+    "signIn": "Login",
+    "userId": "ID do usuário",
+    "provider": {
+      "email": "E-mail",
+      "google": "Google",
+      "apple": "Apple"
+    }
   }
 }

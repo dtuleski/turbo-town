@@ -47,6 +47,25 @@ class ProfileApi {
     }
   ''';
 
+  static const String _setNickname = r'''
+    mutation SetNickname($nickname: String!) {
+      setNickname(nickname: $nickname) { nickname }
+    }
+  ''';
+
+  /// Saves the public nickname (web `setNickname`). The server validates it
+  /// and checks it is unique; its error code (NICKNAME_TAKEN, ...) is in
+  /// [GameApiException.code]. Returns the stored nickname.
+  Future<String> setNickname(String nickname) async {
+    final result = await _client.mutate(MutationOptions(
+      document: gql(_setNickname),
+      variables: {'nickname': nickname},
+    ));
+    throwIfGraphQLError(result);
+    final saved = (result.data?['setNickname'] as Map<String, dynamic>?)?['nickname'];
+    return saved is String ? saved : nickname;
+  }
+
   /// Saves the device time zone and app language used for the 8am digest and
   /// the noon challenge push (web `saveNotificationSettings`). Only the given
   /// fields are written. Throws on any error.
