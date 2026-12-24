@@ -69,7 +69,7 @@ function CopyCraftSessionView({ difficulty, levelId }: { difficulty: number; lev
     ? { ...result.scoreBreakdown, difficulty: t(`copycraft.levels.${levelId}.name`) }
     : null
   return (
-    <div className="relative h-[calc(100vh-4rem)] w-full">
+    <div className="relative h-[calc(100dvh-8rem)] w-full">
       <CopyCraftGame
         level={level}
         text={text}
