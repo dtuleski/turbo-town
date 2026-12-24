@@ -100,11 +100,11 @@ Order inside `completeGame` after the existing ownership and IN_PROGRESS checks:
 3. `serverElapsedSeconds = (Date.now() - game.startedAt.getTime()) / 1000`.
 4. `validateCopyCraftSubmission(input.copycraftSubmission, input.completionTime, level, serverElapsedSeconds)`.
 5. `evaluation = evaluateCopyCraftBuild(level, value.build)`; `stars = copycraftStars(...)`; `tier = copycraftTier(...)`.
-6. `calculateCopyCraftBreakdown(evaluation, level, value.completionTime, value.ghostUsed)`.
-7. `gameRepository.update` with status COMPLETED, `completedAt`, `completionTime`, `attempts: 1`, `score`.
+6. `effectiveTime = max(value.completionTime, serverElapsedSeconds - 5)`; `calculateCopyCraftBreakdown(evaluation, level, effectiveTime, value.ghostUsed)`. Score and stars use `effectiveTime`, so a client cannot claim a shorter time than the server measured. For COPYCRAFT, any client-sent score, accuracy, stars or tier field is never read.
+7. `gameRepository.update` as a conditional write (`ConditionExpression: status = IN_PROGRESS`) with status COMPLETED, `completedAt`, `completionTime: effectiveTime`, `attempts: 1`, `score`. `ConditionalCheckFailed` maps to the existing "already been completed" error, so two concurrent `completeGame` calls cannot both write. Step 8 (event publish) runs only after this write succeeds.
 8. Achievements (try/catch, error logged, never blocks), metrics, `publishGameCompleted` with `gameType: 'COPYCRAFT'`,
    difficulty EASY/MEDIUM/HARD, server score, `accuracy: evaluation.accuracy`, `performanceMetrics { attempts: 1,
-   hintsUsed: 0, pauseCount: 0, averageResponseTime: completionTime }`.
+   hintsUsed: 0, pauseCount: 0, averageResponseTime: effectiveTime }`.
 9. `statisticsCache.delete(userId)`, `finalizeQuest(userId, game, score)` (returns nothing: CopyCraft is in no quest).
 10. Return `{ game, achievements, scoreBreakdown, copycraft }`.
 
@@ -118,7 +118,7 @@ Steps 2 to 6 run before any write, so a rejection writes nothing, publishes noth
 | Input | Owner | Rules | On failure |
 |---|---|---|---|
 | `startGame.difficulty` with theme `COPYCRAFT` | B1 | Required; integer 1, 2 or 3 (`isCopyCraftDifficulty`). The existing schema already requires an integer 1 to 5 | `ValidationError(COPYCRAFT_LEVEL_UNAVAILABLE_MESSAGE)` before the tier read; no play used; `logger.warn` with `userId`, difficulty |
-| `copycraftSubmission` | B3 | Required for COPYCRAFT; object with exactly `build` and `ghostUsed` (strict) | stage `shape` |
+| `copycraftSubmission` | B3 | The outer `completeGame` schema types it as `z.unknown()`; only B3 parses it. A COPYCRAFT request body over 64 KB (1089 entries x about 50 bytes is about 55 KB) is rejected before the submission is parsed. Required for COPYCRAFT; object with exactly `build` and `ghostUsed` (strict) | stage `shape` |
 | `copycraftSubmission.build` | S6 via B3 | Array; length 1 to 1089 checked before any entry is read; each entry an object with exactly `x`, `y`, `z`, `type`; `x`, `y`, `z` safe integers within `|x| <= 5`, `|z| <= 5`, `0 <= y <= 8`; `type` one of the six strings; no two entries with the same cell | stage `build` |
 | `copycraftSubmission.ghostUsed` | B3 | Boolean; must be `false` when the level's ghost policy is `UNAVAILABLE` (Hard) | stage `shape` (not boolean) or `ghost` |
 | `completionTime` (top level) | B3 | Finite number; `>= max(2 x difficulty, ceil(build.length x 0.4))`; `<= 3600`; `<= serverElapsedSeconds + 5` | stage `time` |
@@ -159,6 +159,7 @@ Steps 2 to 6 run before any write, so a rejection writes nothing, publishes noth
 | Evaluation and score | Non-finite result (cannot happen with validated input) | No | Score clamps to 0 (`clampRange` returns the low bound) | No |
 | `gameRepository.update` | DynamoDB error | Yes (retry) | `INTERNAL_ERROR` (existing mapper) | `error` (existing handler catch) |
 | Achievements | Any error | Yes | Ignored; completion continues | `error` (existing pattern) |
+| Concurrent completion | Second call fails the conditional write (`status = IN_PROGRESS`) | No | Existing "already been completed" error; nothing published by the losing call | `warn` |
 | Event publish | EventBridge error | Existing behaviour: the error propagates after the record is COMPLETED (same as Circuit Builder); a retry gets `alreadyCompleted` | `INTERNAL_ERROR` | `error` |
 | Unexpected exception | Any | No | `INTERNAL_ERROR`, no detail | `error` (existing) |
 
@@ -188,7 +189,16 @@ Service before the web changes nothing for other games (additive branch and fiel
 | Ghost-used latch never resets during an attempt | G13 (latched on Medium the first time the guide shows) | The core owns the guide; Reset does not clear it (AC16.2) |
 | Hard never shows a ghost and never submits `ghostUsed: true` | G13 (no toggle) and B3 (rejects) | Client for UX, server for trust |
 | Three.js only in the game chunk | P2 is the only importer of G14; W6 registry test asserts `App.tsx` uses `lazy(() => import('./pages/copycraft/...'))` and no eager file imports `games/copycraft` | NFR-CC-1 |
-| No brand names in shipped text | W6 IP-safety test | FR-CC-30 |
+| No brand names, logos, third-party assets or branded fonts | W6 IP-safety test scans the locale block, the catalog seed entry and the game chunk for `minecraft`, `mojang`, `creeper`, `steve`, and fails on image or audio files under `games/copycraft`. Textures are generated in code (G6); sounds come only from the existing synthesised audio service; fonts are OFL; the catalog seed lists CopyCraft with a neutral description and no third-party artwork | FR-CC-30 |
+| No external URL in the game chunk | W6 test fails if the game chunk references an external URL | SECURITY-13 |
+| Fonts, CSP and headers | Press Start 2P and Inter are self-hosted woff2 files (OFL licence files included) served from the same origin; no external font or script CDN; CSP unchanged from the web app baseline, no `unsafe-eval`, no new origins for CopyCraft; no player IP goes to a third party | SECURITY-04, SECURITY-13, NFR-CC-2 |
+
+---
+
+### 6.1 Accepted risks
+
+- `ghostUsed` on Medium is client-asserted and cannot be verified server-side, so the 0.85 ghost penalty can be skipped by a modified client. Accepted.
+- A failed event publish after COMPLETED leaves the score off the leaderboard and a retry reports "already saved". Accepted, shared with Circuit Builder.
 
 ---
 

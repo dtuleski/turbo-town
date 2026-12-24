@@ -3236,3 +3236,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: INCEPTION - Application Design consistency review (CopyCraft)
 
 ---
+## CopyCraft Application Design - Fix Round and Approval
+**Timestamp**: 2026-12-24T15:49:46Z
+**User Input**: "(owner delegation) Apply every HIGH and MEDIUM finding from design-trace and design-contracts gates; single fix round; design approved after it."
+**AI Response**: "Fixed in aidlc-docs/inception/application-design/copycraft-services.md: (1) MEDIUM score/stars use effectiveTime = max(client, serverElapsed - 5); client score/accuracy/stars/tier ignored; ghostUsed on Medium recorded as accepted risk. (2) MEDIUM conditional write status = IN_PROGRESS on completion; event published only after it succeeds. (3) MEDIUM copycraftSubmission typed z.unknown() in outer schema, 64 KB body cap before parsing. (4) MEDIUM security invariants: self-hosted OFL fonts, no external CDN, CSP unchanged without unsafe-eval, W6 external-URL test. (5) MEDIUM IP-safety extended to logos, textures, sounds, fonts and catalog seed with banned-term and asset-file scan. NITs ignored."
+**Context**: Application Design approval - Decided under owner delegation
+
+---
