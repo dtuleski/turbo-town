@@ -3322,3 +3322,12 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: tsc --noEmit exit 0 in apps/web, packages/shared, services/game. vitest run in apps/web: 73 files / 1126 tests pass (baseline origin/main 2e6a8b0: 68 files / 1073 tests). shared jest: 33 suites / 660 tests pass. game jest: 36 suites / 546 tests pass, 2 suites fail to run (event-publisher.service.test.ts, tests/integration/event-flow.test.ts), both pre-existing. npm run build exit 0; CopyCraftGamePage chunk (569.58 kB, 146.29 kB gzip) and CopyCraftSetupPage chunk (2.18 kB) are separate; main index chunk (1,886.02 kB) only reaches them via lazy import() and contains no WebGLRenderer. package-lock diff vs main is only the three dependency entries, already committed. No code fixes needed.
 **Context**: Baseline taken from a temporary detached worktree of origin/main (removed afterwards). No deploy, seed or AWS call.
 ---
+
+---
+## CopyCraft Easy level screenshots
+**Timestamp**: 2026-12-24T17:11:39Z
+**User Input**: "Task: static screenshots of the Easy level of CopyCraft (setup page, mid-build with ghost guide, result modal) at 1280 px and 375 px width, using a temporary headless-Chrome harness ... fix obvious layout problems in apps/web (small commits)"
+**AI Response**: Headless Chrome over CDP with a local vite dev server (auth module stubbed, all network mocked). Viewed all six PNGs. Fixed (1) game page height h-[calc(100vh-4rem)] overflowed the app header and padding, cutting off the hotbar at both widths; now h-[calc(100dvh-8rem)]. (2) Reference card started open on phones and covered the build area; it now starts collapsed at 640px or less. tsc exit 0; vitest copycraft 4 files/46 tests pass. Harness and screenshots under .agents/ are not committed.
+**Context**: No production access, no real backend calls.
+
+---
