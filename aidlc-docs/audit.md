@@ -3228,3 +3228,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: "Wrote inception/application-design/copycraft-component-dependency.md, inception/application-design/copycraft-unit-of-work.md (units U1 shared core, U2 backend, U3 web 3D scene, U4a UI components, U4b web flow, U5 build/test/screenshots/PR; dependency order U1, U2, U3, U4a, U4b, U5; requirement-to-unit map folded in; old labels CC1 to CC4 mapped) and inception/plans/copycraft-execution-plan.md (stages, gates, verification commands, known failures, PR rules). Decided under owner delegation: locale keys added once in U4b; U2 built before U3 to fix the response contract; units over about 600 lines get commit sub-steps (U3, U4a, U4b); target times 300/510/750 s per design plan D10; Functional Design done inside each code step; NFR and Infrastructure stages skipped. Existing design documents unchanged. Nothing run against AWS; seed scripts not written yet. No approval pause."
 **Context**: INCEPTION - Workflow Planning, Units Generation (CopyCraft), complete
 ---
+
+## CopyCraft - Design Consistency Pass
+**Timestamp**: 2026-12-24T18:00:00Z
+**User Input**: "(workflow step) first iteration, no design-review.json: consistency pass over components, methods, services, dependency, unit of work and execution plan; check coverage of 31 FR and 15 NFR; fix gaps; at most 3 documents."
+**AI Response**: "Coverage check: every FR-CC-1 to 31 and NFR-CC-1 to 15 maps to a component (components Section 5) and to a unit (unit-of-work Section 4); no gap. Fixed in copycraft-components.md: stale unit labels CC1 to CC4 replaced by U1 to U4b and the follow-up unit. Fixed in copycraft-services.md: stale CC labels and build order; G12 and G13 no longer listed as depending on G10 (G10 belongs to U4b, after U4a). Fixed in copycraft-execution-plan.md: recorded the PCFShadowMap deviation from FR-CC-11 (design plan D1). Requirements, methods, dependency, unit-of-work unchanged."
+**Context**: INCEPTION - Application Design consistency review (CopyCraft)
+
+---

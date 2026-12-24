@@ -65,7 +65,7 @@ apps/web/src/(api|config|...)       W1-W6  API, routes, registries, modal slot, 
 services/game/src/                  B1-B6  start bound, completion branch, validator, score, types, handler
 services/leaderboard/src/           L1-L2  game type and config, history query fix
 scripts/                            D1     seed and verify scripts (not run)
-apps/mobile/                        A1-A5  app follow-up (documented only, unit CC4)
+apps/mobile/                        A1-A5  app follow-up (documented only, follow-up unit)
 ```
 
 Signatures: `copycraft-component-methods.md`. Orchestration and errors: `copycraft-services.md`. Dependencies: `copycraft-services.md` Section 9.
@@ -74,7 +74,7 @@ Signatures: `copycraft-component-methods.md`. Orchestration and errors: `copycra
 
 ## 3. Components
 
-### 3.1 Shared rules - `packages/shared/src/copycraft/` (unit CC1)
+### 3.1 Shared rules - `packages/shared/src/copycraft/` (unit U1)
 
 | Id | Component (file) | Responsibility |
 |---|---|---|
@@ -85,7 +85,7 @@ Signatures: `copycraft-component-methods.md`. Orchestration and errors: `copycra
 | S5 | Evaluation (`evaluate.ts`) | `evaluateCopyCraftBuild` (correct, total, extra, wrong type, accuracy as integers and one ratio), `copycraftStars`, `copycraftStarsFromAccuracy`, `copycraftTier` (FR-CC-4 to 6) |
 | S6 | Parsing and blueprint checks (`parse.ts`, `index.ts`) | `parseCopyCraftBuild(unknown)` strict parse of a submitted build (array, entries, bounds, types, duplicates); `findCopyCraftBlueprintIssues(levels)` for the blueprint test (FR-CC-2, NFR-CC-8). `index.ts` re-exports; `packages/shared/src/index.ts` gains `export * from './copycraft'` (additive; every name is prefixed `copycraft`, `CopyCraft` or `COPYCRAFT_`) |
 
-### 3.2 Game core - `apps/web/src/games/copycraft/` (unit CC3)
+### 3.2 Game core - `apps/web/src/games/copycraft/` (units U3 and U4a; G10 belongs to U4b)
 
 Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6, which takes a canvas factory.
 
@@ -106,7 +106,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | G13 | Root component (`ui/CopyCraftGame.tsx`) | Host-agnostic root: wires G2 to G12, keyboard and pointer listeners, audio cues (through a host-given `playCue`), ghost-used latch, fatal error capture; reports `onReady`, `onSubmit`, `onExit`, `onFatalError` (NFR-CC-14) |
 | G14 | Core index (`index.ts`) | Exports `CopyCraftGame` and its prop types; the game page's only import from the core besides G1 |
 
-### 3.3 Web host - `apps/web/src/pages/copycraft/` (unit CC3)
+### 3.3 Web host - `apps/web/src/pages/copycraft/` (unit U4b; P4 belongs to U3)
 
 | Id | Component (file) | Responsibility |
 |---|---|---|
@@ -116,7 +116,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | P4 | Route boundary (`CopyCraftRouteBoundary.tsx`) | Suspense fallback and error boundary for the lazy chunk: translated "could not load" message, Reload and Back to hub |
 | P5 | Result section (`CopyCraftResultSection.tsx`) | Stars, tier, correct / total, extra, ghost factor, from the server's `copycraft` payload only (AC23.1) |
 
-### 3.4 Web shared files (unit CC3)
+### 3.4 Web shared files (units U3 for W2, U4b for W1, W3 to W6)
 
 | Id | Component (file) | Responsibility |
 |---|---|---|
@@ -127,7 +127,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | W5 | Locales (`locales/{en,es,pt}.json`) | `gameTypes.COPYCRAFT`, `games.copycraft.{title,description,category}` (hub tile), `copycraft.*` block (NFR-CC-4) |
 | W6 | Tests (`__tests__/copycraftRegistry.test.ts`, `__tests__/copycraftIpSafety.test.ts`, `locales/__tests__/copycraftLocaleCompleteness.test.ts`, core tests under `games/copycraft/**/__tests__/`) | Registry presence and absence checks, IP-safety scan (AC30.1), locale completeness, pure-core tests |
 
-### 3.5 Backend - `services/game/src/`, `services/leaderboard/src/`, `scripts/` (unit CC2)
+### 3.5 Backend - `services/game/src/`, `services/leaderboard/src/`, `scripts/` (unit U2)
 
 | Id | Component (file) | Responsibility |
 |---|---|---|
@@ -141,7 +141,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | L2 | History query (`repositories/leaderboard.repository.ts`, `queryUserHistory`) | With a `gameType` filter, page with `ExclusiveStartKey` until `limit` matches or 10 pages; unchanged without a filter (D9) |
 | D1 | Seed and verify (`scripts/seed-copycraft.sh`, `scripts/verify-copycraft-seed.sh`) | Copies of the Circuit Builder scripts with CopyCraft rows; same flags, prod guard (`SEED-PROD`), profile `dashden-new`, read-only verify; LF; not run (FR-CC-28) |
 
-### 3.6 App follow-up - `apps/mobile/` (unit CC4, documented only)
+### 3.6 App follow-up - `apps/mobile/` (follow-up unit, documented only)
 
 | Id | Component | Responsibility |
 |---|---|---|
@@ -193,7 +193,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | FR-CC-30 | W6 (scan), all text sources |
 | FR-CC-31 | G13, P2, existing audio service |
 | NFR-CC-1 | W2, P2, G14 |
-| NFR-CC-2 | CC3 dependency step |
+| NFR-CC-2 | U3 and U4a dependency steps |
 | NFR-CC-3 | G6, G11 (`CanvasTexture`), G12 (bundled font) |
 | NFR-CC-4 | W5, W6 |
 | NFR-CC-5 | G4, G12 |
@@ -205,7 +205,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | NFR-CC-11 | B2, B3 |
 | NFR-CC-12 | B2 (existing checks) |
 | NFR-CC-13 | S1 to S6, G2 to G10, B3, B4 |
-| NFR-CC-14 | G13, G14, CC4 |
+| NFR-CC-14 | G13, G14, follow-up A1 to A5 |
 | NFR-CC-15 | W1 (D8), B5 (additive), P3 (missing field handling) |
 
 ---
@@ -219,7 +219,7 @@ Pure helpers (`core/`) import nothing from React, three.js or the DOM, except G6
 | SECURITY-05 Input validation | Compliant | B3 and S6: length check before any element parse, strict keys, integer and range checks, duplicate check, time bounds |
 | SECURITY-08 Access control | Compliant | `userId` from the verified JWT; ownership and IN_PROGRESS checks reused; free tier needs no gate |
 | SECURITY-09 Hardening | Compliant | One generic rejection message; no stack in the UI (P4, G13); no source maps change |
-| SECURITY-10 Supply chain | Compliant for new dependencies | Exact pins, lockfile, `npm audit` recorded in CC3; licences MIT (three) and OFL-1.1 (font) |
+| SECURITY-10 Supply chain | Compliant for new dependencies | Exact pins, lockfile, `npm audit` recorded in U3 and U4a; licences MIT (three) and OFL-1.1 (font) |
 | SECURITY-11 Secure design | Compliant, with stated limit | Score only from server evaluation; time and ghost flag are browser-reported and bounded (NFR-CC-9) |
 | SECURITY-15 Fail-safe | Compliant | Validator never throws; every rejection before any write; scene and audio disposed on unmount; fatal errors end in a message with Back |
 | SECURITY-01, 02, 06, 07, 12, 13, 14 | N/A | No new store, network path, IAM, auth flow or alerting |
@@ -232,7 +232,7 @@ No blocking finding.
 
 | # | Assumption | Checked in | If false |
 |---|---|---|---|
-| U1 | three r188 with named imports tree-shakes to about 150 KB gzip in the game chunk | CC3 build report | Accept and record; the chunk loads only for CopyCraft players |
+| U1 | three r188 with named imports tree-shakes to about 150 KB gzip in the game chunk | U3 build report | Accept and record; the chunk loads only for CopyCraft players |
 | U2 | The relative `packages/shared` import works on Vercel (true for Daily Challenge) | Owner check after merge (PR note) | Same fix as the other funnels |
 | U3 | Headless Chrome in the screenshot harness creates a WebGL 2 context (SwiftShader) | Screenshot harness | Run Chrome with `--use-angle=swiftshader --enable-unsafe-swiftshader`; if still none, screenshot the setup page and the no-WebGL screen and record it |
 | U4 | Touch orbit and pinch feel right on iOS Safari and Android Chrome | Owner pre-launch check | Tune G3 and G4 constants |

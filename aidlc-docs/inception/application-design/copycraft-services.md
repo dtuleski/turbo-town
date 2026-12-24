@@ -192,7 +192,7 @@ Service before the web changes nothing for other games (additive branch and fiel
 
 ---
 
-## 7. WebView Host Mapping (for unit CC4)
+## 7. WebView Host Mapping (for the follow-up unit)
 
 The core's props map one-to-one onto messages, so the follow-up adds a channel without changing the core:
 
@@ -237,7 +237,7 @@ Arrows read "imports or calls". The graph has no cycle.
 | G1 | S1 to S6 |
 | G2 to G10 | G1 (types and rules only); G6 and G9 take injected factories |
 | G11 | `three`, G1, G3 (types), G6 |
-| G12, G13 | React, G2 to G10 (G12 also G7), G11 through a handle, host callbacks |
+| G12, G13 | React, G2 to G9 (G12 also G7; neither imports G10, which is U4b), G11 through a handle, host callbacks |
 | P1 | G1, G7, G9, G10, W1 (history through the existing leaderboard API module), `usePresentationPreferences` |
 | P2, P3 | G14 (P2 only), G9, G10, W1, `useGameAudio`, `ScoreBreakdownModal` (W4), P5 |
 | W1 to W5 | Existing web modules; W1 imports nothing from G1 |
@@ -248,7 +248,7 @@ Data flow: S3 blueprints reach the browser (G13 ghost, G7 reference) and the Gam
 source. A build travels once, browser to Game Service, inside `copycraftSubmission`. The score, stars and tier travel
 back in `scoreBreakdown` and `copycraft`, and to the Leaderboard in the `GameCompleted` event (`difficulty`, `score`,
 `accuracy`, `completionTime`). The setup page reads those entries back to derive best stars (F11). Unit order for
-construction: CC1, then CC2 and CC3 (parallel), CC4 documented only (Q-U1).
+construction: U1, U2, U3, U4a, U4b, U5, then the follow-up unit documented only (`copycraft-unit-of-work.md` Section 3).
 
 ## 10. Score Formula (decided)
 
@@ -258,4 +258,4 @@ Medium, Hard. Accuracy factor `1.5 x accuracy` below 100% and 2.0 at 100%. Speed
 `clamp(1 + 0.25 x (target - time) / target, 0.80, 1.25)`. Ghost factor 0.85 on Medium when the guide was shown, else
 1.0. Stars: 1 at accuracy >= 60%, 2 at 100%, 3 at 100% within the target time. The maximum, Hard at 100% in time with
 no ghost, is `1200 x 2 x 2 x 1.25 = 6000`, which equals the cap. Constants live in B6 (`utils/copycraft.ts`); the
-functional design of CC2 fixes tests for AC22.2 to AC22.6.
+tests in U2 fix tests for AC22.2 to AC22.6.

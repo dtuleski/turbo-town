@@ -21,6 +21,7 @@ know once it's ready for review"). No approval pauses.
 | Stars | 1 at accuracy >= 60%, 2 at 100%, 3 at 100% within the target time |
 | 3D library | `three` as an npm dependency, exact pin, loaded only by a lazy route |
 | IP safety | No Minecraft name, logo, characters, textures, sounds or branded fonts; textures drawn in code; sounds synthesised |
+| Shadow map | `PCFShadowMap`, not the spec's `PCFSoftShadowMap` (FR-CC-11): three r188 falls back to it with a warning (design plan D1) |
 | Target times | 300, 510, 750 s (design plan D10 replaces 300, 480, 720 of the requirements) |
 
 ## 2. Stages
