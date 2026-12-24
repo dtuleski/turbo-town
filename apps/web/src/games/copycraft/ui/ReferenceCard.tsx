@@ -12,7 +12,7 @@ function shade(hex: string, f: number): string {
   return 'rgb(' + c((n >> 16) & 255) + ',' + c((n >> 8) & 255) + ',' + c(n & 255) + ')'
 }
 export function ReferenceCard({ level, text }: { level: CopyCraftLevel; text: CopyCraftText }) {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(() => !window.matchMedia?.('(max-width: 640px)').matches)
   const [tab, setTab] = useState<'picture' | 'layers'>('picture')
   const [view, setView] = useState<'front' | 'back'>('front')
   const tabBtn = (id: 'picture' | 'layers', label: string) => (
