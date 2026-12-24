@@ -3265,3 +3265,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Decided under owner delegation: (1) lockfile limited to the new three entries (plus their 6 transitive packages), the rest of npm's churn reverted. (2) Textures built as DataTexture from the deterministic G6 pixels instead of a canvas, so the pattern module stays DOM-free and tested. (3) Scene renders on demand with no animation, so reduced motion is honoured by construction. (4) Stub pages use plain English text; translations arrive in U4b. (5) npm audit shows 67 pre-existing vulnerabilities in apps/web, none from three. Build: CopyCraftGamePage chunk 553 kB (140 kB gzip) holds WebGLRenderer; entry chunk does not.
 
 ---
+
+## Construction - U4a Web game logic and HUD
+**Timestamp**: 2026-12-24T11:28:25Z
+**User Input**: "Task: U4a web game logic and HUD (state, modes, hotbar, timer, accuracy meter, sounds)" (owner-delegated workflow step)
+**AI Response**: Implemented G7 (isometric, layers), G8 (clock, submission), HUD logic (meter, ghost latch, cue player), G12 UI (Hud, ReferenceCard, text, css), G13 CopyCraftGame, G14 index; stub game page now renders the root component.
+**Context**: Decided under owner delegation: no icon library exists in the app, so HUD uses text and Unicode glyphs with aria-labels instead of Font Awesome. Decided under owner delegation: @fontsource/press-start-2p added with a hand-minimal lockfile edit (full npm install rewrote ~1400 lockfile lines). Decided under owner delegation: Check Build dialog offers a Submit button that passes only the build, ghost-used flag and seconds to onSubmit (server-authoritative). Verified: tsc clean, vitest 70 files / 1094 tests pass, npm run build passes with three.js only in the CopyCraftGamePage chunk. No component render tests (apps/web has no jsdom).
+
+---

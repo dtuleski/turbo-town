@@ -8,6 +8,8 @@ export type {
   CopyCraftHit,
   CopyCraftEvaluation,
   CopyCraftGhostPolicy,
+  CopyCraftReferenceView,
+  CopyCraftStars,
 } from '../../../../../packages/shared/src/copycraft/types'
 export {
   COPYCRAFT_BLOCK_TYPES,
@@ -27,3 +29,4 @@ export {
   copycraftBreakTarget,
 } from '../../../../../packages/shared/src/copycraft/placement'
 export { evaluateCopyCraftBuild } from '../../../../../packages/shared/src/copycraft/evaluate'
+export { copycraftStars, copycraftTier } from '../../../../../packages/shared/src/copycraft/evaluate'
