@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { CheckSummary, Stars, TopBar } from '../ui/Hud'
+import { CheckSummary, Stars, SubmitButton, TopBar, checkAnnouncement } from '../ui/Hud'
 import { DEFAULT_TEXT } from '../ui/text'
 
 const noop = () => {}
@@ -31,5 +31,12 @@ describe('HUD glyphs', () => {
   })
   it('contains no replacement or question-mark glyphs', () => {
     expect(bar(true)).not.toMatch(/\uFFFD|\?\?/)
+})
+  it('submit button is disabled for an empty build and enabled otherwise', () => {
+    expect(renderToStaticMarkup(<SubmitButton label="Submit" disabled onClick={noop} />)).toContain('disabled')
+    expect(renderToStaticMarkup(<SubmitButton label="Submit" disabled={false} onClick={noop} />)).not.toContain('disabled')
+  })
+  it('check announcement includes tier, percent and ratio', () => {
+    expect(checkAnnouncement('ALMOST THERE!', 80, '4/5')).toBe('ALMOST THERE! 80% 4/5')
   })
 })

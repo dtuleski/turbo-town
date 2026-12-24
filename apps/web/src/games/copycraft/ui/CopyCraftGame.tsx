@@ -12,7 +12,7 @@ import { createCopyCraftScene } from '../three/scene'
 import type { CopyCraftScene } from '../three/scene'
 import { COPYCRAFT_BLOCK_TYPES, copycraftStars, copycraftTier } from '../shared'
 import type { CopyCraftBlockType, CopyCraftLevel } from '../shared'
-import { BottomBar, CheckSummary, Modal, Stars, TopBar } from './Hud'
+import { BottomBar, CheckSummary, Modal, Stars, SubmitButton, TopBar, checkAnnouncement } from './Hud'
 import { ReferenceCard } from './ReferenceCard'
 import { DEFAULT_TEXT } from './text'
 import type { CopyCraftText } from './text'
@@ -114,6 +114,11 @@ export function CopyCraftGame(props: CopyCraftGameProps) {
   const openCheck = () => {
     const e = storeRef.current?.evaluation()
     if (e && copycraftTier(e) === 'MASTER_BUILDER') cueRef.current('success')
+    if (e) {
+      const t = copycraftTier(e)
+      const m = meterView(e)
+      setLive(checkAnnouncement(t === 'MASTER_BUILDER' ? text.tierMaster : t === 'ALMOST_THERE' ? text.tierAlmost : text.tierKeep, m.percent, m.ratio))
+    }
     setDialog('check')
   }
   const leave = () => ((storeRef.current?.size() ?? 0) > 0 ? setDialog('leave') : props.onExit?.())
@@ -165,7 +170,7 @@ export function CopyCraftGame(props: CopyCraftGameProps) {
           <CheckSummary percent={meter.percent} ratio={meter.ratio} extra={ev.extra} text={text} />
           <Stars n={stars} label={text.stars} />
           <div className="cc-row">
-            <button type="button" className="mc-btn mc-btn-green" onClick={() => { setDialog(null); propsRef.current.onSubmit?.(buildSubmission(storeRef.current!.entries(), latch.current.isUsed(), elapsedSeconds(startRef.current, now()))) }}>{text.submit}</button>
+            <SubmitButton label={text.submit} disabled={(storeRef.current?.size() ?? 0) === 0} onClick={() => { setDialog(null); propsRef.current.onSubmit?.(buildSubmission(storeRef.current!.entries(), latch.current.isUsed(), elapsedSeconds(startRef.current, now()))) }} />
             <button type="button" className="mc-btn" onClick={() => setDialog(null)}>{text.keepBuilding}</button>
           </div>
         </Modal>

@@ -3287,3 +3287,9 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Construction, U4a gate CHANGES_REQUESTED fixes
 
 ---
+
+## U4a gate fixes
+**Timestamp**: 2026-12-24T11:38:45Z
+**AI Response**: Decided under owner delegation: disabled Submit build when the build is empty (AC21.2); announce tier, percent and ratio in the polite live region when the Check dialog opens (NFR-CC-7). Added tests. tsc clean; vitest run 71 files/1100 tests pass.
+
+---

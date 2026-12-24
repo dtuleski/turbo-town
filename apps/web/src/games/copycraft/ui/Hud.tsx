@@ -72,6 +72,12 @@ export function Modal(p: { children: React.ReactNode; label: string }) {
 export function CheckSummary({ percent, ratio, extra, text }: { percent: number; ratio: string; extra: number; text: CopyCraftText }) {
   return <p>{percent}% {'\u00B7'} {ratio}{extra > 0 ? ' \u00B7 ' + text.extra + ': ' + extra : ''}</p>
 }
+export function checkAnnouncement(tierText: string, percent: number, ratio: string): string {
+  return tierText + ' ' + percent + '% ' + ratio
+}
+export function SubmitButton({ disabled, onClick, label }: { disabled: boolean; onClick: () => void; label: string }) {
+  return <button type="button" className="mc-btn mc-btn-green" disabled={disabled} onClick={onClick}>{label}</button>
+}
 export function Stars({ n, label }: { n: CopyCraftStars; label: string }) {
   return <p aria-label={label + ': ' + n + '/3'} style={{ fontSize: 24, margin: '4px 0' }}>{[1, 2, 3].map((i) => (i <= n ? '\u2605' : '\u2606'))}</p>
 }
