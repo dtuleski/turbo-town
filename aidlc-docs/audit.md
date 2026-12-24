@@ -3243,3 +3243,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Application Design approval - Decided under owner delegation
 
 ---
+## CopyCraft U1 Shared Core - Code Generation
+**Timestamp**: 2026-12-24T15:55:38Z
+**User Input**: "(workflow step) Implement unit U1 of CopyCraft in packages/shared per copycraft-unit-of-work.md."
+**AI Response**: "Added packages/shared/src/copycraft (types, constants, cells, placement, blueprints, evaluate, parse, tests) and one export line in packages/shared/src/index.ts. Medium (143 blocks) and Hard (208 blocks) block lists authored: Medium 7x7 base, 5x5 shaft to y=5 with one open arrow slit at (0,3,-2), ledge y=6, battlements to y=8; Hard 9x7 footprint, 3 wall storeys, slab roof y=4, stepped deck y=5 and y=6, chimney (3,6,-2). Ran in packages/shared: npx tsc --noEmit (clean) and npx jest --ci --runInBand (33 suites, 660 tests pass)."
+**Context**: CONSTRUCTION - U1 code generation. Decided under owner delegation: exact Medium/Hard geometry; target times 300, 510, 750 s; stars use correct/(total+extra) so 59.9% gives 0 stars.
+
+---

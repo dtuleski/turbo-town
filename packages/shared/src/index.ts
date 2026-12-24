@@ -25,3 +25,5 @@ export * from './quest';
 export * from './challenge';
 // Nicknames (public display name rule and validation)
 export * from './nickname';
+// CopyCraft shared core
+export * from './copycraft';
