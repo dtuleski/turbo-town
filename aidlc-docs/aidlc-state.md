@@ -23,6 +23,7 @@
 |---|---|---|
 | Security Baseline | Yes | Requirements Analysis |
 | Security Baseline (Circuit Builder feature) | Yes | Requirements Analysis 2026-10-29 (Q4=A) |
+| Security Baseline (CopyCraft feature) | Yes | Requirements Analysis 2026-12-24 (Q21=A, project setting) |
 
 ### Circuit Builder Security Scope Decision (Q1=B)
 Pre-existing non-compliant rules accepted as in-scope prerequisite remediation:
@@ -263,3 +264,25 @@ Linear branch chain, one PR per unit against `main`, merge in this order; each m
   4. DC4: https://github.com/dtuleski/turbo-town/pull/45 (`feat/dc4-web-challenge`; DC2 to DC4 merged before P4)
   5. DC5: https://github.com/dtuleski/turbo-town/pull/46 (`feat/dc5-app-challenge-push`; after P12)
 - **Operations readiness**: NOT ready. Production steps P0 to P14 are unrun and await owner approval.
+
+## CopyCraft Feature Workflow
+- **Requested**: 2026-12-24 (owner: "build a new game on dashden.app called CopyCraft ... three levels. Easy, medium and hard", with the VoxelCraft Architect spec)
+- **Branch**: `feat/copycraft` (worktree `.worktrees/copycraft`, from origin/main `2e6a8b0`)
+- **Approval mode**: owner delegation ("Be as autonomous as possible. Make decisions and let me know once it's ready for review"); no stage pauses; design review and code review still required; no merge, no deploy, no production write
+- **Scope**: web game only (new lazy route with Three.js, `packages/shared` blueprints and rules, Game Service scored path, Leaderboard game type, hub through catalog, seed and verify scripts not run); Flutter app is a documented follow-up unit
+- **Extensions**: Security Baseline enabled (project setting, Q21)
+- [x] INCEPTION - Workspace Detection (brownfield; reverse-engineering artifacts reused, HEAD a328c74; code read at 2e6a8b0)
+- [x] INCEPTION - Reverse Engineering (SKIPPED: artifacts exist; Circuit Builder and Quest Map docs used as patterns)
+- [x] INCEPTION - Requirements Analysis (COMPLETED 2026-12-24, depth: Standard, self-approved under owner delegation)
+  - **Questions**: `aidlc-docs/inception/requirements/copycraft-requirement-verification-questions.md` (21 answered; each marked "Owner answer" or "Decided under owner delegation")
+  - **Requirements**: `aidlc-docs/inception/requirements/copycraft-requirements.md` (31 FR, 15 NFR)
+  - **Key decisions**: levels Easy Cozy Starter House (83 blocks, ghost on) / Medium stone watchtower (ghost off, x0.85 if used) / Hard modern villa (no ghost, front and back views); Auto-Build dropped; free tier; server-authoritative scoring with shared blueprints, cap 6000; accuracy counts extra blocks; stars 60% / 100% / 100% within target; best stars from leaderboard history plus localStorage cache; Press Start 2P bundled, Poppins instead of Inter, no Font Awesome; IP safety FR-CC-30; left out of `GAME_FILTER_MAP` to keep the app test green
+  - **apps/mobile finding**: hub skips catalog games missing from `kGameRegistry` (no tile, no error); history and statistics fall back to a generic icon and name; leaderboard picker is a fixed enum; `game_registry_test.dart` reads web `GAME_FILTER_MAP` (reason for Q19). No app change in this run
+  - **Security**: no blocking finding (compliance table in requirements Section 10)
+- [x] INCEPTION - User Stories (SKIPPED: one main persona, acceptance criteria per requirement in `copycraft-requirements.md`)
+- [x] INCEPTION - Workflow Planning (COMPLETED 2026-12-24; `inception/plans/copycraft-execution-plan.md`)
+- [x] INCEPTION - Application Design (COMPLETED 2026-12-24; `inception/application-design/copycraft-{components,component-methods,services,component-dependency}.md`)
+- [x] INCEPTION - Units Generation (COMPLETED 2026-12-24; `inception/application-design/copycraft-unit-of-work.md`; units U1 shared core, U2 backend, U3 web 3D scene, U4a UI components, U4b web flow, U5 build/test/PR; order U1, U2, U3, U4a, U4b, U5; Flutter follow-up documented only)
+- [ ] CONSTRUCTION - Functional Design, Code Generation per unit
+- [ ] CONSTRUCTION - Build and Test
+- **Operations readiness**: NOT ready. Seed (`scripts/seed-copycraft.sh --prod`) runs last, after deploy, with explicit owner approval.

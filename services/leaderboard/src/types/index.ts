@@ -26,6 +26,7 @@ export enum GameType {
   TRAFFIC_LAB = 'TRAFFIC_LAB',
   MINI_GOLF = 'MINI_GOLF',
   CIRCUIT_BUILDER = 'CIRCUIT_BUILDER',
+  COPYCRAFT = 'COPYCRAFT',
   OVERALL = 'OVERALL',
 }
 
@@ -89,6 +90,7 @@ export interface ScoringConfig {
   hangman: GameScoringConfig;
   ticTacToe: GameScoringConfig;
   circuitBuilder: GameScoringConfig;
+  copycraft: GameScoringConfig;
 }
 
 export interface GameScoringConfig {

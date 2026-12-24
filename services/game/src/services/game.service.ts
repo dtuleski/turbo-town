@@ -40,6 +40,9 @@ import {
 } from '../utils/circuit-builder';
 import { validateCircuitSubmission } from '../utils/circuit-validation';
 import { reevaluateCircuitSubmission } from './circuit-reevaluation.service';
+import { COPYCRAFT_THEME_ID, COPYCRAFT_SUBMISSION_REJECTED_MESSAGE, COPYCRAFT_LEVEL_UNAVAILABLE_MESSAGE, isCopyCraftDifficulty } from '@memory-game/shared';
+import { validateCopyCraftSubmission } from '../utils/copycraft-validation';
+import { reevaluateCopyCraftBuild, resolveCopyCraftLevel } from './copycraft-reevaluation.service';
 
 /**
  * Game Service
@@ -107,6 +110,12 @@ export class GameService {
    */
   async startGame(userId: string, input: StartGameInput): Promise<StartGameResponse> {
     logger.info('Starting game', { userId, themeId: input.themeId, difficulty: input.difficulty });
+    // CopyCraft has exactly three levels. Rejected before the tier read and the rate limiter, so
+    // an invalid level costs no play (FR-CC-25).
+    if (input.themeId === COPYCRAFT_THEME_ID && !isCopyCraftDifficulty(input.difficulty)) {
+      logger.warn('CopyCraft start rejected', { userId, difficulty: input.difficulty });
+      throw new ValidationError(COPYCRAFT_LEVEL_UNAVAILABLE_MESSAGE);
+    }
 
     // Get user's subscription tier
     const tier = await this.subscriptionRepository.getTier(userId);
@@ -241,6 +250,9 @@ export class GameService {
       return this.completeCircuitBuilderGame(userId, input, username, game);
     }
 
+    if (game.themeId === COPYCRAFT_THEME_ID) {
+      return this.completeCopyCraftGame(userId, input, username, game);
+    }
     // Validate completion time
     const timeValidation = validateCompletionTime(input.completionTime, game.difficulty);
     if (!timeValidation.valid) {
@@ -690,6 +702,140 @@ export class GameService {
     };
   }
 
+  /**
+   * Complete a CopyCraft game (B2).
+   *
+   * Server-authoritative: the submitted build is validated (B3), re-evaluated against the
+   * blueprint of the stored difficulty with the shared rules, and scored from the server's own
+   * numbers. Client accuracy, stars, tier or score are never read. Every rejection happens
+   * before the write, so it stores no score, publishes no event and leaves the game IN_PROGRESS.
+   * Only ids, level, block count, accuracy, score and the rejection stage are logged.
+   */
+  private async completeCopyCraftGame(
+    userId: string,
+    input: CompleteGameInput,
+    username: string,
+    game: Game
+  ): Promise<CompleteGameResponse> {
+    const level = resolveCopyCraftLevel(game.difficulty);
+    if (!level) {
+      logger.warn('CopyCraft submission rejected', {
+        userId,
+        gameId: input.gameId,
+        difficulty: game.difficulty,
+        stage: 'level',
+      });
+      throw new ValidationError(COPYCRAFT_SUBMISSION_REJECTED_MESSAGE);
+    }
+    const startedAtMs = new Date(game.startedAt).getTime();
+    const serverElapsedSeconds = Number.isFinite(startedAtMs) ? (Date.now() - startedAtMs) / 1000 : 0;
+    const validated = validateCopyCraftSubmission(
+      input.copycraftSubmission,
+      input.completionTime,
+      level,
+      serverElapsedSeconds
+    );
+    if (!validated.ok) {
+      logger.warn('CopyCraft submission rejected', {
+        userId,
+        gameId: input.gameId,
+        difficulty: game.difficulty,
+        stage: validated.stage,
+        ...(validated.blockCount !== undefined ? { blockCount: validated.blockCount } : {}),
+      });
+      throw new ValidationError(COPYCRAFT_SUBMISSION_REJECTED_MESSAGE);
+    }
+    const { build, ghostUsed, completionTime } = validated.value;
+    // The player cannot claim a shorter time than the server measured (minus a small tolerance).
+    const effectiveTime = Math.max(completionTime, serverElapsedSeconds - 5);
+    const { evaluation, stars, tier } = reevaluateCopyCraftBuild(level, build, effectiveTime);
+    const { breakdown: scoreBreakdown, ghostFactor } = this.scoreCalculator.calculateCopyCraftBreakdown(
+      evaluation,
+      level,
+      effectiveTime,
+      ghostUsed
+    );
+    const score = scoreBreakdown.finalScore;
+    let completedGame: Game;
+    try {
+      completedGame = await this.gameRepository.update(
+        input.gameId,
+        {
+          status: GameStatus.Completed,
+          completedAt: new Date(),
+          completionTime: effectiveTime,
+          attempts: 1,
+          score,
+        },
+        userId,
+        { requireStatus: GameStatus.InProgress }
+      );
+    } catch (error) {
+      if ((error as { code?: string }).code === 'CONFLICT') {
+        logger.warn('CopyCraft concurrent completion', { userId, gameId: input.gameId });
+        throw new AuthorizationError(ErrorMessages.GAME_ALREADY_COMPLETED);
+      }
+      throw error;
+    }
+    let achievements: any[] = [];
+    try {
+      achievements = await this.achievementTracker.trackCompletion(
+        userId,
+        input.gameId,
+        game.difficulty,
+        effectiveTime,
+        1,
+        game.themeId
+      );
+    } catch (achievementError) {
+      logger.error('Achievement tracking failed', achievementError as Error, { userId, gameId: input.gameId });
+    }
+    const tierName = await this.subscriptionRepository.getTier(userId);
+    await metricsPublisher.publishGameCompleted(game.difficulty, tierName, score);
+    const completionTimeSeconds = Math.max(1, effectiveTime);
+    await this.eventPublisher.publishGameCompleted({
+      gameId: input.gameId,
+      userId: completedGame.userId,
+      username: username,
+      gameType: COPYCRAFT_THEME_ID,
+      difficulty: game.difficulty <= 1 ? 'EASY' : game.difficulty <= 2 ? 'MEDIUM' : 'HARD',
+      score,
+      completionTime: completionTimeSeconds,
+      accuracy: evaluation.accuracy,
+      performanceMetrics: {
+        attempts: 1,
+        hintsUsed: 0,
+        pauseCount: 0,
+        averageResponseTime: completionTimeSeconds,
+      },
+      timestamp: new Date().toISOString(),
+    });
+    statisticsCache.delete(userId);
+    logger.info('CopyCraft game completed', {
+      userId,
+      gameId: completedGame.id,
+      difficulty: game.difficulty,
+      blockCount: build.length,
+      accuracy: evaluation.accuracy,
+      stars,
+      score,
+    });
+    return {
+      game: completedGame,
+      achievements,
+      scoreBreakdown,
+      copycraft: {
+        stars,
+        tier,
+        accuracy: evaluation.accuracy,
+        correct: evaluation.correct,
+        total: evaluation.total,
+        extra: evaluation.extra,
+        ghostUsed,
+        ghostFactor,
+      },
+    };
+  }
   /**
    * Get game by ID
    */

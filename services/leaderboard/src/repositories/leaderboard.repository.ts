@@ -234,14 +234,18 @@ export class LeaderboardRepository {
       });
     }
 
-    const command = new QueryCommand(queryInput);
-    const result = await this.client.send(command);
-
-    if (!result.Items || result.Items.length === 0) {
-      return [];
-    }
-
-    return result.Items.map((item) => unmarshall(item) as LeaderboardEntry);
+    // Limit applies before FilterExpression, so a filtered query must follow LastEvaluatedKey
+    // until it has `limit` matches or the index is exhausted (D9).
+    const entries: LeaderboardEntry[] = [];
+    let exclusiveStartKey: QueryCommandInput['ExclusiveStartKey'];
+    do {
+      const result = await this.client.send(
+        new QueryCommand({ ...queryInput, ...(exclusiveStartKey ? { ExclusiveStartKey: exclusiveStartKey } : {}) })
+      );
+      (result.Items ?? []).forEach((item) => entries.push(unmarshall(item) as LeaderboardEntry));
+      exclusiveStartKey = gameType ? result.LastEvaluatedKey : undefined;
+    } while (exclusiveStartKey && entries.length < limit);
+    return entries.slice(0, limit);
   }
 
   /**

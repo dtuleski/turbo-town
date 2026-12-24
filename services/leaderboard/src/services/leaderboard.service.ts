@@ -169,6 +169,7 @@ export class LeaderboardService {
       GameType.TRAFFIC_LAB,
       GameType.MINI_GOLF,
       GameType.CIRCUIT_BUILDER,
+      GameType.COPYCRAFT,
     ];
   }
 

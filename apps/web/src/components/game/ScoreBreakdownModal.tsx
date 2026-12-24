@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Modal from '@/components/common/Modal'
@@ -27,6 +28,8 @@ interface ScoreBreakdownModalProps {
   leaderboardRank?: number | null
   onPlayAgain?: () => void
   gameType?: string
+  /** Game-specific result section (for example CopyCraft stars), shown under the score. */
+  extraSection?: ReactNode
 }
 
 const ScoreBreakdownModal = ({
@@ -36,6 +39,7 @@ const ScoreBreakdownModal = ({
   leaderboardRank,
   onPlayAgain,
   gameType,
+  extraSection,
 }: ScoreBreakdownModalProps) => {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -96,6 +100,7 @@ const ScoreBreakdownModal = ({
           />
         )}
 
+        {extraSection}
         {/* Score Breakdown — compact rows */}
         <div className="space-y-1">
           {[

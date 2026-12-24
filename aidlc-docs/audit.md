@@ -3077,3 +3077,275 @@ Let's do option 1. Add the words, and I can work later on the xcvode thing"
 **AI Response**: "No sequential IDs: every user already has a unique Cognito sub. Root cause: the admin user list read Cognito preferred_username, else name, else the literal 'Unknown'; Sign in with Apple maps only given_name and family_name, so the 3 Apple accounts fell through to 'Unknown'. The admin page also printed 'Google' for every EXTERNAL_PROVIDER user. Read-only production check (counts only): 57 users, 26 email/password, 28 Google, 3 Apple; the Apple provider already requests the email and name scopes and maps first and last name; the users table holds no user records. Fix: shared public display-name rule (preferred_username, nickname, name, given_name, else a kid-friendly suggestion such as BlueRocket42; never the email, private-relay address or Cognito username); setNickname mutation with server-side validation (3-20 characters, letters, digits and underscore, reserved names, basic en/es/pt blocklist, unique ignoring case); one-time nickname prompt and Change nickname on web and app; admin Sign-in column (Apple, Google, Email), short user id, Confirmed for federated users; admin access by account email only; en/es/pt strings. Infrastructure is code only. Owner-run production step: IAM AdminUpdateUserAttributes for the game Lambda before merge. No production write, no backfill. flutter analyze and flutter test did not run. Branch fix/user-display-names; PR into main, not merged."
 **Context**: INCEPTION and CONSTRUCTION - User display names (fix/user-display-names), ship
 ---
+## CopyCraft - Initial owner request (raw)
+**Timestamp**: 2026-12-24T14:55:53Z
+**User Input**: "using the specs below, build a new game on dashden.app called CopyCraft. This game is a minecraft-style and ust have three levels. Easy, medium and hard." The full spec followed in the same message; it is reproduced verbatim below from `.agents/tasks/copycraft/owner-spec.md`:
+
+````text
+# Owner request and spec (verbatim)
+
+Owner message: "using the specs below, build a new game on dashden.app called CopyCraft. This game is a minecraft-style and ust have three levels. Easy, medium and hard."
+
+---
+
+VoxelCraft Architect — Build Specification for Kiro & dashden.app
+
+1. Project Overview
+
+**Name:** VoxelCraft Architect
+
+**Platform:** dashden.app (Web-based interactive 3D voxel game)
+
+**Concept:** A Minecraft-inspired building challenge game where players are shown a target reference image (e.g., a Cozy Starter House) and must recreate it block-by-block on a 3D voxel grid. Includes a live accuracy meter, optional 3D ghost blueprint guide, and multi-mode camera controls.
+
+2. Core Functional Requirements
+
+2.1 3D Voxel Engine & Scene
+
+- **Library:** Three.js (r128 or newer) with `WebGLRenderer`, shadows enabled (`PCFSoftShadowMap`), and responsive canvas resizing.
+- **Environment:**
+  - Bright sky background (`#7ec0ee`) with matching distance fog.
+  - Ambient lighting + directional sunlight casting shadows.
+  - `11x11` grass ground platform at `y = -1` with a subtle `GridHelper` overlay on top.
+- **Procedural Block Textures:**
+  - Generated via HTML5 `<canvas>` (`64x64`, `NearestFilter` for crisp pixel-art look).
+  - **Block Palette (Keys** `1`**–**`6`**):**
+    1. `planks` — Oak Planks (`#c29558`, horizontal plank lines + subtle grain noise)
+    2. `log` — Oak Log (`#6e5030`, vertical bark stripes)
+    3. `cobble` — Cobblestone (`#888888`, staggered brick/stone mortar lines)
+    4. `roof` — Brick Roof (`#b34739`, staggered terracotta/brick lines)
+    5. `glass` — Glass (`#7dd3fc`, translucent `opacity: 0.72` with white frame & reflection stripe)
+    6. `door` — Door (`#5c3a21`, framed wood panel with yellow knob)
+
+2.2 Building Mechanics & Controls
+
+- **Interaction Modes:**
+  - **Build (**`place`**):** Left-click/tap on the ground or an existing block face to place the selected block adjacent to the hit normal. Yellow wireframe hover preview box.
+  - **Break (**`break`**):** Left-click/tap on a placed block to remove it. Red wireframe hover preview box.
+  - **Rotate (**`rotate`**):** Left-click/tap + drag to orbit the camera smoothly around the build area (ideal for mobile/trackpad users).
+- **Camera Orbit & Zoom:**
+  - Right-click + drag, Shift + left-click + drag, or **Rotate Mode** drag orbits spherical coordinates (`theta`, `phi` clamped to prevent clipping below ground).
+  - Mouse scroll wheel zooms `radius` between `6` and `24`.
+- **Bounds:** `|x| <= 5`, `|z| <= 5`, `0 <= y <= 8`.
+
+2.3 Reference & Scoring System
+
+- **Reference Card:** Floating, collapsible top-right card showing an isometric SVG illustration of the target house.
+- **3D Blueprint Guide (Ghost Mode):** Toggleable translucent sky-blue wireframe/ghost blocks showing where missing blocks from the target blueprint should be placed. Automatically hides a ghost block once a player places a block at that coordinate.
+- **Live Accuracy Meter:**
+  - Compares `placedBlocks` (`Map<"x,y,z", { type, mesh }>`) against `blueprint` (`Map<"x,y,z", type>`).
+  - Formula: `correct / total` where both position and block `type` match.
+  - Displays percentage, animated progress bar, and `correct / total` block count.
+- **Check Build Modal:** Evaluates the current build and displays tiered feedback (`MASTER BUILDER!` at 100%, `ALMOST THERE!` at ≥60%, `KEEP BUILDING!` below 60%).
+- **Utility Actions:**
+  - **Auto-Build:** Instantly fills in the target blueprint for preview/testing.
+  - **Reset:** Clears all placed blocks and restores the ghost guide.
+
+3. Target Blueprint Data Structure (Cozy Starter House)
+
+Coordinate system: integer `(x, y, z)` on a `5x5` footprint (`x ∈ [-2, 2]`, `z ∈ [-2, 2]`, `y >= 0`).
+
+- **Foundation (**`y = 0`**):** Perimeter (`|x| === 2 || |z| === 2`) → `cobble`
+- **Walls (**`y = 1, 2`**):** Perimeter only:
+  - Corners (`|x| === 2 && |z| === 2`) → `log`
+  - Front Door (`z === 2 && x === 0`) → `door`
+  - Side Window (`x === 2 && z === 0 && y === 1`) → `glass`
+  - Remaining perimeter → `planks`
+- **Pitched Roof:**
+  - `y = 3`: Full `5x5` layer (`x ∈ [-2, 2], z ∈ [-2, 2]`) → `roof`
+  - `y = 4`: Centered `3x3` layer (`x ∈ [-1, 1], z ∈ [-1, 1]`) → `roof`
+- **Chimney:** `(1, 5, -1)` → `cobble`
+
+4. UI / UX Design System
+
+- **Theme:** Modernized Minecraft-inspired HUD with dark translucent beveled panels (`.mc-panel`), 3D tactile buttons (`.mc-btn`, `.mc-btn-green`).
+- **Typography:** `Press Start 2P` for titles/pixel accents, `Inter` for clean UI labels.
+- **Responsive Layout:**
+  - Top HUD bar (Title, Match Accuracy meter, Action buttons).
+  - Floating collapsible Reference Card (top-right).
+  - Bottom centered Mode Switcher (`Build` / `Break` / `Rotate`) + Hotbar (`1`–`6`).
+  - Toast notifications for quick feedback (reset, auto-build).
+
+5. Implementation Checklist for Kiro
+
+- [ ] Set up single-file HTML/CSS/JS shell (or React component for `dashden.app`) with Tailwind CSS, Three.js, and Font Awesome.
+- [ ] Implement procedural pixel-art canvas texture generator for all 6 block types.
+- [ ] Initialize Three.js scene, lighting, shadows, grass platform, grid helper, and raycaster.
+- [ ] Build blueprint generator (`createHouseBlueprint`) and translucent ghost guide renderer.
+- [ ] Implement `placeBlock`, `removeBlock`, and `updateAccuracy` state management using `Map`s keyed by `"x,y,z"`.
+- [ ] Wire up mouse, touch, scroll, and keyboard (`1`–`6`) event listeners including **Build**, **Break**, and **Rotate** modes.
+- [ ] Add HUD, floating Reference Card (SVG), Result Modal, and Toast notifications.
+- [ ] (Optional Future Enhancements for `dashden.app`):
+  - Add multiple levels/blueprints (Tower, Treehouse, Modern Villa).
+  - Persist player progress and high scores in `localStorage` or backend DB.
+  - Add sound effects (Web Audio API) for placing/breaking blocks.
+  - Add a timer and star rating system (1–3 stars) per level.
+````
+**AI Response**: "Request recorded. A previous run of this task failed in its first design step ('No response received from the model') before writing anything; this run replaces it on the existing worktree `.worktrees/copycraft`, branch `feat/copycraft` from origin/main 2e6a8b0 (working tree clean at start)."
+**Context**: CopyCraft - new feature request (INCEPTION start)
+
+---
+## CopyCraft - Owner follow-up messages (raw)
+**Timestamp**: 2026-12-24T14:55:53Z
+**User Input**: "are you working on it?"
+**User Input**: "1. suggest ideas please
+2. drop it
+3. suggest something
+4. Free
+5. I want it for both web and app. If you can't build on flutter on this computer, can you start building the web now? 
+6. all of it
+
+forget the pricing-better code recovery. Focus on this new game. Be as autonomous as possible. Make decisions and let me know once it's ready for review"
+**AI Response**: "Owner decisions recorded as binding: name CopyCraft (not VoxelCraft Architect); exactly three levels Easy, Medium, Hard (difficulty 1, 2, 3, no difficulty 4); Auto-Build dropped (Reset stays); tier FREE, added to no paid-game list; web AND app wanted, but Flutter cannot be built or tested on this laptop (not installed, must not be installed), so this run ships the web game only with a game core designed for a later WebView embed (Math Rally pattern) and the app integration as a documented follow-up unit; all optional spec extras in v1 (timer, 1 to 3 stars per level, Web Audio sounds for place/break/success with a sound toggle respecting the app's sound setting, persisted progress and high scores through the existing game history and leaderboard, per-level best stars on the setup page). Decided under owner delegation: levels Easy = Cozy Starter House exactly with ghost guide on by default, Medium = taller stone watchtower using all six block types with ghost guide off by default, Hard = larger modern villa with no ghost guide and front and back reference views; scoring server-authoritative like Circuit Builder (browser submits the build, Game Service recomputes accuracy against blueprints in packages/shared, rejects out-of-bounds, duplicate or unknown-type entries; score = base x difficulty multiplier x accuracy factor x modest speed bonus vs target time, reduced if the ghost guide was used on Medium, clamped to the free-game cap 6000); stars 1 at >=60%, 2 at 100%, 3 at 100% within target time; Check Build modal keeps the spec tiers; only a submitted build counts, Check Build is a free preview. No pause for owner approval in this run; every decision goes in the question file as 'Owner answer' or 'Decided under owner delegation'. No merge, no deploy, no production write; seed scripts written but not run."
+**Context**: CopyCraft - owner answers and delegation (INCEPTION)
+
+---
+## CopyCraft - Workspace Detection
+**Timestamp**: 2026-12-24T15:01:18Z
+**User Input**: "(workflow step) AI-DLC inception part 1, workspace detection and requirements analysis only."
+**AI Response**: "Brownfield. aidlc-state.md exists (Circuit Builder, Quest Map, Daily Challenge workflows); reverse-engineering artifacts exist (HEAD a328c74) and are reused, so Reverse Engineering is skipped. Code read at 2e6a8b0 (origin/main) in worktree .worktrees/copycraft: apps/web (React 18, Vite 5, Tailwind, react-i18next, Vitest; no lazy routes; only Poppins loaded; no icon library; CSP Report-Only), apps/mobile (Flutter), services/game, services/leaderboard, packages/shared, scripts. Next: Requirements Analysis."
+**Context**: INCEPTION - Workspace Detection (CopyCraft)
+
+---
+## CopyCraft - Requirements Analysis
+**Timestamp**: 2026-12-24T15:01:18Z
+**User Input**: "(no new owner input; decisions above apply)"
+**AI Response**: "Depth Standard. Wrote aidlc-docs/inception/requirements/copycraft-requirement-verification-questions.md (21 questions; Q1 count and names, Q2, Q4, Q5 goal, Q6 and Q21 are Owner answers; the rest Decided under owner delegation) and aidlc-docs/inception/requirements/copycraft-requirements.md (31 FR, 15 NFR, ACs per requirement). Notable decisions: accuracy counts extra blocks (deviation from the spec so 100% means an exact copy); reference card adds a Layers view because nine Easy roof blocks are hidden from every outside view; target times Easy 300 s, Medium 480 s, Hard 720 s; proposed score constants base 1200, accuracy factor 1.5 x accuracy below 100% and 2.0 at 100%, speed bonus 0.80 to 1.25, ghost on Medium x0.85, cap 6000; best stars from leaderboard score history (getGameHistory is paid-only) with a localStorage cache; Press Start 2P bundled via npm, Poppins instead of Inter, no Font Awesome; IP safety requirement FR-CC-30 (no Minecraft name, logo, characters, textures, sounds or branded fonts). apps/mobile finding: the app hub builds tiles from its own kGameRegistry and skips unknown catalog games, so a copycraft row shows no tile and causes no error; history and statistics fall back to a generic icon and the name 'Copycraft'; the leaderboard picker is a fixed enum; test/game/game_registry_test.dart reads the web GAME_FILTER_MAP, so the web leaves copycraft out of that map (listed under All) until the app follow-up unit adds both. No app change in this run. Security Baseline: no blocking finding. User Stories skipped (acceptance criteria per requirement). Self-approved under owner delegation; no approval prompt shown."
+**Context**: INCEPTION - Requirements Analysis (CopyCraft), complete
+
+---
+
+---
+## CopyCraft - Application Design
+**Timestamp**: 2026-12-24T16:30:00Z
+**User Input**: "(workflow step) finish the partial application design for CopyCraft; owner: 'Be as autonomous as possible. Make decisions and let me know once it's ready for review.'"
+**AI Response**: "Reviewed the four uncommitted files against the requirements and the owner spec. Components, methods and services were complete and consistent with FR-CC-1 to 31 and NFR-CC-1 to 15; kept. Fixed: removed references to files not written in this step (component-dependency, unit-of-work documents); added services Section 9 (dependencies, data flow) and Section 10 (score formula, decided: requirements AC22.1 proposal adopted, max 6000 equals the cap); plan checkboxes for the three unit documents and the separate dependency file set to deferred or merged; plan statements that the requirements file was updated in this step corrected, and Part 6 lists the deltas (target times 300/510/750, reject instead of strip, minimum time max(2 x difficulty, ceil(0.4 x blocks))). All design questions D1 to D13, Q-U1, Q-U2: Decided under owner delegation. Security Baseline: no blocking finding. No approval pause."
+**Context**: INCEPTION - Application Design (CopyCraft), complete
+---
+## CopyCraft - Workflow Planning and Units Generation
+**Timestamp**: 2026-12-24T17:10:00Z
+**User Input**: "(workflow step) write the last three design documents: component dependency, unit of work, execution plan. Owner: 'Be as autonomous as possible. Make decisions and let me know once it's ready for review.'"
+**AI Response**: "Wrote inception/application-design/copycraft-component-dependency.md, inception/application-design/copycraft-unit-of-work.md (units U1 shared core, U2 backend, U3 web 3D scene, U4a UI components, U4b web flow, U5 build/test/screenshots/PR; dependency order U1, U2, U3, U4a, U4b, U5; requirement-to-unit map folded in; old labels CC1 to CC4 mapped) and inception/plans/copycraft-execution-plan.md (stages, gates, verification commands, known failures, PR rules). Decided under owner delegation: locale keys added once in U4b; U2 built before U3 to fix the response contract; units over about 600 lines get commit sub-steps (U3, U4a, U4b); target times 300/510/750 s per design plan D10; Functional Design done inside each code step; NFR and Infrastructure stages skipped. Existing design documents unchanged. Nothing run against AWS; seed scripts not written yet. No approval pause."
+**Context**: INCEPTION - Workflow Planning, Units Generation (CopyCraft), complete
+---
+
+## CopyCraft - Design Consistency Pass
+**Timestamp**: 2026-12-24T18:00:00Z
+**User Input**: "(workflow step) first iteration, no design-review.json: consistency pass over components, methods, services, dependency, unit of work and execution plan; check coverage of 31 FR and 15 NFR; fix gaps; at most 3 documents."
+**AI Response**: "Coverage check: every FR-CC-1 to 31 and NFR-CC-1 to 15 maps to a component (components Section 5) and to a unit (unit-of-work Section 4); no gap. Fixed in copycraft-components.md: stale unit labels CC1 to CC4 replaced by U1 to U4b and the follow-up unit. Fixed in copycraft-services.md: stale CC labels and build order; G12 and G13 no longer listed as depending on G10 (G10 belongs to U4b, after U4a). Fixed in copycraft-execution-plan.md: recorded the PCFShadowMap deviation from FR-CC-11 (design plan D1). Requirements, methods, dependency, unit-of-work unchanged."
+**Context**: INCEPTION - Application Design consistency review (CopyCraft)
+
+---
+## CopyCraft Application Design - Fix Round and Approval
+**Timestamp**: 2026-12-24T15:49:46Z
+**User Input**: "(owner delegation) Apply every HIGH and MEDIUM finding from design-trace and design-contracts gates; single fix round; design approved after it."
+**AI Response**: "Fixed in aidlc-docs/inception/application-design/copycraft-services.md: (1) MEDIUM score/stars use effectiveTime = max(client, serverElapsed - 5); client score/accuracy/stars/tier ignored; ghostUsed on Medium recorded as accepted risk. (2) MEDIUM conditional write status = IN_PROGRESS on completion; event published only after it succeeds. (3) MEDIUM copycraftSubmission typed z.unknown() in outer schema, 64 KB body cap before parsing. (4) MEDIUM security invariants: self-hosted OFL fonts, no external CDN, CSP unchanged without unsafe-eval, W6 external-URL test. (5) MEDIUM IP-safety extended to logos, textures, sounds, fonts and catalog seed with banned-term and asset-file scan. NITs ignored."
+**Context**: Application Design approval - Decided under owner delegation
+
+---
+## CopyCraft U1 Shared Core - Code Generation
+**Timestamp**: 2026-12-24T15:55:38Z
+**User Input**: "(workflow step) Implement unit U1 of CopyCraft in packages/shared per copycraft-unit-of-work.md."
+**AI Response**: "Added packages/shared/src/copycraft (types, constants, cells, placement, blueprints, evaluate, parse, tests) and one export line in packages/shared/src/index.ts. Medium (143 blocks) and Hard (208 blocks) block lists authored: Medium 7x7 base, 5x5 shaft to y=5 with one open arrow slit at (0,3,-2), ledge y=6, battlements to y=8; Hard 9x7 footprint, 3 wall storeys, slab roof y=4, stepped deck y=5 and y=6, chimney (3,6,-2). Ran in packages/shared: npx tsc --noEmit (clean) and npx jest --ci --runInBand (33 suites, 660 tests pass)."
+**Context**: CONSTRUCTION - U1 code generation. Decided under owner delegation: exact Medium/Hard geometry; target times 300, 510, 750 s; stars use correct/(total+extra) so 59.9% gives 0 stars.
+
+---
+
+## CopyCraft U2 backend construction
+**Timestamp**: 2026-12-24T16:07:08Z
+**User Input**: "U2 backend (services/game, leaderboard GameType, catalog/theme seed and verify scripts written but NOT run)"
+**AI Response**: "Implemented U2: Game Service (utils/copycraft.ts, utils/copycraft-validation.ts, services/copycraft-reevaluation.service.ts, calculateCopyCraftBreakdown, startGame difficulty bound before the tier read, completeCopyCraftGame with conditional IN_PROGRESS write, handler copycraft field, review list); Leaderboard (GameType.COPYCRAFT, copycraft scoring config 1..3600 s and 0..6000, Overall list, anomaly switch, queryUserHistory ExclusiveStartKey paging); scripts/seed-copycraft.sh and verify-copycraft-seed.sh (bash -n ok, LF, not run, no AWS call). Tests: services/game 546 passed, only the 2 known suites fail to run; services/leaderboard 191 passed, 9 failures in 3 suites identical to the baseline without my changes."
+**Context**: Construction, U2. Decided under owner delegation: (1) scripts use the unit-of-work names seed-copycraft.sh and verify-copycraft-seed.sh, displayOrder 24, icon as the JSON escape for a brick emoji so the file stays ASCII. (2) copycraftSubmission is exactly { build, ghostUsed }; completionTime stays top level. (3) Payload ceiling 65536 characters checked in the validator (the 64 KB body cap at the API edge is not in this unit). (4) GameRepository.update gained an optional requireStatus option (additive) for the conditional write; ConditionalCheckFailed maps to the existing already-completed error. (5) Perfect build means correct == total and extra == 0 for the 2.0 accuracy factor; any build with zero correct blocks scores 0.
+
+---
+## Construction - U3 Web 3D scene
+**Timestamp**: 2026-12-24T16:19:11Z
+**User Input**: "Task: U3 web scene (Three.js dependency in apps/web, lazy-loaded route, procedural textures, raycasting, camera, ghost guide): implement unit U3 of CopyCraft"
+**AI Response**: Implemented U3.1 (three 0.188.0 and @types/three exact pins, G1 to G6, G9 with tests) and U3.2 (G11 scene, textures, routes COPYCRAFT_SETUP and COPYCRAFT_GAME as React.lazy, route boundary, stub setup and game pages).
+**Context**: Decided under owner delegation: (1) lockfile limited to the new three entries (plus their 6 transitive packages), the rest of npm's churn reverted. (2) Textures built as DataTexture from the deterministic G6 pixels instead of a canvas, so the pattern module stays DOM-free and tested. (3) Scene renders on demand with no animation, so reduced motion is honoured by construction. (4) Stub pages use plain English text; translations arrive in U4b. (5) npm audit shows 67 pre-existing vulnerabilities in apps/web, none from three. Build: CopyCraftGamePage chunk 553 kB (140 kB gzip) holds WebGLRenderer; entry chunk does not.
+
+---
+
+## Construction - U4a Web game logic and HUD
+**Timestamp**: 2026-12-24T11:28:25Z
+**User Input**: "Task: U4a web game logic and HUD (state, modes, hotbar, timer, accuracy meter, sounds)" (owner-delegated workflow step)
+**AI Response**: Implemented G7 (isometric, layers), G8 (clock, submission), HUD logic (meter, ghost latch, cue player), G12 UI (Hud, ReferenceCard, text, css), G13 CopyCraftGame, G14 index; stub game page now renders the root component.
+**Context**: Decided under owner delegation: no icon library exists in the app, so HUD uses text and Unicode glyphs with aria-labels instead of Font Awesome. Decided under owner delegation: @fontsource/press-start-2p added with a hand-minimal lockfile edit (full npm install rewrote ~1400 lockfile lines). Decided under owner delegation: Check Build dialog offers a Submit button that passes only the build, ghost-used flag and seconds to onSubmit (server-authoritative). Verified: tsc clean, vitest 70 files / 1094 tests pass, npm run build passes with three.js only in the CopyCraftGamePage chunk. No component render tests (apps/web has no jsdom).
+
+---
+
+## U4a review fix B1
+**Timestamp**: 2026-12-24T11:31:36Z
+**AI Response**: Decided under owner delegation: replaced corrupted '?' glyphs and 0xB7 separators in Hud.tsx, ReferenceCard.tsx, CopyCraftGame.tsx with \u escapes (stars U+2605/U+2606, arrow U+25BE/U+25B8, sound 'On'/'Off', separator U+00B7); added hudRender.test.tsx. tsc clean; vitest 71 files / 1097 tests pass.
+**Context**: U4a gate CHANGES_REQUESTED fix
+
+---
+
+## U4a review fixes
+**Timestamp**: 2026-12-24T11:34:38Z
+**AI Response**: Decided under owner delegation: added CheckSummary component (real middle dot) with render test; added soundOn/soundOff text keys with English defaults.
+**Context**: Construction, U4a gate CHANGES_REQUESTED fixes
+
+---
+
+## U4a gate fixes
+**Timestamp**: 2026-12-24T11:38:45Z
+**AI Response**: Decided under owner delegation: disabled Submit build when the build is empty (AC21.2); announce tier, percent and ratio in the polite live region when the Check dialog opens (NFR-CC-7). Added tests. tsc clean; vitest run 71 files/1100 tests pass.
+
+---
+
+## CopyCraft U4b web flow
+**Timestamp**: 2026-12-24T16:45:59Z
+**User Input**: "U4b web UI and flow (setup page, game page wiring, result modal, stars, registries, locales en/es/pt, ScoreBreakdownModal wiring)"
+**AI Response**: Implemented session service (copycraftSession.ts), progress cache (best stars in localStorage), real setup and game pages, ScoreBreakdownModal extraSection slot, api/game.ts copycraftSubmission and copycraft result, registries (leaderboard GameType, filter, recent improvements, admin, history, achievements, statistics), locales en/es/pt, registry/IP/locale tests.
+**Context**: Decided under owner delegation: the wire format is copycraftSubmission { build, ghostUsed } with the time as top-level completionTime, matching the U2 validator. CopyCraft is left out of GAME_FILTER_MAP, PREMIUM_GAMES and paid themes; the hub tile comes from the catalog row seeded later (no AWS write). The setup page hardcodes level ids, difficulty and target minutes so it never imports the game core or three.js. No Font Awesome or Inter added. Flutter stays a documented follow-up.
+
+---
+## U4b review fix
+**Timestamp**: 2026-12-24T11:52:43Z
+**AI Response**: Added games.copycraft.{title,description,category} to en/es/pt and a locale test. Decided under owner delegation: category copy 'Creative & Building' (translated in es/pt).
+**Context**: U4b gate CHANGES_REQUESTED fix
+
+---
+
+---
+## CopyCraft U5 build and test docs
+**Timestamp**: 2026-12-24T12:30:00Z
+**User Input**: "Task: write the build and test docs aidlc-docs/construction/build-and-test/copycraft-*.md ... plus the Flutter follow-up note and the owner-run seed instructions (seed scripts are NOT run by you)."
+**AI Response**: Ran the verification commands once (tsc in four packages, jest in shared, game and leaderboard, vitest and build in apps/web, npm audit, CR check on seed scripts). Wrote copycraft-build-instructions, copycraft-unit-test-instructions, copycraft-integration-test-instructions, copycraft-build-and-test-summary, copycraft-owner-seed-instructions and copycraft-flutter-follow-up.
+**Context**: Decided under owner delegation: owner docs and the Flutter note live in the build-and-test folder with the other copycraft files. Decided under owner delegation: the 9 failing leaderboard tests are recorded as unrelated to CopyCraft by reading the assertions (baseline run on main was not possible); bash -n is recorded as not run because bash is not on PATH; the screenshot harness and PR are left to the PR step. No AWS call, no seed run, no deploy.
+
+---
+## CopyCraft full verification
+**Timestamp**: 2026-12-24T17:06:04Z
+**User Input**: "Task: full verification of branch feat/copycraft in the worktree ... (tsc, vitest before/after, build chunk check, jest in shared and game; audit entry; commit and push)"
+**AI Response**: tsc --noEmit exit 0 in apps/web, packages/shared, services/game. vitest run in apps/web: 73 files / 1126 tests pass (baseline origin/main 2e6a8b0: 68 files / 1073 tests). shared jest: 33 suites / 660 tests pass. game jest: 36 suites / 546 tests pass, 2 suites fail to run (event-publisher.service.test.ts, tests/integration/event-flow.test.ts), both pre-existing. npm run build exit 0; CopyCraftGamePage chunk (569.58 kB, 146.29 kB gzip) and CopyCraftSetupPage chunk (2.18 kB) are separate; main index chunk (1,886.02 kB) only reaches them via lazy import() and contains no WebGLRenderer. package-lock diff vs main is only the three dependency entries, already committed. No code fixes needed.
+**Context**: Baseline taken from a temporary detached worktree of origin/main (removed afterwards). No deploy, seed or AWS call.
+---
+
+---
+## CopyCraft Easy level screenshots
+**Timestamp**: 2026-12-24T17:11:39Z
+**User Input**: "Task: static screenshots of the Easy level of CopyCraft (setup page, mid-build with ghost guide, result modal) at 1280 px and 375 px width, using a temporary headless-Chrome harness ... fix obvious layout problems in apps/web (small commits)"
+**AI Response**: Headless Chrome over CDP with a local vite dev server (auth module stubbed, all network mocked). Viewed all six PNGs. Fixed (1) game page height h-[calc(100vh-4rem)] overflowed the app header and padding, cutting off the hotbar at both widths; now h-[calc(100dvh-8rem)]. (2) Reference card started open on phones and covered the build area; it now starts collapsed at 640px or less. tsc exit 0; vitest copycraft 4 files/46 tests pass. Harness and screenshots under .agents/ are not committed.
+**Context**: No production access, no real backend calls.
+
+---
+
+## CopyCraft Medium screenshots
+**Timestamp**: 2026-12-24T17:13:20Z
+**User Input**: "Task: static screenshots of the Medium level of CopyCraft (setup, mid-build with ghost guide on, result modal) at 1280 px and 375 px, using the headless-Chrome harness."
+**AI Response**: "Extended the uncommitted harness to toggle the Guide on, captured and viewed all six Medium PNGs. No blocking layout defects. Observations left unchanged: Guide button reads 'Guide - Guide used' once toggled; at 375 px the collapsed Reference panel spans full width; shared result modal wraps 'Play Again' to two lines. No code changes."
+**Context**: Construction, visual verification (Medium)
+
+---
+
+
+## CopyCraft Hard screenshots
+**Timestamp**: 2026-12-24T12:20:00Z
+**User Input**: "static screenshots of the Hard level of CopyCraft (setup page, mid-build with no ghost guide and the two-view reference card, result modal) at 1280 px and 375 px width"
+**AI Response**: Captured hard-setup/build/result at 1280 and 375 with the headless harness (mocked network; result modal data is mocked). Viewed all six. No ghost toggle present on Hard. No code changes needed.
+**Context**: Verification screenshots, no tsc/vitest rerun since no code changed
+
+---
+

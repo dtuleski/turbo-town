@@ -416,6 +416,7 @@ export class GameHandler {
       attempts: result.game.attempts,
       score: result.game.score,
       scoreBreakdown: result.scoreBreakdown || null,
+      copycraft: result.copycraft ?? null,
       quest: result.quest ?? null,
       challenge: result.challenge ?? null,
       leaderboardRank: null,
