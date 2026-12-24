@@ -3331,3 +3331,12 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: No production access, no real backend calls.
 
 ---
+
+## CopyCraft Medium screenshots
+**Timestamp**: 2026-12-24T17:13:20Z
+**User Input**: "Task: static screenshots of the Medium level of CopyCraft (setup, mid-build with ghost guide on, result modal) at 1280 px and 375 px, using the headless-Chrome harness."
+**AI Response**: "Extended the uncommitted harness to toggle the Guide on, captured and viewed all six Medium PNGs. No blocking layout defects. Observations left unchanged: Guide button reads 'Guide - Guide used' once toggled; at 375 px the collapsed Reference panel spans full width; shared result modal wraps 'Play Again' to two lines. No code changes."
+**Context**: Construction, visual verification (Medium)
+
+---
+
