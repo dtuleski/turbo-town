@@ -114,7 +114,12 @@ export class GameRepository implements IGameRepository {
   /**
    * Update game
    */
-  async update(gameId: string, updates: Partial<Game>, userId?: string): Promise<Game> {
+  async update(
+    gameId: string,
+    updates: Partial<Game>,
+    userId?: string,
+    options?: { requireStatus?: GameStatus }
+  ): Promise<Game> {
     if (!userId && updates.userId) {
       userId = updates.userId;
     }
@@ -148,8 +153,11 @@ export class GameRepository implements IGameRepository {
           Key: { userId: userId, gameId: gameId },
           UpdateExpression: `SET ${updateExpression.join(', ')}`,
           ExpressionAttributeNames: expressionAttributeNames,
-          ExpressionAttributeValues: expressionAttributeValues,
+          ExpressionAttributeValues: options?.requireStatus
+            ? { ...expressionAttributeValues, ':requiredStatus': options.requireStatus }
+            : expressionAttributeValues,
           ReturnValues: 'ALL_NEW',
+          ...(options?.requireStatus ? { ConditionExpression: '#status = :requiredStatus' } : {}),
         })
       );
 

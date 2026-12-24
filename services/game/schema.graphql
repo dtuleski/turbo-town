@@ -115,6 +115,8 @@ input CompleteGameInput {
   # routes requests with regular expressions and validates them with zod, not with this SDL.
   # The authoritative contract is in
   # aidlc-docs/construction/backend-integration/functional-design/functional-design.md.
+  # CopyCraft sends an optional `copycraftSubmission` object { build: [{ x, y, z, type }], ghostUsed }.
+  # Documentation only, like circuitSubmission. The server recomputes accuracy, stars and score.
 }
 
 input GameHistoryInput {
@@ -166,6 +168,19 @@ type CompleteGameResponse {
   quest: QuestResult
   # Daily Challenge result. Null for non-challenge games or when the hook failed (fail-soft).
   challenge: ChallengeCompletion
+  # CopyCraft result. Null for every other game.
+  copycraft: CopyCraftResult
+}
+
+type CopyCraftResult {
+  stars: Int!
+  tier: String!
+  accuracy: Float!
+  correct: Int!
+  total: Int!
+  extra: Int!
+  ghostUsed: Boolean!
+  ghostFactor: Float!
 }
 
 type ChallengeCompletion {

@@ -343,6 +343,7 @@ export class AnomalyService {
       case GameType.MATH_CHALLENGE:
       case GameType.WORD_PUZZLE:
       case GameType.CIRCUIT_BUILDER: // latent: updateGameStatistics has no caller
+      case GameType.COPYCRAFT:
         return [Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD];
       case GameType.LANGUAGE_LEARNING:
         return [Difficulty.BEGINNER, Difficulty.INTERMEDIATE, Difficulty.ADVANCED];

@@ -31,6 +31,9 @@ export const completeGameInputSchema = z.object({
   // Circuit Builder layout submission. Passed through as `unknown` because z.object strips
   // keys it does not declare; the bounded validation lives in utils/circuit-validation.ts.
   circuitSubmission: z.unknown().optional(),
+  // CopyCraft build submission. Passed through as `unknown` for the same reason; the bounded
+  // validation lives in utils/copycraft-validation.ts.
+  copycraftSubmission: z.unknown().optional(),
 });
 
 export const gameHistoryInputSchema = z.object({

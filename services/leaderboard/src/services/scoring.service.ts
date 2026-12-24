@@ -105,6 +105,7 @@ export class ScoringService {
       case GameType.TRAFFIC_LAB:
       case GameType.MINI_GOLF:
       case GameType.CIRCUIT_BUILDER:
+      case GameType.COPYCRAFT:
         // These games use the standard scoring formula from the game service
         // The leaderboard just needs to accept the score passed via the event
         breakdown = this.calculateMathChallengeScore(difficulty, completionTime, performanceMetrics);
@@ -649,6 +650,10 @@ export class ScoringService {
         // Own validation window (not mathChallenge's 10..600 s): see circuitBuilder in loadConfiguration
         config = this.config.circuitBuilder;
         break;
+      case GameType.COPYCRAFT:
+        // Own validation window: 1..3600 s, score 0..6000 (the Game Service cap)
+        config = this.config.copycraft;
+        break;
       case GameType.MATH_MAZE:
       case GameType.PATTERN_RECALL:
       case GameType.SPACE_ENTRY:
@@ -960,6 +965,15 @@ export class ScoringService {
         speedBonusParams: { maxTime: 180, formula: 'Server-computed by Game Service (CB_TARGET_TIME_BY_DIFFICULTY)' },
         accuracyBonusParams: { formula: '0.5 + qualityRatio (server-computed)' },
         validationRules: { minCompletionTime: 1, maxCompletionTime: 3600, minScore: 0, maxScore: 8000 },
+      },
+      // CopyCraft. Bounds mirror the Game Service: completion time 1..3600 s, score 0..6000
+      // (COPYCRAFT_SCORE_CAP). Score is server-computed from the re-evaluated build.
+      copycraft: {
+        baseScore: 1200,
+        difficultyMultipliers: { [Difficulty.EASY]: 1.0, [Difficulty.MEDIUM]: 1.5, [Difficulty.HARD]: 2.0 },
+        speedBonusParams: { maxTime: 750, formula: 'Server-computed by Game Service (level target time)' },
+        accuracyBonusParams: { formula: '1.5 x accuracy, 2.0 at 100% (server-computed)' },
+        validationRules: { minCompletionTime: 1, maxCompletionTime: 3600, minScore: 0, maxScore: 6000 },
       },
     };
   }

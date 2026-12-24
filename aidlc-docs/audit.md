@@ -3250,3 +3250,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: CONSTRUCTION - U1 code generation. Decided under owner delegation: exact Medium/Hard geometry; target times 300, 510, 750 s; stars use correct/(total+extra) so 59.9% gives 0 stars.
 
 ---
+
+## CopyCraft U2 backend construction
+**Timestamp**: 2026-12-24T16:07:08Z
+**User Input**: "U2 backend (services/game, leaderboard GameType, catalog/theme seed and verify scripts written but NOT run)"
+**AI Response**: "Implemented U2: Game Service (utils/copycraft.ts, utils/copycraft-validation.ts, services/copycraft-reevaluation.service.ts, calculateCopyCraftBreakdown, startGame difficulty bound before the tier read, completeCopyCraftGame with conditional IN_PROGRESS write, handler copycraft field, review list); Leaderboard (GameType.COPYCRAFT, copycraft scoring config 1..3600 s and 0..6000, Overall list, anomaly switch, queryUserHistory ExclusiveStartKey paging); scripts/seed-copycraft.sh and verify-copycraft-seed.sh (bash -n ok, LF, not run, no AWS call). Tests: services/game 546 passed, only the 2 known suites fail to run; services/leaderboard 191 passed, 9 failures in 3 suites identical to the baseline without my changes."
+**Context**: Construction, U2. Decided under owner delegation: (1) scripts use the unit-of-work names seed-copycraft.sh and verify-copycraft-seed.sh, displayOrder 24, icon as the JSON escape for a brick emoji so the file stays ASCII. (2) copycraftSubmission is exactly { build, ghostUsed }; completionTime stays top level. (3) Payload ceiling 65536 characters checked in the validator (the 64 KB body cap at the API edge is not in this unit). (4) GameRepository.update gained an optional requireStatus option (additive) for the conditional write; ConditionalCheckFailed maps to the existing already-completed error. (5) Perfect build means correct == total and extra == 0 for the 2.0 accuracy factor; any build with zero correct blocks scores 0.
+
+---

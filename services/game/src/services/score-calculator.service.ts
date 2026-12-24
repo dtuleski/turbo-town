@@ -14,6 +14,17 @@ import {
   CB_TIME_WEIGHT,
 } from '../utils/circuit-builder';
 import type { VerifiedCircuitMetrics } from './circuit-reevaluation.service';
+import type { CopyCraftEvaluation, CopyCraftLevel } from '@memory-game/shared';
+import {
+  COPYCRAFT_ACCURACY_FACTOR_SLOPE,
+  COPYCRAFT_BASE_SCORE,
+  COPYCRAFT_DIFFICULTY_MULTIPLIERS,
+  COPYCRAFT_PERFECT_ACCURACY_FACTOR,
+  COPYCRAFT_SCORE_CAP,
+  COPYCRAFT_SPEED_BONUS_MAX,
+  COPYCRAFT_SPEED_BONUS_MIN,
+  COPYCRAFT_SPEED_WEIGHT,
+} from '../utils/copycraft';
 
 export interface ScoreBreakdown {
   baseScore: number;
@@ -249,6 +260,49 @@ export class ScoreCalculatorService {
     };
   }
 
+  /**
+   * Calculate the score breakdown for a CopyCraft submission (B4).
+   *
+   * score = round(base x difficulty multiplier x accuracy factor x speed bonus x ghost factor),
+   * clamped to 0..6000. Inputs are the server's own evaluation and effective time. An empty or
+   * all-wrong build (zero correct blocks) scores 0.
+   */
+  calculateCopyCraftBreakdown(
+    evaluation: CopyCraftEvaluation,
+    level: CopyCraftLevel,
+    completionTime: number,
+    ghostUsed: boolean
+  ): { breakdown: ScoreBreakdown; ghostFactor: number } {
+    const perfect = evaluation.total > 0 && evaluation.correct === evaluation.total && evaluation.extra === 0;
+    const accuracyFactor = perfect
+      ? COPYCRAFT_PERFECT_ACCURACY_FACTOR
+      : COPYCRAFT_ACCURACY_FACTOR_SLOPE * evaluation.accuracy;
+    const speedBonus = clampRange(
+      1 + (COPYCRAFT_SPEED_WEIGHT * (level.targetTimeSeconds - completionTime)) / level.targetTimeSeconds,
+      COPYCRAFT_SPEED_BONUS_MIN,
+      COPYCRAFT_SPEED_BONUS_MAX
+    );
+    const ghostFactor = ghostUsed ? level.ghostScoreFactor : 1;
+    const multiplier = COPYCRAFT_DIFFICULTY_MULTIPLIERS[level.difficulty] ?? 1;
+    let finalScore = COPYCRAFT_BASE_SCORE * multiplier * accuracyFactor * speedBonus * ghostFactor;
+    if (!Number.isFinite(finalScore) || evaluation.correct === 0) {
+      finalScore = 0;
+    }
+    finalScore = Math.min(COPYCRAFT_SCORE_CAP, Math.max(0, Math.round(finalScore)));
+    return {
+      breakdown: {
+        baseScore: COPYCRAFT_BASE_SCORE,
+        difficultyMultiplier: multiplier,
+        speedBonus,
+        accuracyBonus: accuracyFactor,
+        finalScore,
+        difficulty: level.difficulty <= 1 ? 'Easy' : level.difficulty <= 2 ? 'Medium' : 'Hard',
+        completionTime,
+        accuracy: evaluation.accuracy,
+      },
+      ghostFactor,
+    };
+  }
   /**
    * Get difficulty multiplier
    * Maps: 1 = EASY (1.0x), 2 = MEDIUM (1.5x), 3 = HARD (2.0x), 4 = SUPER_HARD (2.5x)

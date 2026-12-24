@@ -31,6 +31,9 @@ export interface CompleteGameInput {
   // Circuit Builder submission. Typed `unknown` on purpose: it is validated and narrowed by
   // validateCircuitSubmission (E1) before anything reads it.
   circuitSubmission?: unknown;
+  // CopyCraft submission ({ build, ghostUsed }). Typed `unknown` on purpose: validated by
+  // validateCopyCraftSubmission (B3) before anything reads it.
+  copycraftSubmission?: unknown;
 }
 
 export interface GameHistoryInput {
@@ -54,7 +57,19 @@ export interface StartGameResponse {
   rateLimit: RateLimitInfo;
 }
 
+export interface CopyCraftResultPayload {
+  stars: 0 | 1 | 2 | 3;
+  tier: 'MASTER_BUILDER' | 'ALMOST_THERE' | 'KEEP_BUILDING';
+  accuracy: number;
+  correct: number;
+  total: number;
+  extra: number;
+  ghostUsed: boolean;
+  ghostFactor: number;
+}
 export interface CompleteGameResponse {
+  /** CopyCraft result; absent for every other game. */
+  copycraft?: CopyCraftResultPayload;
   game: Game;
   achievements: Achievement[];
   /** Quest Map result; absent for non-quest games or when the progress write failed. */
