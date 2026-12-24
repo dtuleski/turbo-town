@@ -3307,3 +3307,12 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: U4b gate CHANGES_REQUESTED fix
 
 ---
+
+---
+## CopyCraft U5 build and test docs
+**Timestamp**: 2026-12-24T12:30:00Z
+**User Input**: "Task: write the build and test docs aidlc-docs/construction/build-and-test/copycraft-*.md ... plus the Flutter follow-up note and the owner-run seed instructions (seed scripts are NOT run by you)."
+**AI Response**: Ran the verification commands once (tsc in four packages, jest in shared, game and leaderboard, vitest and build in apps/web, npm audit, CR check on seed scripts). Wrote copycraft-build-instructions, copycraft-unit-test-instructions, copycraft-integration-test-instructions, copycraft-build-and-test-summary, copycraft-owner-seed-instructions and copycraft-flutter-follow-up.
+**Context**: Decided under owner delegation: owner docs and the Flutter note live in the build-and-test folder with the other copycraft files. Decided under owner delegation: the 9 failing leaderboard tests are recorded as unrelated to CopyCraft by reading the assertions (baseline run on main was not possible); bash -n is recorded as not run because bash is not on PATH; the screenshot harness and PR are left to the PR step. No AWS call, no seed run, no deploy.
+
+---
