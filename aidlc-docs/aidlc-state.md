@@ -280,9 +280,9 @@ Linear branch chain, one PR per unit against `main`, merge in this order; each m
   - **apps/mobile finding**: hub skips catalog games missing from `kGameRegistry` (no tile, no error); history and statistics fall back to a generic icon and name; leaderboard picker is a fixed enum; `game_registry_test.dart` reads web `GAME_FILTER_MAP` (reason for Q19). No app change in this run
   - **Security**: no blocking finding (compliance table in requirements Section 10)
 - [x] INCEPTION - User Stories (SKIPPED: one main persona, acceptance criteria per requirement in `copycraft-requirements.md`)
-- [ ] INCEPTION - Workflow Planning (next step, with Application Design)
-- [ ] INCEPTION - Application Design
-- [ ] INCEPTION - Units Generation (web game, shared core, backend, registries and seed; app follow-up unit documented only)
+- [x] INCEPTION - Workflow Planning (COMPLETED 2026-12-24; `inception/plans/copycraft-execution-plan.md`)
+- [x] INCEPTION - Application Design (COMPLETED 2026-12-24; `inception/application-design/copycraft-{components,component-methods,services,component-dependency}.md`)
+- [x] INCEPTION - Units Generation (COMPLETED 2026-12-24; `inception/application-design/copycraft-unit-of-work.md`; units U1 shared core, U2 backend, U3 web 3D scene, U4a UI components, U4b web flow, U5 build/test/PR; order U1, U2, U3, U4a, U4b, U5; Flutter follow-up documented only)
 - [ ] CONSTRUCTION - Functional Design, Code Generation per unit
 - [ ] CONSTRUCTION - Build and Test
 - **Operations readiness**: NOT ready. Seed (`scripts/seed-copycraft.sh --prod`) runs last, after deploy, with explicit owner approval.
