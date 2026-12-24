@@ -12,7 +12,7 @@ import { createCopyCraftScene } from '../three/scene'
 import type { CopyCraftScene } from '../three/scene'
 import { COPYCRAFT_BLOCK_TYPES, copycraftStars, copycraftTier } from '../shared'
 import type { CopyCraftBlockType, CopyCraftLevel } from '../shared'
-import { BottomBar, Modal, Stars, TopBar } from './Hud'
+import { BottomBar, CheckSummary, Modal, Stars, TopBar } from './Hud'
 import { ReferenceCard } from './ReferenceCard'
 import { DEFAULT_TEXT } from './text'
 import type { CopyCraftText } from './text'
@@ -162,7 +162,7 @@ export function CopyCraftGame(props: CopyCraftGameProps) {
       {dialog === 'check' && ev && (
         <Modal label={text.check}>
           <h2 className="cc-title" style={{ fontSize: 14 }}>{tierText}</h2>
-          <p>{meter.percent}% \u00B7 {meter.ratio}{ev.extra > 0 ? ' \u00B7 ' + text.extra + ': ' + ev.extra : ''}</p>
+          <CheckSummary percent={meter.percent} ratio={meter.ratio} extra={ev.extra} text={text} />
           <Stars n={stars} label={text.stars} />
           <div className="cc-row">
             <button type="button" className="mc-btn mc-btn-green" onClick={() => { setDialog(null); propsRef.current.onSubmit?.(buildSubmission(storeRef.current!.entries(), latch.current.isUsed(), elapsedSeconds(startRef.current, now()))) }}>{text.submit}</button>

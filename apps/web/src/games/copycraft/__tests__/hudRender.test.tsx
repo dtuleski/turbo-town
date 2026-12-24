@@ -1,6 +1,6 @@
-﻿import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Stars, TopBar } from '../ui/Hud'
+import { CheckSummary, Stars, TopBar } from '../ui/Hud'
 import { DEFAULT_TEXT } from '../ui/text'
 
 const noop = () => {}
@@ -23,6 +23,11 @@ describe('HUD glyphs', () => {
   it('sound toggle label differs by state', () => {
     expect(bar(true)).toContain('On<')
     expect(bar(false)).toContain('Off<')
+  })
+  it('check dialog summary renders real middle dots, not escape text', () => {
+    const html = renderToStaticMarkup(<CheckSummary percent={80} ratio="4/5" extra={2} text={DEFAULT_TEXT} />)
+    expect(html).toContain('80% \u00B7 4/5 \u00B7 extra: 2')
+    expect(html).not.toContain('\\u00B7')
   })
   it('contains no replacement or question-mark glyphs', () => {
     expect(bar(true)).not.toMatch(/\uFFFD|\?\?/)

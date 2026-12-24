@@ -3280,3 +3280,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: U4a gate CHANGES_REQUESTED fix
 
 ---
+
+## U4a review fixes
+**Timestamp**: 2026-12-24T11:34:38Z
+**AI Response**: Decided under owner delegation: added CheckSummary component (real middle dot) with render test; added soundOn/soundOff text keys with English defaults.
+**Context**: Construction, U4a gate CHANGES_REQUESTED fixes
+
+---

@@ -1,6 +1,6 @@
 /** All visible text arrives through props; these English defaults exist for tests and hosts without translations. */
 export interface CopyCraftText {
-  title: string; accuracy: string; timer: string; ghost: string; ghostUsed: string; sound: string
+  title: string; accuracy: string; timer: string; ghost: string; ghostUsed: string; sound: string; soundOn: string; soundOff: string
   check: string; reset: string; back: string; submit: string; keepBuilding: string; close: string
   confirm: string; cancel: string; resetConfirm: string; leaveConfirm: string
   build: string; breakMode: string; rotate: string; zoomIn: string; zoomOut: string
@@ -9,7 +9,7 @@ export interface CopyCraftText {
   blocks: Record<string, string>
 }
 export const DEFAULT_TEXT: CopyCraftText = {
-  title: 'CopyCraft', accuracy: 'Match accuracy', timer: 'Time', ghost: 'Guide', ghostUsed: 'Guide used', sound: 'Sound',
+  title: 'CopyCraft', accuracy: 'Match accuracy', timer: 'Time', ghost: 'Guide', ghostUsed: 'Guide used', sound: 'Sound', soundOn: 'On', soundOff: 'Off',
   check: 'Check Build', reset: 'Reset', back: 'Back', submit: 'Submit build', keepBuilding: 'Keep building', close: 'Close',
   confirm: 'Yes', cancel: 'No', resetConfirm: 'Clear every block you placed?', leaveConfirm: 'Leave and lose your build?',
   build: 'Build', breakMode: 'Break', rotate: 'Rotate', zoomIn: 'Zoom in', zoomOut: 'Zoom out',

@@ -29,7 +29,7 @@ export function TopBar(p: {
           {'\u25A6'} {t.ghost}{p.ghostUsed ? ' \u00B7 ' + t.ghostUsed : ''}
         </button>
       )}
-      <button type="button" className="mc-btn" aria-pressed={p.soundOn} aria-label={t.sound} onClick={p.onSound}>{p.soundOn ? '\u266A On' : '\u266A Off'}</button>
+      <button type="button" className="mc-btn" aria-pressed={p.soundOn} aria-label={t.sound} onClick={p.onSound}>{'\u266A '}{p.soundOn ? t.soundOn : t.soundOff}</button>
       <button type="button" className="mc-btn mc-btn-green" onClick={p.onCheck}>{t.check}</button>
       <button type="button" className="mc-btn" onClick={p.onReset}>{t.reset}</button>
       <button type="button" className="mc-btn" onClick={p.onBack}>{t.back}</button>
@@ -68,6 +68,9 @@ export function Modal(p: { children: React.ReactNode; label: string }) {
       <div className="cc-modal mc-panel" role="dialog" aria-modal="true" aria-label={p.label}>{p.children}</div>
     </div>
   )
+}
+export function CheckSummary({ percent, ratio, extra, text }: { percent: number; ratio: string; extra: number; text: CopyCraftText }) {
+  return <p>{percent}% {'\u00B7'} {ratio}{extra > 0 ? ' \u00B7 ' + text.extra + ': ' + extra : ''}</p>
 }
 export function Stars({ n, label }: { n: CopyCraftStars; label: string }) {
   return <p aria-label={label + ': ' + n + '/3'} style={{ fontSize: 24, margin: '4px 0' }}>{[1, 2, 3].map((i) => (i <= n ? '\u2605' : '\u2606'))}</p>
