@@ -3293,3 +3293,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: Decided under owner delegation: disabled Submit build when the build is empty (AC21.2); announce tier, percent and ratio in the polite live region when the Check dialog opens (NFR-CC-7). Added tests. tsc clean; vitest run 71 files/1100 tests pass.
 
 ---
+
+## CopyCraft U4b web flow
+**Timestamp**: 2026-12-24T16:45:59Z
+**User Input**: "U4b web UI and flow (setup page, game page wiring, result modal, stars, registries, locales en/es/pt, ScoreBreakdownModal wiring)"
+**AI Response**: Implemented session service (copycraftSession.ts), progress cache (best stars in localStorage), real setup and game pages, ScoreBreakdownModal extraSection slot, api/game.ts copycraftSubmission and copycraft result, registries (leaderboard GameType, filter, recent improvements, admin, history, achievements, statistics), locales en/es/pt, registry/IP/locale tests.
+**Context**: Decided under owner delegation: the wire format is copycraftSubmission { build, ghostUsed } with the time as top-level completionTime, matching the U2 validator. CopyCraft is left out of GAME_FILTER_MAP, PREMIUM_GAMES and paid themes; the hub tile comes from the catalog row seeded later (no AWS write). The setup page hardcodes level ids, difficulty and target minutes so it never imports the game core or three.js. No Font Awesome or Inter added. Flutter stays a documented follow-up.
+
+---

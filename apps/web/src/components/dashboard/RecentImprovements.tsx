@@ -36,6 +36,7 @@ const gameTypeInfo: Record<GameType, { icon: string; name: string }> = {
   [GameType.TRAFFIC_LAB]: { icon: '🚦', name: 'Traffic Lab' },
   [GameType.MINI_GOLF]: { icon: '⛳', name: 'Mini Golf' },
   [GameType.CIRCUIT_BUILDER]: { icon: '⚡', name: 'Circuit Builder' },
+  [GameType.COPYCRAFT]: { icon: '\u{1F9F1}', name: 'CopyCraft' },
   [GameType.OVERALL]: { icon: '🏆', name: 'Overall' },
 }
 

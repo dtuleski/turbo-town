@@ -1392,5 +1392,91 @@
       "google": "Google",
       "apple": "Apple"
     }
+  },
+  "copycraft": {
+    "setup": {
+      "title": "CopyCraft",
+      "subtitle": "Copy the build, block by block",
+      "description": "Study the reference picture, then rebuild it on the grid. Pick a level and start building.",
+      "targetTime": "Target time: {{minutes}} min",
+      "ghost": {
+        "on": "Guide: on at the start",
+        "optional": "Guide: available, off at the start",
+        "off": "No guide on this level"
+      },
+      "bestStars": "Best result: {{count}} of 3 stars",
+      "play": "Play {{level}}",
+      "howTo": "Earn 1 star at 60% accuracy, 2 stars at 100%, and 3 stars at 100% within the target time."
+    },
+    "levels": {
+      "easy": { "name": "Easy", "description": "A cozy starter house with a ghost guide to help you place blocks." },
+      "medium": { "name": "Medium", "description": "A taller stone tower. The guide is available but starts off, and using it lowers your score a little." },
+      "hard": { "name": "Hard", "description": "A larger modern villa with no guide and two reference views, front and back." }
+    },
+    "session": {
+      "starting": "Getting your build site ready...",
+      "limit": "You have reached your play limit for now. Try again later.",
+      "startFailed": "CopyCraft could not start. Please try again.",
+      "submitting": "Checking your build...",
+      "submitFailed": "Your build could not be submitted.",
+      "retry": "Try again",
+      "backToSetup": "Back to levels",
+      "badLevel": "This CopyCraft level is not available.",
+      "noWebgl": "CopyCraft needs WebGL 2, which this browser does not provide."
+    },
+    "result": {
+      "heading": "Build result",
+      "stars": "{{count}} of 3 stars",
+      "blocks": "{{correct}} of {{total}} blocks correct",
+      "extra": "{{count}} extra blocks",
+      "ghostUsed": "Guide used"
+    },
+    "game": {
+      "title": "CopyCraft",
+      "accuracy": "Match accuracy",
+      "timer": "Time",
+      "ghost": "Guide",
+      "ghostUsed": "Guide used",
+      "sound": "Sound",
+      "soundOn": "On",
+      "soundOff": "Off",
+      "check": "Check Build",
+      "reset": "Reset",
+      "back": "Back",
+      "submit": "Submit build",
+      "keepBuilding": "Keep building",
+      "close": "Close",
+      "confirm": "Yes",
+      "cancel": "No",
+      "resetConfirm": "Clear every block you placed?",
+      "leaveConfirm": "Leave and lose your build?",
+      "build": "Build",
+      "breakMode": "Break",
+      "rotate": "Rotate",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reference": "Reference",
+      "picture": "Picture",
+      "layers": "Layers",
+      "front": "Front",
+      "backView": "Back",
+      "extra": "extra",
+      "tierMaster": "MASTER BUILDER!",
+      "tierAlmost": "ALMOST THERE!",
+      "tierKeep": "KEEP BUILDING!",
+      "stars": "Stars",
+      "toastReset": "Build cleared",
+      "blocks": {
+        "planks": "Oak Planks",
+        "log": "Oak Log",
+        "cobble": "Cobblestone",
+        "roof": "Brick Roof",
+        "glass": "Glass",
+        "door": "Door",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      }
+    }
   }
 }

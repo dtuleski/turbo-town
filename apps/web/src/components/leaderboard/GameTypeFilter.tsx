@@ -30,6 +30,7 @@ const gameTypes = [
   { value: GameType.TRAFFIC_LAB, label: 'Traffic Lab', icon: '🚦' },
   { value: GameType.MINI_GOLF, label: 'Mini Golf', icon: '⛳' },
   { value: GameType.CIRCUIT_BUILDER, label: 'Circuit Builder', icon: '⚡' },
+  { value: GameType.COPYCRAFT, label: 'CopyCraft', icon: '\u{1F9F1}' },
 ]
 
 const GameTypeFilter = ({ selected, onChange }: GameTypeFilterProps) => {

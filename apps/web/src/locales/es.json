@@ -1390,5 +1390,91 @@
       "google": "Google",
       "apple": "Apple"
     }
+  },
+  "copycraft": {
+    "setup": {
+      "title": "CopyCraft",
+      "subtitle": "Copia la construcción, bloque a bloque",
+      "description": "Estudia la imagen de referencia y reconstrúyela en la cuadrícula. Elige un nivel y empieza a construir.",
+      "targetTime": "Tiempo objetivo: {{minutes}} min",
+      "ghost": {
+        "on": "Guía: activada al empezar",
+        "optional": "Guía: disponible, desactivada al empezar",
+        "off": "Sin guía en este nivel"
+      },
+      "bestStars": "Mejor resultado: {{count}} de 3 estrellas",
+      "play": "Jugar {{level}}",
+      "howTo": "Gana 1 estrella con 60% de precisión, 2 estrellas con 100% y 3 estrellas con 100% dentro del tiempo objetivo."
+    },
+    "levels": {
+      "easy": { "name": "Fácil", "description": "Una casita acogedora con una guía fantasma para ayudarte a colocar los bloques." },
+      "medium": { "name": "Medio", "description": "Una torre de piedra más alta. La guía está disponible pero empieza desactivada, y usarla reduce un poco tu puntuación." },
+      "hard": { "name": "Difícil", "description": "Una villa moderna más grande, sin guía y con dos vistas de referencia, frontal y trasera." }
+    },
+    "session": {
+      "starting": "Preparando tu zona de construcción...",
+      "limit": "Has alcanzado tu límite de juego por ahora. Inténtalo más tarde.",
+      "startFailed": "CopyCraft no pudo iniciarse. Inténtalo de nuevo.",
+      "submitting": "Revisando tu construcción...",
+      "submitFailed": "No se pudo enviar tu construcción.",
+      "retry": "Reintentar",
+      "backToSetup": "Volver a los niveles",
+      "badLevel": "Este nivel de CopyCraft no está disponible.",
+      "noWebgl": "CopyCraft necesita WebGL 2, que este navegador no ofrece."
+    },
+    "result": {
+      "heading": "Resultado de la construcción",
+      "stars": "{{count}} de 3 estrellas",
+      "blocks": "{{correct}} de {{total}} bloques correctos",
+      "extra": "{{count}} bloques de más",
+      "ghostUsed": "Guía usada"
+    },
+    "game": {
+      "title": "CopyCraft",
+      "accuracy": "Precisión",
+      "timer": "Tiempo",
+      "ghost": "Guía",
+      "ghostUsed": "Guía usada",
+      "sound": "Sonido",
+      "soundOn": "Sí",
+      "soundOff": "No",
+      "check": "Revisar",
+      "reset": "Reiniciar",
+      "back": "Volver",
+      "submit": "Enviar construcción",
+      "keepBuilding": "Seguir construyendo",
+      "close": "Cerrar",
+      "confirm": "Sí",
+      "cancel": "No",
+      "resetConfirm": "¿Quitar todos los bloques que colocaste?",
+      "leaveConfirm": "¿Salir y perder tu construcción?",
+      "build": "Construir",
+      "breakMode": "Romper",
+      "rotate": "Girar",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "reference": "Referencia",
+      "picture": "Imagen",
+      "layers": "Capas",
+      "front": "Frente",
+      "backView": "Atrás",
+      "extra": "de más",
+      "tierMaster": "¡MAESTRO CONSTRUCTOR!",
+      "tierAlmost": "¡CASI LISTO!",
+      "tierKeep": "¡SIGUE CONSTRUYENDO!",
+      "stars": "Estrellas",
+      "toastReset": "Construcción borrada",
+      "blocks": {
+        "planks": "Tablones de roble",
+        "log": "Tronco de roble",
+        "cobble": "Adoquín",
+        "roof": "Tejado de ladrillo",
+        "glass": "Vidrio",
+        "door": "Puerta",
+        "easy": "Fácil",
+        "medium": "Medio",
+        "hard": "Difícil"
+      }
+    }
   }
 }

@@ -49,6 +49,16 @@ const COMPLETE_GAME = gql`
         accuracy
       }
       leaderboardRank
+      copycraft {
+        stars
+        tier
+        accuracy
+        correct
+        total
+        extra
+        ghostUsed
+        ghostFactor
+      }
       achievements {
         type
         unlocked
@@ -176,6 +186,23 @@ export interface CompleteGameInput {
   pauseCount?: number // Optional for all games
   // Circuit Builder only. The server re-evaluates this layout; it never trusts a client score.
   circuitSubmission?: CircuitSubmissionInput
+  // CopyCraft only. The build and the ghost flag; the server recomputes accuracy, stars and score.
+  copycraftSubmission?: CopyCraftSubmissionInput
+}
+export interface CopyCraftSubmissionInput {
+  build: { x: number; y: number; z: number; type: string }[]
+  ghostUsed: boolean
+}
+/** Server-computed CopyCraft result (null for every other game). */
+export interface CopyCraftResultPayload {
+  stars: number
+  tier: string
+  accuracy: number
+  correct: number
+  total: number
+  extra: number
+  ghostUsed: boolean
+  ghostFactor: number
 }
 
 /**
@@ -240,6 +267,7 @@ export interface CompleteGameResult {
   score: number
   scoreBreakdown: ScoreBreakdownResult | null
   leaderboardRank: number | null
+  copycraft?: CopyCraftResultPayload | null
   achievements: { type: string; unlocked: boolean; progress: number; completedAt: string | null }[]
   quest: QuestResultPayload | null
   challenge: ChallengeCompletionResult | null
