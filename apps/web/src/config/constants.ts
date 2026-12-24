@@ -56,6 +56,8 @@ export const ROUTES = {
   CIRCUIT_BUILDER_SETUP: '/circuit-builder/setup',
   CIRCUIT_BUILDER_GAME: '/circuit-builder/game',
   CIRCUIT_BUILDER_SANDBOX: '/circuit-builder/sandbox',
+  COPYCRAFT_SETUP: '/copycraft/setup',
+  COPYCRAFT_GAME: '/copycraft/game',
   QUEST_MAP: '/quest-map',
   CHALLENGE_RESULTS: '/challenge/results',
   RATE_LIMIT: '/rate-limit',

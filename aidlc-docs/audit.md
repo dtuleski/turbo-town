@@ -3258,3 +3258,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Construction, U2. Decided under owner delegation: (1) scripts use the unit-of-work names seed-copycraft.sh and verify-copycraft-seed.sh, displayOrder 24, icon as the JSON escape for a brick emoji so the file stays ASCII. (2) copycraftSubmission is exactly { build, ghostUsed }; completionTime stays top level. (3) Payload ceiling 65536 characters checked in the validator (the 64 KB body cap at the API edge is not in this unit). (4) GameRepository.update gained an optional requireStatus option (additive) for the conditional write; ConditionalCheckFailed maps to the existing already-completed error. (5) Perfect build means correct == total and extra == 0 for the 2.0 accuracy factor; any build with zero correct blocks scores 0.
 
 ---
+## Construction - U3 Web 3D scene
+**Timestamp**: 2026-12-24T16:19:11Z
+**User Input**: "Task: U3 web scene (Three.js dependency in apps/web, lazy-loaded route, procedural textures, raycasting, camera, ghost guide): implement unit U3 of CopyCraft"
+**AI Response**: Implemented U3.1 (three 0.188.0 and @types/three exact pins, G1 to G6, G9 with tests) and U3.2 (G11 scene, textures, routes COPYCRAFT_SETUP and COPYCRAFT_GAME as React.lazy, route boundary, stub setup and game pages).
+**Context**: Decided under owner delegation: (1) lockfile limited to the new three entries (plus their 6 transitive packages), the rest of npm's churn reverted. (2) Textures built as DataTexture from the deterministic G6 pixels instead of a canvas, so the pattern module stays DOM-free and tested. (3) Scene renders on demand with no animation, so reduced motion is honoured by construction. (4) Stub pages use plain English text; translations arrive in U4b. (5) npm audit shows 67 pre-existing vulnerabilities in apps/web, none from three. Build: CopyCraftGamePage chunk 553 kB (140 kB gzip) holds WebGLRenderer; entry chunk does not.
+
+---

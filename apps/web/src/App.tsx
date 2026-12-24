@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ROUTES } from './config/constants'
@@ -84,6 +85,10 @@ import NotFoundPage from './pages/NotFoundPage'
 
 // Components
 import ProtectedRoute from './components/common/ProtectedRoute'
+import CopyCraftRouteBoundary from './pages/copycraft/CopyCraftRouteBoundary'
+// CopyCraft is lazy so three.js stays out of the entry chunk
+const CopyCraftSetupPage = lazy(() => import('./pages/copycraft/CopyCraftSetupPage'))
+const CopyCraftGamePage = lazy(() => import('./pages/copycraft/CopyCraftGamePage'))
 
 function App() {
   return (
@@ -161,6 +166,8 @@ function App() {
           <Route path={ROUTES.CIRCUIT_BUILDER_SETUP} element={<CircuitBuilderSetupPage />} />
           <Route path={ROUTES.CIRCUIT_BUILDER_GAME} element={<CircuitBuilderGamePage />} />
           <Route path={ROUTES.CIRCUIT_BUILDER_SANDBOX} element={<CircuitBuilderSandboxPage />} />
+          <Route path={ROUTES.COPYCRAFT_SETUP} element={<CopyCraftRouteBoundary><Suspense fallback={null}><CopyCraftSetupPage /></Suspense></CopyCraftRouteBoundary>} />
+          <Route path={ROUTES.COPYCRAFT_GAME} element={<CopyCraftRouteBoundary><Suspense fallback={null}><CopyCraftGamePage /></Suspense></CopyCraftRouteBoundary>} />
           <Route path={ROUTES.RATE_LIMIT} element={<RateLimitPage />} />
           <Route path={ROUTES.SUBSCRIPTION} element={<RateLimitPage />} />
           <Route path="/subscription/success" element={<SubscriptionSuccessPage />} />
