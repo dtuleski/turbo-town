@@ -104,6 +104,11 @@
       "title": "Construtor de Circuitos",
       "description": "Ligue pilhas, lâmpadas e interruptores, veja a corrente fluir e conserte os defeitos!",
       "category": "Ciência & Matemática"
+    },
+    "copycraft": {
+      "title": "CopyCraft",
+      "description": "Copie a planta bloco a bloco e ganhe até 3 estrelas!",
+      "category": "Criatividade & Construção"
     }
   },
   "nav": {

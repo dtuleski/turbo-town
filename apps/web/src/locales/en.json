@@ -104,6 +104,11 @@
       "title": "Circuit Builder",
       "description": "Wire up batteries, bulbs and switches, then watch the current flow and fix faults!",
       "category": "Science & Math"
+    },
+    "copycraft": {
+      "title": "CopyCraft",
+      "description": "Copy the blueprint block by block and earn up to 3 stars!",
+      "category": "Creative & Building"
     }
   },
   "nav": {

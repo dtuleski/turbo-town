@@ -104,6 +104,11 @@
       "title": "Constructor de Circuitos",
       "description": "¡Conecta pilas, bombillas e interruptores, observa cómo fluye la corriente y repara las averías!",
       "category": "Ciencia & Matemáticas"
+    },
+    "copycraft": {
+      "title": "CopyCraft",
+      "description": "¡Copia el plano bloque a bloque y gana hasta 3 estrellas!",
+      "category": "Creatividad & Construcción"
     }
   },
   "nav": {

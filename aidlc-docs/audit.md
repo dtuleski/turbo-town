@@ -3301,3 +3301,9 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Decided under owner delegation: the wire format is copycraftSubmission { build, ghostUsed } with the time as top-level completionTime, matching the U2 validator. CopyCraft is left out of GAME_FILTER_MAP, PREMIUM_GAMES and paid themes; the hub tile comes from the catalog row seeded later (no AWS write). The setup page hardcodes level ids, difficulty and target minutes so it never imports the game core or three.js. No Font Awesome or Inter added. Flutter stays a documented follow-up.
 
 ---
+## U4b review fix
+**Timestamp**: 2026-12-24T11:52:43Z
+**AI Response**: Added games.copycraft.{title,description,category} to en/es/pt and a locale test. Decided under owner delegation: category copy 'Creative & Building' (translated in es/pt).
+**Context**: U4b gate CHANGES_REQUESTED fix
+
+---

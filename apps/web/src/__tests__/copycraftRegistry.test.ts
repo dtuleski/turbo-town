@@ -77,6 +77,10 @@ describe('CopyCraft locales', () => {
     Object.entries(o as Record<string, unknown>).flatMap(([k, v]) =>
       v && typeof v === 'object' ? flat(v, `${p}${k}.`) : [`${p}${k}`],
     )
+  it.each([['en', en], ['es', es], ['pt', pt]])('%s has hub tile keys games.copycraft', (_n, l) => {
+    const g = (l as unknown as { games: Record<string, Record<string, string>> }).games.copycraft
+    for (const k of ['title', 'description', 'category']) expect(g[k]).toBeTruthy()
+  })
   const enKeys = flat(en.copycraft).sort()
   it.each([['es', es], ['pt', pt]])('%s has every en key with a non-empty string', (_n, l) => {
     expect(flat(l.copycraft).sort()).toEqual(enKeys)
