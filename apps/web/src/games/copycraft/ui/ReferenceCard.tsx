@@ -20,7 +20,7 @@ export function ReferenceCard({ level, text }: { level: CopyCraftLevel; text: Co
   )
   return (
     <aside className="cc-ref mc-panel" aria-label={text.reference}>
-      <button type="button" className="mc-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{text.reference} {open ? '?' : '?'}</button>
+      <button type="button" className="mc-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{text.reference} {open ? '\u25BE' : '\u25B8'}</button>
       {open && (
         <div>
           <div className="cc-row" style={{ margin: '6px 0' }}>

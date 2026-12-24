@@ -162,7 +162,7 @@ export function CopyCraftGame(props: CopyCraftGameProps) {
       {dialog === 'check' && ev && (
         <Modal label={text.check}>
           <h2 className="cc-title" style={{ fontSize: 14 }}>{tierText}</h2>
-          <p>{meter.percent}% · {meter.ratio}{ev.extra > 0 ? ' · ' + text.extra + ': ' + ev.extra : ''}</p>
+          <p>{meter.percent}% \u00B7 {meter.ratio}{ev.extra > 0 ? ' \u00B7 ' + text.extra + ': ' + ev.extra : ''}</p>
           <Stars n={stars} label={text.stars} />
           <div className="cc-row">
             <button type="button" className="mc-btn mc-btn-green" onClick={() => { setDialog(null); propsRef.current.onSubmit?.(buildSubmission(storeRef.current!.entries(), latch.current.isUsed(), elapsedSeconds(startRef.current, now()))) }}>{text.submit}</button>

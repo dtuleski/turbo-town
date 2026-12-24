@@ -3273,3 +3273,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Decided under owner delegation: no icon library exists in the app, so HUD uses text and Unicode glyphs with aria-labels instead of Font Awesome. Decided under owner delegation: @fontsource/press-start-2p added with a hand-minimal lockfile edit (full npm install rewrote ~1400 lockfile lines). Decided under owner delegation: Check Build dialog offers a Submit button that passes only the build, ghost-used flag and seconds to onSubmit (server-authoritative). Verified: tsc clean, vitest 70 files / 1094 tests pass, npm run build passes with three.js only in the CopyCraftGamePage chunk. No component render tests (apps/web has no jsdom).
 
 ---
+
+## U4a review fix B1
+**Timestamp**: 2026-12-24T11:31:36Z
+**AI Response**: Decided under owner delegation: replaced corrupted '?' glyphs and 0xB7 separators in Hud.tsx, ReferenceCard.tsx, CopyCraftGame.tsx with \u escapes (stars U+2605/U+2606, arrow U+25BE/U+25B8, sound 'On'/'Off', separator U+00B7); added hudRender.test.tsx. tsc clean; vitest 71 files / 1097 tests pass.
+**Context**: U4a gate CHANGES_REQUESTED fix
+
+---

@@ -17,19 +17,19 @@ export function TopBar(p: {
       <div className="mc-panel"><span className="cc-title">{t.title}</span> <small>{p.levelName}</small></div>
       <div className="mc-panel cc-meter" role="group" aria-label={t.accuracy}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-          <span>{p.meter.percent}%</span><span>{p.meter.ratio}{p.meter.extra > 0 ? ' · ' + t.extra + ': ' + p.meter.extra : ''}</span>
+          <span>{p.meter.percent}%</span><span>{p.meter.ratio}{p.meter.extra > 0 ? ' \u00B7 ' + t.extra + ': ' + p.meter.extra : ''}</span>
         </div>
         <div className="cc-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.meter.percent} aria-label={t.accuracy}>
           <div style={{ width: p.meter.percent + '%' }} />
         </div>
       </div>
-      <div className="mc-panel" aria-label={t.timer}>? {formatClock(p.seconds)}</div>
+      <div className="mc-panel" aria-label={t.timer}>{'\u23F1'} {formatClock(p.seconds)}</div>
       {p.ghostAvailable && (
         <button type="button" className="mc-btn" aria-pressed={p.ghostOn} onClick={p.onGhost}>
-          ?? {t.ghost}{p.ghostUsed ? ' · ' + t.ghostUsed : ''}
+          {'\u25A6'} {t.ghost}{p.ghostUsed ? ' \u00B7 ' + t.ghostUsed : ''}
         </button>
       )}
-      <button type="button" className="mc-btn" aria-pressed={p.soundOn} aria-label={t.sound} onClick={p.onSound}>{p.soundOn ? '??' : '??'}</button>
+      <button type="button" className="mc-btn" aria-pressed={p.soundOn} aria-label={t.sound} onClick={p.onSound}>{p.soundOn ? '\u266A On' : '\u266A Off'}</button>
       <button type="button" className="mc-btn mc-btn-green" onClick={p.onCheck}>{t.check}</button>
       <button type="button" className="mc-btn" onClick={p.onReset}>{t.reset}</button>
       <button type="button" className="mc-btn" onClick={p.onBack}>{t.back}</button>
@@ -70,5 +70,5 @@ export function Modal(p: { children: React.ReactNode; label: string }) {
   )
 }
 export function Stars({ n, label }: { n: CopyCraftStars; label: string }) {
-  return <p aria-label={label + ': ' + n + '/3'} style={{ fontSize: 24, margin: '4px 0' }}>{[1, 2, 3].map((i) => (i <= n ? '?' : '?'))}</p>
+  return <p aria-label={label + ': ' + n + '/3'} style={{ fontSize: 24, margin: '4px 0' }}>{[1, 2, 3].map((i) => (i <= n ? '\u2605' : '\u2606'))}</p>
 }
