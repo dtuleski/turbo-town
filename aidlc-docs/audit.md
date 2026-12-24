@@ -3316,3 +3316,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Decided under owner delegation: owner docs and the Flutter note live in the build-and-test folder with the other copycraft files. Decided under owner delegation: the 9 failing leaderboard tests are recorded as unrelated to CopyCraft by reading the assertions (baseline run on main was not possible); bash -n is recorded as not run because bash is not on PATH; the screenshot harness and PR are left to the PR step. No AWS call, no seed run, no deploy.
 
 ---
+---
+## CopyCraft full verification
+**Timestamp**: Z
+**User Input**: "Task: full verification of branch feat/copycraft in the worktree ... (tsc, vitest before/after, build chunk check, jest in shared and game; audit entry; commit and push)"
+**AI Response**: tsc --noEmit exit 0 in apps/web, packages/shared, services/game. vitest run in apps/web: 73 files / 1126 tests pass (baseline origin/main 2e6a8b0: 68 files / 1073 tests). shared jest: 33 suites / 660 tests pass. game jest: 36 suites / 546 tests pass, 2 suites fail to run (event-publisher.service.test.ts, tests/integration/event-flow.test.ts), both pre-existing. npm run build exit 0; CopyCraftGamePage chunk (569.58 kB, 146.29 kB gzip) and CopyCraftSetupPage chunk (2.18 kB) are separate; main index chunk (1,886.02 kB) only reaches them via lazy import() and contains no WebGLRenderer. package-lock diff vs main is only the three dependency entries, already committed. No code fixes needed.
+**Context**: Baseline taken from a temporary detached worktree of origin/main (removed afterwards). No deploy, seed or AWS call.
+---
