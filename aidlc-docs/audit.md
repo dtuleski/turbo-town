@@ -3340,3 +3340,12 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 
 ---
 
+
+## CopyCraft Hard screenshots
+**Timestamp**: 2026-12-24T12:20:00Z
+**User Input**: "static screenshots of the Hard level of CopyCraft (setup page, mid-build with no ghost guide and the two-view reference card, result modal) at 1280 px and 375 px width"
+**AI Response**: Captured hard-setup/build/result at 1280 and 375 with the headless harness (mocked network; result modal data is mocked). Viewed all six. No ghost toggle present on Hard. No code changes needed.
+**Context**: Verification screenshots, no tsc/vitest rerun since no code changed
+
+---
+
