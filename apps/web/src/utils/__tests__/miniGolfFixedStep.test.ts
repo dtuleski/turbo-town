@@ -38,6 +38,17 @@ describe('fixed stepper accumulator', () => {
     const n = s.advance(FIXED_STEP_MS * 5, () => { calls++; return calls < 2 })
     expect(n).toBe(2)
   })
+  it('does not build a backlog when the step always returns false (30 fps)', () => {
+    const s = createFixedStepper()
+    let calls = 0
+    for (let i = 0; i < 300; i++) s.advance(1000 / 30, () => { calls++; return false })
+    expect(s.accumulator).toBeLessThan(FIXED_STEP_MS)
+    expect(calls).toBeLessThanOrEqual(300)
+    expect(s.time).toBeGreaterThan(9000)
+    let steps = 0
+    s.advance(1000 / 30, () => { steps++ })
+    expect(steps).toBeLessThanOrEqual(3)
+  })
 })
 
 describe('simulation clock', () => {

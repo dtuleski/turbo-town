@@ -3387,3 +3387,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: "Added utils/miniGolfFixedStep.ts (1/60 s accumulator, simulation clock, seeded sand speckles) with 14 tests (accumulator, clock, 60 vs 120 Hz equivalence). MiniGolfGamePage now steps physicsTick on the fixed step and drives windmills from the simulation clock; sand speckles are deterministic; hard-coded English moved to miniGolf.game.* keys in en/es/pt. physicsTick numbers and the score contract unchanged. tsc --noEmit exit 0; vitest run 77 files/1158 tests pass."
 **Context**: Construction, U2 code generation. apps/mobile, services and packages untouched.
 ---
+
+## U2 review fix: accumulator backlog
+**Timestamp**: Z
+**User Input**: gate u2.json CHANGES_REQUESTED
+**AI Response**: createFixedStepper.advance now keeps consuming owed steps (clock advances) after the step callback returns false, so no backlog builds while aiming. Added 30 fps test. tsc exit 0; vitest 77 files/1159 tests pass.
+**Context**: U2 fix loop
+
+---

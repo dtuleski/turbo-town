@@ -12,7 +12,8 @@ export interface FixedStepper {
   /**
    * Add a frame delta (ms) and run `step` once per whole 1/60 s step owed.
    * `step` receives the simulation time (ms) after that step and may return
-   * false to stop early. Returns the number of steps run.
+   * false to stop calling it this frame. Remaining owed time is still consumed (the
+   * clock advances) so no backlog builds. Returns the number of step calls.
    */
   advance(frameDeltaMs: number, step: (simTimeMs: number) => boolean | void): number
   /** Simulation clock in ms. Advances only by whole steps. */
@@ -30,12 +31,14 @@ export function createFixedStepper(stepMs: number = FIXED_STEP_MS): FixedStepper
       if (!(frameDeltaMs > 0)) return 0
       acc += Math.min(frameDeltaMs, MAX_FRAME_MS)
       let n = 0
+      let stopped = false
       // Small epsilon so 2 x 8.333 ms frames still yield one step.
       while (acc >= stepMs - 1e-9) {
         acc -= stepMs
         clock += stepMs
+        if (stopped) continue
         n++
-        if (step(clock) === false) break
+        if (step(clock) === false) stopped = true
       }
       if (acc < 0) acc = 0
       return n
