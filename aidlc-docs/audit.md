@@ -3395,3 +3395,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: U2 fix loop
 
 ---
+
+## U3: hill physics module
+**Timestamp**: 2026-12-26T13:45:00Z
+**User Input**: "U3: hill physics module. HILLS as smooth height field (dome, valley, ramp) added to the 2D core via a separate wrapper; hill-free holes byte-identical; mobile generated files unchanged."
+**AI Response**: Added apps/web/src/utils/miniGolfHills.ts (heightAt, slopeAt, terrainHeight, ballHeightAt, isCupFlat, hillTick) and 19 tests in __tests__/miniGolfHills.test.ts. miniGolfPhysics.ts and miniGolfData.ts are unchanged; hills live in an optional `hills` field on a HillHole type. Hole with no hills calls physicsTick directly (test compares JSON of every course hole over 300 ticks, 2 envs, hills undefined and empty). Rules: downhill accel 0.15 x slope; flat slope < 0.04; a ball that would stop on steeper ground creeps downhill at 0.4 (stops on the step that reaches flat ground); speed cap 15 (< 2 x ball radius); cup disabled when slope at cup >= 0.04; no random or clock reads. tsc --noEmit exit 0; vitest run 78 files/1178 tests pass. Generator dry-run (export_physics_data.mjs, via a temporary file:// import shim on Windows, deleted): regenerated physics_data.g.dart identical; physics_web_golden.json differed by one value at the last digit (2893.2086802607682 vs 2893.208680260768, a Node/platform float difference; the generator does not import the hills module and the golf core files have no diff). The regenerated file was reverted with git checkout; no apps/mobile file is changed by U3.
+**Context**: Construction, U3 code generation.
+---
