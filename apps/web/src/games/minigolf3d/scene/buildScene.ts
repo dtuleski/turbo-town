@@ -1,4 +1,4 @@
-// Vanilla Three.js scene for one Mini-Golf 3D hole. Draws only; the page owns the game loop and
+﻿// Vanilla Three.js scene for one Mini-Golf 3D hole. Draws only; the page owns the game loop and
 // calls setBall / update / render. No React state, no external assets.
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, CylinderGeometry,
@@ -16,6 +16,8 @@ import { surfacePixels, TEX_SIZE, type SurfaceKind } from './textures'
 export interface MiniGolfSceneOptions {
   /** Real shadow maps. When false a blob shadow under the ball is the only shadow. Default true. */
   shadows?: boolean
+  /** Upper bound for devicePixelRatio. Default 2; low-end devices pass 1. */
+  pixelRatioCap?: number
 }
 
 export interface MiniGolfScene {
@@ -41,7 +43,7 @@ export function createMiniGolfScene(
 ): MiniGolfScene {
   const useShadows = options.shadows !== false
   const renderer = new WebGLRenderer({ antialias: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, options.pixelRatioCap ?? 2))
   renderer.shadowMap.enabled = useShadows
   renderer.shadowMap.type = PCFShadowMap
   container.appendChild(renderer.domElement)

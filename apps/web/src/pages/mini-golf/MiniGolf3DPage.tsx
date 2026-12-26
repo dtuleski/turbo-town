@@ -14,6 +14,10 @@ import { createMiniGolfScene } from '@/games/minigolf3d/scene/buildScene'
 import { ballWorldPosition } from '@/games/minigolf3d/scene/geometry'
 import { createCameraRig, type CameraRig } from '@/games/minigolf3d/camera/cameraRig'
 import { CameraToggle } from '@/games/minigolf3d/camera/CameraToggle'
+import { createBurstEmitter, type BurstEmitter } from '@/games/minigolf3d/scene/particles'
+import { chooseQuality, readDeviceHints } from '@/games/minigolf3d/scene/quality'
+import { usePresentationPreferences } from '@/hooks/usePresentationPreferences'
+import { useGameAudio } from '@/hooks/useGameAudio'
 import { attachAimInput } from '@/games/minigolf3d/input/aimInput'
 import { createAimOverlay } from '@/games/minigolf3d/input/aimOverlay'
 
@@ -55,7 +59,10 @@ export default function MiniGolf3DPage() {
   const [leaderboardRank, setLeaderboardRank] = useState<number | null>(null)
   const [showScoreModal, setShowScoreModal] = useState(false)
 
+  const preferences = usePresentationPreferences()
+  const { unlock: unlockAudio, play: playAudio } = useGameAudio({ isSoundEnabled: () => preferences.soundEnabled })
   const hostRef = useRef<HTMLDivElement>(null)
+  const emitterRef = useRef<BurstEmitter | null>(null)
   const phaseRef = useRef<Phase>('loading')
   const ballRef = useRef<BallState>(freshBall(course.holes[0]))
   const envRef = useRef(env)
@@ -117,8 +124,17 @@ export default function MiniGolf3DPage() {
   }
 
   function onBallStopped(b: BallState) {
-    if (b.sunk) { setPhase('sunk'); endHole(2200); return }
+    const hole = course.holes[holeRef.current]
+    if (b.sunk) {
+      const w = ballWorldPosition(hole, hole.cup.x, hole.cup.y)
+      emitterRef.current?.burst(w.x, w.y + 5, w.z, 0xffd600)
+      playAudio('celebration')
+      setPhase('sunk'); endHole(2200); return
+    }
     if (b.inWater) {
+      const w = ballWorldPosition(hole, b.pos.x, b.pos.y)
+      emitterRef.current?.burst(w.x, w.y + 5, w.z, 0x4fc3f7)
+      playAudio('fusePop')
       setPhase('water-reset')
       setStrokes(applyWaterPenalty(holeStrokesRef.current), applyWaterPenalty(totalStrokesRef.current))
       later(1500, () => {
@@ -157,13 +173,15 @@ export default function MiniGolf3DPage() {
     if (!host) return
     const hole = course.holes[holeIdx]
     let sc: ReturnType<typeof createMiniGolfScene>
-    try { sc = createMiniGolfScene(host, hole) } catch (e) {
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const quality = chooseQuality(readDeviceHints(reduced))
+    try { sc = createMiniGolfScene(host, hole, { shadows: quality.shadows, pixelRatioCap: quality.pixelRatioCap }) } catch (e) {
       console.error('Mini Golf 3D scene failed', e)
       failedRef.current = true; setFailed(true); return
     }
     ballRef.current = freshBall(hole)
     stepperRef.current.reset()
-    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    emitterRef.current = quality.particles ? createBurstEmitter(sc.scene) : null
     const rig = createCameraRig(sc.camera, hole, { reducedMotion: reduced })
     rig.setFollow(followRef.current)
     rigRef.current = rig
@@ -177,6 +195,7 @@ export default function MiniGolf3DPage() {
       onShoot: vel => {
         if (phaseRef.current !== 'aiming') return
         overlay.update(null, worldOf())
+        unlockAudio(); playAudio('place')
         rig.resetInspect()
         ballRef.current = { ...ballRef.current, vel }
         setStrokes(addStroke(holeStrokesRef.current), addStroke(totalStrokesRef.current))
@@ -211,6 +230,7 @@ export default function MiniGolf3DPage() {
       sc.setBall(b.pos.x, b.pos.y)
       sc.ball.visible = !b.sunk
       sc.update(stepperRef.current.time)
+      emitterRef.current?.update(dt)
       const w = worldOf()
       rig.update(dt, w, b.vel, rolling && !finished)
       sc.render()
@@ -224,6 +244,8 @@ export default function MiniGolf3DPage() {
       ro?.disconnect()
       detach()
       overlay.dispose()
+      emitterRef.current?.dispose()
+      emitterRef.current = null
       sc.dispose()
       rigRef.current = null
     }
@@ -287,6 +309,11 @@ export default function MiniGolf3DPage() {
           <div className="absolute top-3 left-3 bg-green-900/80 rounded-lg px-3 py-1 border border-green-600/40">
             <span className="text-green-100 text-sm font-bold">{holeStrokes}/{maxStrokes}</span>
           </div>
+          <button type="button" aria-pressed={preferences.soundEnabled}
+            onClick={() => { unlockAudio(); preferences.setSoundEnabled(!preferences.soundEnabled) }}
+            className="absolute bottom-3 right-3 rounded-lg px-3 py-1 text-sm font-bold border border-green-600/40 bg-green-900/80 text-green-100 aria-pressed:bg-green-600">
+            {t(preferences.soundEnabled ? 'circuitBuilder.audio.soundOn' : 'circuitBuilder.audio.soundOff')}
+          </button>
           <CameraToggle follow={follow} onToggle={toggleFollow} label={t('miniGolf.game.chaseCam')} />
         </div>
         <div className="text-green-100 text-xs flex gap-4 bg-green-900/60 rounded-xl px-4 py-2 border border-green-700/40">
