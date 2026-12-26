@@ -9,7 +9,6 @@ import {
   type Hole,
   getCourse,
   getTotalPar,
-  getScoreName,
   difficultyToNumber,
   PHYSICS,
   DIFFICULTY_CONFIGS,
@@ -26,6 +25,14 @@ import {
   distance,
   scale,
 } from '@/utils/miniGolfPhysics'
+import {
+  addStroke,
+  applyWaterPenalty,
+  hasReachedMaxStrokes,
+  computeAccuracy,
+  encodeAccuracy,
+} from '@/utils/miniGolfRound'
+import { createFixedStepper, sandSpeckles } from '@/utils/miniGolfFixedStep'
 
 type GamePhase = 'loading' | 'aiming' | 'rolling' | 'sunk' | 'water-reset' | 'complete' | 'submitting'
 
@@ -73,6 +80,8 @@ export default function MiniGolfGamePage() {
   const ballRef = useRef<BallState>(ball)
   const phaseRef = useRef<GamePhase>(phase)
   const envRef = useRef<EnvironmentConditions>(env)
+  // Fixed 1/60 s simulation: same speed on 60 and 120 Hz displays
+  const stepperRef = useRef(createFixedStepper())
 
   const currentHole = course.holes[currentHoleIndex]
   useEffect(() => { ballRef.current = ball }, [ball])
@@ -139,10 +148,17 @@ export default function MiniGolfGamePage() {
     if (!ctx) return
     let running = true
     const hole = scaledHole()
+    const stepper = stepperRef.current
+    let lastFrame = performance.now()
 
     function render() {
       if (!running || !ctx) return
       const now = Date.now()
+      const frameNow = performance.now()
+      const frameDelta = frameNow - lastFrame
+      lastFrame = frameNow
+      // Windmills follow the simulation clock, not wall time
+      const simNow = stepper.time
       // Green background
       ctx.fillStyle = '#1b5e20'
       ctx.fillRect(0, 0, CW, CH)
@@ -153,7 +169,7 @@ export default function MiniGolfGamePage() {
           if ((i + j) % 24 === 0) ctx.fillRect(i, j, 6, 6)
         }
       }
-      drawObstacles(ctx, hole, now)
+      drawObstacles(ctx, hole, now, simNow)
       drawWalls(ctx, hole)
       drawCup(ctx, hole)
       drawBall(ctx, ballRef.current)
@@ -161,9 +177,20 @@ export default function MiniGolfGamePage() {
       drawAimLine(ctx)
       drawWindIndicator(ctx)
 
-      if (phaseRef.current === 'rolling') {
-        const newBall = physicsTick(ballRef.current, hole, now, envRef.current)
+      // Advance the simulation clock every frame; run physics only while rolling
+      const rolling = phaseRef.current === 'rolling'
+      let stepped = false
+      let finished = false
+      stepper.advance(frameDelta, simTime => {
+        if (!rolling || finished) return false
+        const newBall = physicsTick(ballRef.current, hole, simTime, envRef.current)
         ballRef.current = newBall
+        stepped = true
+        if (newBall.sunk || !isBallMoving(newBall)) finished = true
+        return !finished
+      })
+      if (stepped) {
+        const newBall = ballRef.current
         setBall(newBall)
         if (newBall.sunk) handleHoleSunk()
         else if (newBall.inWater && !isBallMoving(newBall)) handleWaterReset()
@@ -176,7 +203,7 @@ export default function MiniGolfGamePage() {
   }, [currentHoleIndex, phase]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Drawing ──
-  function drawObstacles(ctx: CanvasRenderingContext2D, hole: Hole, time: number) {
+  function drawObstacles(ctx: CanvasRenderingContext2D, hole: Hole, time: number, simTime: number) {
     for (const obs of hole.obstacles) {
       if (obs.type === 'sand') {
         ctx.fillStyle = '#c8a96a'
@@ -184,9 +211,9 @@ export default function MiniGolfGamePage() {
         ctx.roundRect(obs.x, obs.y, obs.width || 60, obs.height || 60, 8)
         ctx.fill()
         ctx.fillStyle = 'rgba(160, 120, 60, 0.4)'
-        for (let i = 0; i < 12; i++) {
+        for (const p of sandSpeckles(obs.x, obs.y, obs.width || 60, obs.height || 60)) {
           ctx.beginPath()
-          ctx.arc(obs.x + Math.random() * (obs.width || 60), obs.y + Math.random() * (obs.height || 60), 2, 0, Math.PI * 2)
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2)
           ctx.fill()
         }
       }
@@ -224,7 +251,7 @@ export default function MiniGolfGamePage() {
         ctx.arc(obs.x, obs.y, 8, 0, Math.PI * 2)
         ctx.fillStyle = '#5d4037'
         ctx.fill()
-        const blades = getWindmillBladeWalls(obs, time)
+        const blades = getWindmillBladeWalls(obs, simTime)
         ctx.strokeStyle = '#4e342e'
         ctx.lineWidth = 8
         ctx.lineCap = 'round'
@@ -402,7 +429,7 @@ export default function MiniGolfGamePage() {
     ctx.beginPath(); ctx.roundRect(barX, barY, fillW, barH, 6); ctx.fill()
     // Label
     ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'
-    ctx.fillText(`Power: ${Math.round(pn * 100)}%`, CW / 2, barY + barH + 14)
+    ctx.fillText(t('miniGolf.game.powerPercent', { percent: Math.round(pn * 100) }), CW / 2, barY + barH + 14)
   }
 
   function drawWindIndicator(ctx: CanvasRenderingContext2D) {
@@ -465,8 +492,8 @@ export default function MiniGolfGamePage() {
       const vel = scale(dir, power)
       setBall(prev => ({ ...prev, vel }))
       ballRef.current = { ...ballRef.current, vel }
-      setCurrentStrokes(s => s + 1)
-      setTotalStrokes(s => s + 1)
+      setCurrentStrokes(addStroke)
+      setTotalStrokes(addStroke)
       setPhase('rolling')
     }
     setIsDragging(false); setDragStart(null); setDragEnd(null)
@@ -485,8 +512,8 @@ export default function MiniGolfGamePage() {
 
   function handleWaterReset() {
     setPhase('water-reset')
-    setCurrentStrokes(s => s + 1)
-    setTotalStrokes(s => s + 1)
+    setCurrentStrokes(applyWaterPenalty)
+    setTotalStrokes(applyWaterPenalty)
     setTimeout(() => {
       const hole = course.holes[currentHoleIndex]
       setBall({ pos: { x: hole.ball.x * S, y: hole.ball.y * S }, vel: { x: 0, y: 0 }, inSand: false, inWater: false, sunk: false })
@@ -500,12 +527,11 @@ export default function MiniGolfGamePage() {
     // Golf scoring: par = perfect (100%), max strokes = worst (0%)
     // Uses squared ratio so bad play is punished harder
     const par = getTotalPar(course)
-    const maxTotal = course.holes.length * config.maxStrokes
-    const rawRatio = Math.max(0, Math.min(1, (maxTotal - totalStrokes) / (maxTotal - par)))
-    const accuracy = rawRatio * rawRatio // squared: e.g. 0.8 raw → 0.64 displayed
+    const accuracy = computeAccuracy({
+      totalStrokes, totalPar: par, holes: course.holes.length, maxStrokesPerHole: config.maxStrokes,
+    })
     // Encode as correctAnswers/totalQuestions for the backend
-    const correctAnswers = Math.round(accuracy * 100)
-    const totalQuestions = 100
+    const { correctAnswers, totalQuestions } = encodeAccuracy(accuracy)
     try {
       const result = await completeGame({
         gameId, completionTime: timer, attempts: totalStrokes,
@@ -519,7 +545,7 @@ export default function MiniGolfGamePage() {
 
   // Max strokes auto-advance
   useEffect(() => {
-    if (currentStrokes >= config.maxStrokes && phase === 'aiming') {
+    if (hasReachedMaxStrokes(currentStrokes, config.maxStrokes) && phase === 'aiming') {
       setStrokes(prev => [...prev, currentStrokes])
       const next = currentHoleIndex + 1
       if (next >= course.holes.length) handleGameComplete()
@@ -529,6 +555,12 @@ export default function MiniGolfGamePage() {
 
   const formatTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`
   const totalPar = getTotalPar(course)
+
+  const scoreLabel = (strokesTaken: number, par: number) => {
+    const diff = strokesTaken - par
+    const key = diff <= -3 ? 'albatross' : diff === -2 ? 'eagle' : diff === -1 ? 'birdie' : diff === 0 ? 'parName' : diff === 1 ? 'bogey' : diff === 2 ? 'doubleBogey' : 'tripleBogey'
+    return t('miniGolf.game.' + key)
+  }
 
   // Wind direction label
   const windDirLabel = (d: number) => {
@@ -560,15 +592,15 @@ export default function MiniGolfGamePage() {
         <div className="absolute inset-0 flex items-center justify-center z-40 pointer-events-none">
           <div className="text-center animate-bounce">
             <div className="text-7xl mb-2">🎉</div>
-            <div className="text-white text-3xl font-black drop-shadow-lg">{getScoreName(currentStrokes, currentHole.par)}</div>
-            <div className="text-green-300 text-lg font-bold">{currentStrokes} stroke{currentStrokes !== 1 ? 's' : ''} (Par {currentHole.par})</div>
+            <div className="text-white text-3xl font-black drop-shadow-lg">{scoreLabel(currentStrokes, currentHole.par)}</div>
+            <div className="text-green-300 text-lg font-bold">{t(currentStrokes === 1 ? 'miniGolf.game.strokeOne' : 'miniGolf.game.strokeMany', { count: currentStrokes, par: currentHole.par })}</div>
           </div>
         </div>
       )}
       {phase === 'water-reset' && (
         <div className="absolute inset-0 flex items-center justify-center z-40 pointer-events-none">
           <div className="text-center"><div className="text-6xl mb-2">💦</div>
-          <div className="text-blue-200 text-xl font-bold">Water Hazard! +1 stroke</div></div>
+          <div className="text-blue-200 text-xl font-bold">{t('miniGolf.game.waterHazard')}</div></div>
         </div>
       )}
 
@@ -578,11 +610,11 @@ export default function MiniGolfGamePage() {
           <span className="font-mono font-bold">⏱ {formatTime(timer)}</span>
         </div>
         <div className="text-green-300 font-bold text-lg">
-          Hole {currentHoleIndex + 1}/{course.holes.length}
+          {t('miniGolf.game.hole', { current: currentHoleIndex + 1, total: course.holes.length })}
         </div>
         <div className="text-sm text-green-100">
-          Total: <span className="font-bold text-white">{totalStrokes}</span>
-          <span className="text-green-400/70 text-xs ml-1">(Par {totalPar})</span>
+          {t('miniGolf.game.total')} <span className="font-bold text-white">{totalStrokes}</span>
+          <span className="text-green-400/70 text-xs ml-1">({t('miniGolf.game.par', { par: totalPar })})</span>
         </div>
       </div>
 
@@ -591,7 +623,7 @@ export default function MiniGolfGamePage() {
         <div className="absolute top-16 left-0 right-0 text-center z-30 pointer-events-none animate-fade-in">
           <div className="inline-block bg-green-900/90 rounded-xl px-6 py-3 border border-green-500/40">
             <div className="text-green-300 text-xl font-bold">{currentHole.name}</div>
-            <div className="text-green-100/80 text-sm">Par {currentHole.par}</div>
+            <div className="text-green-100/80 text-sm">{t('miniGolf.game.par', { par: currentHole.par })}</div>
           </div>
         </div>
       )}
@@ -622,17 +654,17 @@ export default function MiniGolfGamePage() {
         {/* ── Environment Panel ── */}
         <div className="w-full lg:w-56 bg-green-900/60 backdrop-blur-sm rounded-2xl p-4 border border-green-700/40 shadow-lg">
           <h3 className="text-green-300 text-sm font-bold uppercase tracking-wider mb-3 text-center">
-            ☁️ Conditions
+            ☁️ {t('miniGolf.game.conditions')}
           </h3>
           <div className="space-y-3">
             {/* Wind */}
             <div className="bg-green-800/40 rounded-xl p-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-green-200 text-xs font-medium">💨 Wind</span>
+                <span className="text-green-200 text-xs font-medium">💨 {t('miniGolf.game.wind')}</span>
                 <span className="text-white text-sm font-bold">{env.windSpeed} km/h</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-green-400/80 text-xs">Direction</span>
+                <span className="text-green-400/80 text-xs">{t('miniGolf.game.direction')}</span>
                 <span className="text-green-100 text-lg">{windDirLabel(env.windDirection)}</span>
               </div>
               <div className="mt-1.5 h-1.5 bg-green-950 rounded-full overflow-hidden">
@@ -643,28 +675,28 @@ export default function MiniGolfGamePage() {
             {/* Temperature */}
             <div className="bg-green-800/40 rounded-xl p-3">
               <div className="flex items-center justify-between">
-                <span className="text-green-200 text-xs font-medium">🌡️ Temp</span>
+                <span className="text-green-200 text-xs font-medium">🌡️ {t('miniGolf.game.temp')}</span>
                 <span className="text-white text-sm font-bold">{env.temperature}°C</span>
               </div>
               <p className="text-green-400/70 text-[10px] mt-1">
-                {env.temperature < 5 ? 'Frosty — ball rolls farther' : env.temperature > 35 ? 'Hot — grass is sticky' : 'Pleasant conditions'}
+                {env.temperature < 5 ? t('miniGolf.game.tempCold') : env.temperature > 35 ? t('miniGolf.game.tempHot') : t('miniGolf.game.tempMild')}
               </p>
             </div>
             {/* Altitude */}
             <div className="bg-green-800/40 rounded-xl p-3">
               <div className="flex items-center justify-between">
-                <span className="text-green-200 text-xs font-medium">⛰️ Altitude</span>
+                <span className="text-green-200 text-xs font-medium">⛰️ {t('miniGolf.game.altitude')}</span>
                 <span className="text-white text-sm font-bold">{env.altitude}m</span>
               </div>
               <p className="text-green-400/70 text-[10px] mt-1">
-                {env.altitude > 1500 ? 'Thin air — less drag' : env.altitude > 500 ? 'Moderate elevation' : 'Sea level'}
+                {env.altitude > 1500 ? t('miniGolf.game.altHigh') : env.altitude > 500 ? t('miniGolf.game.altMid') : t('miniGolf.game.altLow')}
               </p>
             </div>
           </div>
           {/* Tip */}
           <div className="mt-3 pt-3 border-t border-green-700/30">
             <p className="text-green-400/80 text-[10px] text-center italic">
-              Conditions change each hole. Adjust your aim!
+              {t('miniGolf.game.conditionsTip')}
             </p>
           </div>
         </div>
@@ -674,11 +706,11 @@ export default function MiniGolfGamePage() {
       {phase === 'aiming' && (
         <div className="text-center pb-2">
           <p className="text-green-400/80 text-xs">
-            {isDragging ? '↕️ Pull back farther for more power' : '👆 Drag from the ball to aim & shoot'}
+            {isDragging ? t('miniGolf.game.hintPull') : t('miniGolf.game.hintDrag')}
           </p>
           {isDragging && dragStart && dragEnd && (
             <div className="mt-1 inline-flex items-center gap-2 bg-green-900/60 rounded-full px-4 py-1">
-              <span className="text-xs text-green-300">Power:</span>
+              <span className="text-xs text-green-300">{t('miniGolf.game.power')}</span>
               <div className="w-28 h-2.5 bg-green-950 rounded-full overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-green-400 via-yellow-400 to-red-500 rounded-full transition-all"
                   style={{ width: `${Math.min(100, (calculatePower(distance(dragStart, dragEnd)) / PHYSICS.MAX_POWER) * 100)}%` }} />
@@ -698,7 +730,7 @@ export default function MiniGolfGamePage() {
               const color = diff < 0 ? 'text-green-400' : diff === 0 ? 'text-white' : 'text-red-400'
               return (
                 <div key={i} className="bg-green-900/60 rounded-lg px-2.5 py-1 text-center min-w-[36px] border border-green-800/40">
-                  <div className="text-[9px] text-green-400/60">H{i + 1}</div>
+                  <div className="text-[9px] text-green-400/60">{t('miniGolf.game.holeShort', { n: i + 1 })}</div>
                   <div className={`text-xs font-bold ${color}`}>{s}</div>
                 </div>
               )

@@ -3349,3 +3349,93 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 
 ---
 
+
+---
+## Mini Golf 3D: owner input and U0 kickoff
+**Timestamp**: 2026-12-26T18:19:54Z
+**User Input**: "can you analyze the code of the mini golf game? i want to convert that to a 3D version"
+**AI Response**: Investigation report written to .agents/tasks/mini-golf-3d/report.md (read-only).
+**Context**: Mini Golf 3D, inception, analysis request
+
+---
+## Mini Golf 3D: hills question
+**Timestamp**: 2026-12-26T18:19:54Z
+**User Input**: "I want to add hills as obstacles. Can that be done with option B?"
+**AI Response**: Yes, hills fit approach B as a height-field wrapper over the 2D core.
+**Context**: Mini Golf 3D, requirements
+
+---
+## Mini Golf 3D: recommendations accepted
+**Timestamp**: 2026-12-26T18:19:54Z
+**User Input**: "I accept your recommendations"
+**AI Response**: Owner decisions 1-9 recorded in minigolf3d-questions.md as decided under owner delegation. Earlier autonomy instruction: "Be as autonomous as possible. Make decisions and let me know once it's ready for review".
+**Context**: Mini Golf 3D, requirements approved; U0 wrote baseline, requirements, design, questions (baseline: tsc exit 0; vitest 73 files/1126 tests pass; build ok, entry chunk 1,886.02 kB)
+
+---
+
+## U1 - Safety-net tests and round-logic extraction
+**Timestamp**: 2026-12-26T18:22:57Z
+**User Input**: "U1: safety-net tests and round-logic extraction (web tests for miniGolfPhysics/miniGolfData/scoring ported from apps/mobile Dart tests; extract round logic from MiniGolfGamePage into a pure module, no behavior change)"
+**AI Response**: "Added utils/__tests__/miniGolfPhysics, miniGolfData and miniGolfRound tests (21 tests, passing on unmodified code first). Added utils/miniGolfRound.ts (addStroke, applyWaterPenalty, hasReachedMaxStrokes, computeAccuracy, encodeAccuracy) and wired it into MiniGolfGamePage. tsc --noEmit exit 0; vitest run 76 files/1147 tests pass."
+**Context**: Construction, U1 code generation. apps/mobile, services and packages untouched.
+
+---
+
+## U2 - Fixed-step wrapper, 120 Hz fix, sand flicker, 2D i18n
+**Timestamp**: 2026-12-26T18:27:50Z
+**User Input**: "U2: fixed-step wrapper, 120 Hz fix, sand flicker, i18n in the 2D page."
+**AI Response**: "Added utils/miniGolfFixedStep.ts (1/60 s accumulator, simulation clock, seeded sand speckles) with 14 tests (accumulator, clock, 60 vs 120 Hz equivalence). MiniGolfGamePage now steps physicsTick on the fixed step and drives windmills from the simulation clock; sand speckles are deterministic; hard-coded English moved to miniGolf.game.* keys in en/es/pt. physicsTick numbers and the score contract unchanged. tsc --noEmit exit 0; vitest run 77 files/1158 tests pass."
+**Context**: Construction, U2 code generation. apps/mobile, services and packages untouched.
+---
+
+## U2 review fix: accumulator backlog
+**Timestamp**: Z
+**User Input**: gate u2.json CHANGES_REQUESTED
+**AI Response**: createFixedStepper.advance now keeps consuming owed steps (clock advances) after the step callback returns false, so no backlog builds while aiming. Added 30 fps test. tsc exit 0; vitest 77 files/1159 tests pass.
+**Context**: U2 fix loop
+
+---
+
+## U3: hill physics module
+**Timestamp**: 2026-12-26T13:45:00Z
+**User Input**: "U3: hill physics module. HILLS as smooth height field (dome, valley, ramp) added to the 2D core via a separate wrapper; hill-free holes byte-identical; mobile generated files unchanged."
+**AI Response**: Added apps/web/src/utils/miniGolfHills.ts (heightAt, slopeAt, terrainHeight, ballHeightAt, isCupFlat, hillTick) and 19 tests in __tests__/miniGolfHills.test.ts. miniGolfPhysics.ts and miniGolfData.ts are unchanged; hills live in an optional `hills` field on a HillHole type. Hole with no hills calls physicsTick directly (test compares JSON of every course hole over 300 ticks, 2 envs, hills undefined and empty). Rules: downhill accel 0.15 x slope; flat slope < 0.04; a ball that would stop on steeper ground creeps downhill at 0.4 (stops on the step that reaches flat ground); speed cap 15 (< 2 x ball radius); cup disabled when slope at cup >= 0.04; no random or clock reads. tsc --noEmit exit 0; vitest run 78 files/1178 tests pass. Generator dry-run (export_physics_data.mjs, via a temporary file:// import shim on Windows, deleted): regenerated physics_data.g.dart identical; physics_web_golden.json differed by one value at the last digit (2893.2086802607682 vs 2893.208680260768, a Node/platform float difference; the generator does not import the hills module and the golf core files have no diff). The regenerated file was reverted with git checkout; no apps/mobile file is changed by U3.
+**Context**: Construction, U3 code generation.
+---
+
+## U4: 3D hole data
+**Timestamp**: 2026-12-26T14:00:00Z
+**User Input**: "U4: 3D hole data. Hills only in new 3D-only courses with the same hole counts, total par and max strokes as the 2D difficulties; data file not exported by the Flutter generator; 10 holes (3/4/3); pure tests incl. automatic par search; tsc and vitest; commit U4; push."
+**AI Response**: Added apps/web/src/utils/miniGolf3dCourses.ts (COURSES_3D: meadow-hills 3 holes par 2/2/3 = 7, seaside-valleys 4 holes par 3/3/4/3 = 13, castle-heights 3 holes par 4/4/5 = 13; getCourse3d; maxStrokes3d reads the 2D DIFFICULTY_CONFIGS so 8/7/6 cannot drift; maxTime 40/50/60 s untouched). Easy: one dome or ramp. Medium: valleys with walls, a windmill, a pond. Hard: domes, ramp and valleys with sand, water, windmills. Added __tests__/miniGolf3dCourses.test.ts (25 tests): tables, fresh ids, hills only in 3D holes, ball/cup in bounds, cup on flat ground, and a beam search over fixed-step hillTick shots (6 powers, 6 degree angle steps, 2 degrees on the last stroke, calm weather) that sinks every hole within par. tsc --noEmit exit 0; vitest run 79 files/1203 tests pass. Mobile proof: nothing under apps/mobile changed (git status clean); export_physics_data.mjs does not mention the new file and imports only miniGolfData/miniGolfPhysics, which do not import it. The generator itself did not run directly on Windows (absolute-path import error, same as before U3), so no regenerate diff was produced this time.
+**Context**: Construction, U4 code generation.
+---
+## U5 3D scene builder
+**Timestamp**: 2026-12-26T18:49:33Z
+**User Input**: "U5: 3D scene builder (workflow instruction)"
+**AI Response**: Added apps/web/src/games/minigolf3d/scene (geometry.ts pure helpers, textures.ts procedural pixels, buildScene.ts Three.js scene with dispose) and 7 tests. Ran in apps/web: tsc --noEmit exit 0; vitest run 80 files/1210 tests pass (was 79/1203).
+**Context**: Construction, unit U5. Not run in a real WebGL context; visual check is for U7.
+
+---
+
+## U6 Cameras and input
+**Timestamp**: 2026-12-26T18:54:31Z
+**User Input**: "U6: cameras and input (workflow step instruction)"
+**AI Response**: "Added games/minigolf3d/camera (cameraMath, cameraRig, CameraToggle) and input (aimMath, aimInput with pointer events, aimOverlay). Overhead aim camera at 60 degree pitch framed to the whole hole (corner projection incl. max hill height); chase camera while rolling, toggle controls follow (default on); reduced motion sets easing factor to 1. Two-finger orbit and pinch reuse copycraft orbitDrag/orbitPinch/pinchRatio. One finger within 80 units of ball aims via ray cast onto a flat plane at ball height; 12-unit min drag; power = calculatePower. Ran in apps/web: tsc --noEmit exit 0; vitest run 81 files/1224 tests pass, was 80/1210; no WebGL run."
+**Context**: Construction, U6 code generation
+
+---
+
+
+## U7: 3D game page and flow
+**Timestamp**: 2026-12-26T19:01:12Z
+**User Input**: "U7: 3D game page and flow ... Build the 3D Mini Golf page wiring U2, U3, U4, U5, U6 (workflow step instruction; see original request: I accept your recommendations)"
+**AI Response**: Added MiniGolf3DPage (lazy, refs for ball/phase, no per-frame state), MiniGolfRoute (CopyCraft boundary + WebGL2 probe, 2D fallback), setup toggle (localStorage miniGolf.play3d, adds view=3d param; Quest Map and Daily links unchanged), miniGolf locale keys en/es/pt, rollout tests. Ran in apps/web: tsc --noEmit exit 0; vitest 82 files/1226 tests pass; npm run build ok, MiniGolf3DPage chunk 21.39 kB, three.js in shared gesture chunk (544.54 kB) and absent from entry chunk (index 1,896.11 kB vs 1,886.02 kB at U0). No WebGL run.
+**Context**: Construction, U7
+
+---
+## U8: polish and docs
+**Timestamp**: 2026-12-26T19:15:00Z
+**User Input**: "U8: polish and docs ... Polish: Web Audio cues with the existing sound-setting conventions of the app, particles on sink/water, low-end fallbacks. Docs: build-and-test docs prefixed minigolf3d-, mobile follow-up doc (workflow step instruction; see original request: I accept your recommendations)"
+**AI Response**: Reused the existing audio service and presentation sound preference (cues: place for the putt, fusePop for water, celebration for sink; sound toggle button reuses circuitBuilder.audio keys). Added pooled particle bursts (scene/particles.ts), a quality profile (scene/quality.ts: no shadows and pixel ratio 1 on 4 or fewer cores or 2 GB or less memory, no particles under reduced motion) and pixelRatioCap in buildScene. Wrote minigolf3d-build-and-test-instructions.md, minigolf3d-build-and-test-results.md, minigolf3d-flutter-follow-up.md. Ran in apps/web: tsc --noEmit exit 0; vitest 83 files/1231 tests pass (baseline 73/1126); npm run build ok, entry 1,896.12 kB, MiniGolf3DPage 23.74 kB. Flutter/Dart tests did not run (not installed, must not be installed). No browser run.
+**Context**: Construction, U8
+---
