@@ -1,4 +1,4 @@
-﻿// Vanilla Three.js scene for one Mini-Golf 3D hole. Draws only; the page owns the game loop and
+// Vanilla Three.js scene for one Mini-Golf 3D hole. Draws only; the page owns the game loop and
 // calls setBall / update / render. No React state, no external assets.
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, CylinderGeometry,
@@ -94,7 +94,21 @@ export function createMiniGolfScene(
   terrainGeo.setAttribute('uv', new BufferAttribute(grid.uvs, 2))
   terrainGeo.setIndex(new BufferAttribute(grid.indices, 1))
   terrainGeo.computeVertexNormals()
-  place(new Mesh(terrainGeo, surface('grass')), false, true)
+  // Tint by height so hills and valleys read from above (lighting alone is too faint at 12-18 units).
+  const pos = grid.positions
+  let maxH = 0
+  for (let i = 1; i < pos.length; i += 3) maxH = Math.max(maxH, Math.abs(pos[i]))
+  if (maxH > 0) {
+    const tint = new Float32Array(pos.length)
+    for (let v = 0; v < pos.length / 3; v++) {
+      const k = 1 + 0.5 * (pos[v * 3 + 1] / maxH)
+      tint[v * 3] = tint[v * 3 + 1] = tint[v * 3 + 2] = k
+    }
+    terrainGeo.setAttribute('color', new BufferAttribute(tint, 3))
+  }
+  const grassMat = surface('grass') as MeshLambertMaterial
+  grassMat.vertexColors = maxH > 0
+  place(new Mesh(terrainGeo, grassMat), false, true)
 
   // Walls
   const wallMat = surface('brick')
