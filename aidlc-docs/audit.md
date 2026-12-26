@@ -3416,3 +3416,12 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Construction, unit U5. Not run in a real WebGL context; visual check is for U7.
 
 ---
+
+## U6 Cameras and input
+**Timestamp**: 2026-12-26T18:54:31Z
+**User Input**: "U6: cameras and input (workflow step instruction)"
+**AI Response**: "Added games/minigolf3d/camera (cameraMath, cameraRig, CameraToggle) and input (aimMath, aimInput with pointer events, aimOverlay). Overhead aim camera at 60 degree pitch framed to the whole hole (corner projection incl. max hill height); chase camera while rolling, toggle controls follow (default on); reduced motion sets easing factor to 1. Two-finger orbit and pinch reuse copycraft orbitDrag/orbitPinch/pinchRatio. One finger within 80 units of ball aims via ray cast onto a flat plane at ball height; 12-unit min drag; power = calculatePower. Ran in apps/web: tsc --noEmit exit 0; vitest run 81 files/1224 tests pass, was 80/1210; no WebGL run."
+**Context**: Construction, U6 code generation
+
+---
+
