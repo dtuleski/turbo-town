@@ -3372,3 +3372,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Mini Golf 3D, requirements approved; U0 wrote baseline, requirements, design, questions (baseline: tsc exit 0; vitest 73 files/1126 tests pass; build ok, entry chunk 1,886.02 kB)
 
 ---
+
+## U1 - Safety-net tests and round-logic extraction
+**Timestamp**: 2026-12-26T18:22:57Z
+**User Input**: "U1: safety-net tests and round-logic extraction (web tests for miniGolfPhysics/miniGolfData/scoring ported from apps/mobile Dart tests; extract round logic from MiniGolfGamePage into a pure module, no behavior change)"
+**AI Response**: "Added utils/__tests__/miniGolfPhysics, miniGolfData and miniGolfRound tests (21 tests, passing on unmodified code first). Added utils/miniGolfRound.ts (addStroke, applyWaterPenalty, hasReachedMaxStrokes, computeAccuracy, encodeAccuracy) and wired it into MiniGolfGamePage. tsc --noEmit exit 0; vitest run 76 files/1147 tests pass."
+**Context**: Construction, U1 code generation. apps/mobile, services and packages untouched.
+
+---

@@ -26,6 +26,13 @@ import {
   distance,
   scale,
 } from '@/utils/miniGolfPhysics'
+import {
+  addStroke,
+  applyWaterPenalty,
+  hasReachedMaxStrokes,
+  computeAccuracy,
+  encodeAccuracy,
+} from '@/utils/miniGolfRound'
 
 type GamePhase = 'loading' | 'aiming' | 'rolling' | 'sunk' | 'water-reset' | 'complete' | 'submitting'
 
@@ -465,8 +472,8 @@ export default function MiniGolfGamePage() {
       const vel = scale(dir, power)
       setBall(prev => ({ ...prev, vel }))
       ballRef.current = { ...ballRef.current, vel }
-      setCurrentStrokes(s => s + 1)
-      setTotalStrokes(s => s + 1)
+      setCurrentStrokes(addStroke)
+      setTotalStrokes(addStroke)
       setPhase('rolling')
     }
     setIsDragging(false); setDragStart(null); setDragEnd(null)
@@ -485,8 +492,8 @@ export default function MiniGolfGamePage() {
 
   function handleWaterReset() {
     setPhase('water-reset')
-    setCurrentStrokes(s => s + 1)
-    setTotalStrokes(s => s + 1)
+    setCurrentStrokes(applyWaterPenalty)
+    setTotalStrokes(applyWaterPenalty)
     setTimeout(() => {
       const hole = course.holes[currentHoleIndex]
       setBall({ pos: { x: hole.ball.x * S, y: hole.ball.y * S }, vel: { x: 0, y: 0 }, inSand: false, inWater: false, sunk: false })
@@ -500,12 +507,11 @@ export default function MiniGolfGamePage() {
     // Golf scoring: par = perfect (100%), max strokes = worst (0%)
     // Uses squared ratio so bad play is punished harder
     const par = getTotalPar(course)
-    const maxTotal = course.holes.length * config.maxStrokes
-    const rawRatio = Math.max(0, Math.min(1, (maxTotal - totalStrokes) / (maxTotal - par)))
-    const accuracy = rawRatio * rawRatio // squared: e.g. 0.8 raw → 0.64 displayed
+    const accuracy = computeAccuracy({
+      totalStrokes, totalPar: par, holes: course.holes.length, maxStrokesPerHole: config.maxStrokes,
+    })
     // Encode as correctAnswers/totalQuestions for the backend
-    const correctAnswers = Math.round(accuracy * 100)
-    const totalQuestions = 100
+    const { correctAnswers, totalQuestions } = encodeAccuracy(accuracy)
     try {
       const result = await completeGame({
         gameId, completionTime: timer, attempts: totalStrokes,
@@ -519,7 +525,7 @@ export default function MiniGolfGamePage() {
 
   // Max strokes auto-advance
   useEffect(() => {
-    if (currentStrokes >= config.maxStrokes && phase === 'aiming') {
+    if (hasReachedMaxStrokes(currentStrokes, config.maxStrokes) && phase === 'aiming') {
       setStrokes(prev => [...prev, currentStrokes])
       const next = currentHoleIndex + 1
       if (next >= course.holes.length) handleGameComplete()
