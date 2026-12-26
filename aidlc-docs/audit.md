@@ -3380,3 +3380,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **Context**: Construction, U1 code generation. apps/mobile, services and packages untouched.
 
 ---
+
+## U2 - Fixed-step wrapper, 120 Hz fix, sand flicker, 2D i18n
+**Timestamp**: 2026-12-26T18:27:50Z
+**User Input**: "U2: fixed-step wrapper, 120 Hz fix, sand flicker, i18n in the 2D page."
+**AI Response**: "Added utils/miniGolfFixedStep.ts (1/60 s accumulator, simulation clock, seeded sand speckles) with 14 tests (accumulator, clock, 60 vs 120 Hz equivalence). MiniGolfGamePage now steps physicsTick on the fixed step and drives windmills from the simulation clock; sand speckles are deterministic; hard-coded English moved to miniGolf.game.* keys in en/es/pt. physicsTick numbers and the score contract unchanged. tsc --noEmit exit 0; vitest run 77 files/1158 tests pass."
+**Context**: Construction, U2 code generation. apps/mobile, services and packages untouched.
+---
