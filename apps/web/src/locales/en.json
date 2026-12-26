@@ -1103,6 +1103,8 @@
     "mediumDesc": "Bumpers, sand traps, water hazards",
     "hardDesc": "Windmills, tight mazes, chaos!",
     "loading": "Setting up the course...",
+    "play3d": "Play in 3D",
+    "play3dHint": "Tilted 3D view with hills. Falls back to 2D if your device cannot run it.",
     "game": {
       "power": "Power:",
       "powerPercent": "Power: {{percent}}%",
@@ -1133,7 +1135,9 @@
       "parName": "Par",
       "bogey": "Bogey",
       "doubleBogey": "Double Bogey",
-      "tripleBogey": "Triple Bogey+"
+      "tripleBogey": "Triple Bogey+",
+      "chaseCam": "Follow ball",
+      "hint3d": "Drag from the ball to aim. Two fingers rotate and zoom."
     }
   },
   "wordPuzzle": {

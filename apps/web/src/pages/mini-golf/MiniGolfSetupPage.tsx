@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { ROUTES } from '@/config/constants'
 import { canStartGame } from '@/api/game'
 import { COURSES, type Difficulty } from '@/utils/miniGolfData'
+import { getCourse3d } from '@/utils/miniGolf3dCourses'
+import { readPlay3d, writePlay3d, VIEW_PARAM } from './miniGolfRollout'
 
 const DIFFICULTIES: Array<{ id: Difficulty; emoji: string; descKey: string; nameKey: string }> = [
   { id: 'easy', emoji: '🟢', descKey: 'miniGolf.easyDesc', nameKey: 'game.easy' },
@@ -15,6 +17,8 @@ export default function MiniGolfSetupPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty | ''>('')
+  const [play3d, setPlay3d] = useState(() => readPlay3d())
+  const toggle3d = (on: boolean) => { setPlay3d(on); writePlay3d(on) }
 
   // Premium gate check
   useEffect(() => {
@@ -34,11 +38,13 @@ export default function MiniGolfSetupPage() {
 
   const handleStart = () => {
     if (selectedDifficulty) {
-      navigate(`${ROUTES.MINI_GOLF_GAME}?difficulty=${selectedDifficulty}`)
+      navigate(`${ROUTES.MINI_GOLF_GAME}?difficulty=${selectedDifficulty}${play3d ? `&${VIEW_PARAM}=3d` : ''}`)
     }
   }
 
-  const selectedCourse = selectedDifficulty ? COURSES.find(c => c.difficulty === selectedDifficulty) : null
+  const selectedCourse = selectedDifficulty
+    ? (play3d ? getCourse3d(selectedDifficulty) : COURSES.find(c => c.difficulty === selectedDifficulty))
+    : null
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-900 via-green-950 to-slate-900 py-8 px-4">
@@ -82,6 +88,19 @@ export default function MiniGolfSetupPage() {
           </div>
         </div>
 
+        {/* 3D toggle (2D stays the default) */}
+        <label className="flex items-start justify-center gap-3 mb-8 text-white cursor-pointer">
+          <input
+            type="checkbox"
+            checked={play3d}
+            onChange={(e) => toggle3d(e.target.checked)}
+            className="mt-1 h-5 w-5 accent-emerald-500"
+          />
+          <span>
+            <span className="block font-bold">{t('miniGolf.play3d')}</span>
+            <span className="block text-sm text-slate-400">{t('miniGolf.play3dHint')}</span>
+          </span>
+        </label>
         {/* Difficulty Selection */}
         <div className="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 md:p-8 mb-8 border border-emerald-500/20">
           <h2 className="text-2xl font-bold text-white mb-6 text-center">

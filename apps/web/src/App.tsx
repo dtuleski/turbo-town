@@ -59,7 +59,7 @@ import BondAndBurnGamePage from './pages/bond-and-burn/BondAndBurnGamePage'
 import TrafficLabSetupPage from './pages/traffic-lab/TrafficLabSetupPage'
 import TrafficLabGamePage from './pages/traffic-lab/TrafficLabGamePage'
 import MiniGolfSetupPage from './pages/mini-golf/MiniGolfSetupPage'
-import MiniGolfGamePage from './pages/mini-golf/MiniGolfGamePage'
+import MiniGolfRoute from './pages/mini-golf/MiniGolfRoute'
 import CircuitBuilderSetupPage from './pages/circuit-builder/CircuitBuilderSetupPage'
 import CircuitBuilderGamePage from './pages/circuit-builder/CircuitBuilderGamePage'
 import CircuitBuilderSandboxPage from './pages/circuit-builder/CircuitBuilderSandboxPage'
@@ -162,7 +162,7 @@ function App() {
           <Route path={ROUTES.TRAFFIC_LAB_SETUP} element={<TrafficLabSetupPage />} />
           <Route path={ROUTES.TRAFFIC_LAB_GAME} element={<TrafficLabGamePage />} />
           <Route path={ROUTES.MINI_GOLF_SETUP} element={<MiniGolfSetupPage />} />
-          <Route path={ROUTES.MINI_GOLF_GAME} element={<MiniGolfGamePage />} />
+          <Route path={ROUTES.MINI_GOLF_GAME} element={<MiniGolfRoute />} />
           <Route path={ROUTES.CIRCUIT_BUILDER_SETUP} element={<CircuitBuilderSetupPage />} />
           <Route path={ROUTES.CIRCUIT_BUILDER_GAME} element={<CircuitBuilderGamePage />} />
           <Route path={ROUTES.CIRCUIT_BUILDER_SANDBOX} element={<CircuitBuilderSandboxPage />} />

@@ -3425,3 +3425,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 
 ---
 
+
+## U7: 3D game page and flow
+**Timestamp**: 2026-12-26T19:01:12Z
+**User Input**: "U7: 3D game page and flow ... Build the 3D Mini Golf page wiring U2, U3, U4, U5, U6 (workflow step instruction; see original request: I accept your recommendations)"
+**AI Response**: Added MiniGolf3DPage (lazy, refs for ball/phase, no per-frame state), MiniGolfRoute (CopyCraft boundary + WebGL2 probe, 2D fallback), setup toggle (localStorage miniGolf.play3d, adds view=3d param; Quest Map and Daily links unchanged), miniGolf locale keys en/es/pt, rollout tests. Ran in apps/web: tsc --noEmit exit 0; vitest 82 files/1226 tests pass; npm run build ok, MiniGolf3DPage chunk 21.39 kB, three.js in shared gesture chunk (544.54 kB) and absent from entry chunk (index 1,896.11 kB vs 1,886.02 kB at U0). No WebGL run.
+**Context**: Construction, U7
+
+---

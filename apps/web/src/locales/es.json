@@ -1101,6 +1101,8 @@
     "mediumDesc": "Obstáculos, arena y agua",
     "hardDesc": "¡Molinos, laberintos, caos!",
     "loading": "Preparando el campo...",
+    "play3d": "Jugar en 3D",
+    "play3dHint": "Vista 3D inclinada con colinas. Vuelve al 2D si tu dispositivo no lo admite.",
     "game": {
       "power": "Potencia:",
       "powerPercent": "Potencia: {{percent}}%",
@@ -1131,7 +1133,9 @@
       "parName": "Par",
       "bogey": "Bogey",
       "doubleBogey": "Doble Bogey",
-      "tripleBogey": "Triple Bogey+"
+      "tripleBogey": "Triple Bogey+",
+      "chaseCam": "Seguir pelota",
+      "hint3d": "Arrastra desde la pelota para apuntar. Dos dedos giran y hacen zoom."
     }
   },
   "wordPuzzle": {

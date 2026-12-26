@@ -1101,6 +1101,8 @@
     "mediumDesc": "Obstáculos, areia e água",
     "hardDesc": "Moinhos, labirintos, caos!",
     "loading": "Preparando o campo...",
+    "play3d": "Jogar em 3D",
+    "play3dHint": "Visão 3D inclinada com colinas. Volta ao 2D se o seu dispositivo não suportar.",
     "game": {
       "power": "Força:",
       "powerPercent": "Força: {{percent}}%",
@@ -1131,7 +1133,9 @@
       "parName": "Par",
       "bogey": "Bogey",
       "doubleBogey": "Duplo Bogey",
-      "tripleBogey": "Triplo Bogey+"
+      "tripleBogey": "Triplo Bogey+",
+      "chaseCam": "Seguir bola",
+      "hint3d": "Arraste a partir da bola para mirar. Dois dedos giram e dão zoom."
     }
   },
   "wordPuzzle": {
