@@ -3409,3 +3409,10 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: Added apps/web/src/utils/miniGolf3dCourses.ts (COURSES_3D: meadow-hills 3 holes par 2/2/3 = 7, seaside-valleys 4 holes par 3/3/4/3 = 13, castle-heights 3 holes par 4/4/5 = 13; getCourse3d; maxStrokes3d reads the 2D DIFFICULTY_CONFIGS so 8/7/6 cannot drift; maxTime 40/50/60 s untouched). Easy: one dome or ramp. Medium: valleys with walls, a windmill, a pond. Hard: domes, ramp and valleys with sand, water, windmills. Added __tests__/miniGolf3dCourses.test.ts (25 tests): tables, fresh ids, hills only in 3D holes, ball/cup in bounds, cup on flat ground, and a beam search over fixed-step hillTick shots (6 powers, 6 degree angle steps, 2 degrees on the last stroke, calm weather) that sinks every hole within par. tsc --noEmit exit 0; vitest run 79 files/1203 tests pass. Mobile proof: nothing under apps/mobile changed (git status clean); export_physics_data.mjs does not mention the new file and imports only miniGolfData/miniGolfPhysics, which do not import it. The generator itself did not run directly on Windows (absolute-path import error, same as before U3), so no regenerate diff was produced this time.
 **Context**: Construction, U4 code generation.
 ---
+## U5 3D scene builder
+**Timestamp**: 2026-12-26T18:49:33Z
+**User Input**: "U5: 3D scene builder (workflow instruction)"
+**AI Response**: Added apps/web/src/games/minigolf3d/scene (geometry.ts pure helpers, textures.ts procedural pixels, buildScene.ts Three.js scene with dispose) and 7 tests. Ran in apps/web: tsc --noEmit exit 0; vitest run 80 files/1210 tests pass (was 79/1203).
+**Context**: Construction, unit U5. Not run in a real WebGL context; visual check is for U7.
+
+---
