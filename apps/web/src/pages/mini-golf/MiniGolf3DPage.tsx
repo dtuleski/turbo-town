@@ -5,8 +5,9 @@ import { ROUTES } from '@/config/constants'
 import { startGame, completeGame } from '@/api/game'
 import ScoreBreakdownModal from '@/components/game/ScoreBreakdownModal'
 import { type Difficulty, difficultyToNumber } from '@/utils/miniGolfData'
-import { type BallState, type EnvironmentConditions, generateEnvironment, isBallMoving } from '@/utils/miniGolfPhysics'
-import { hillTick, type HillHole } from '@/utils/miniGolfHills'
+import { type BallState, type EnvironmentConditions, generateEnvironment } from '@/utils/miniGolfPhysics'
+import { type HillHole } from '@/utils/miniGolfHills'
+import { stepRolling } from '@/utils/miniGolfRollGuard'
 import { getCourse3d, maxStrokes3d } from '@/utils/miniGolf3dCourses'
 import { addStroke, applyWaterPenalty, hasReachedMaxStrokes, computeAccuracy, encodeAccuracy } from '@/utils/miniGolfRound'
 import { createFixedStepper } from '@/utils/miniGolfFixedStep'
@@ -67,6 +68,8 @@ export default function MiniGolf3DPage() {
   const ballRef = useRef<BallState>(freshBall(course.holes[0]))
   const envRef = useRef(env)
   const holeRef = useRef(0)
+  const restRef = useRef({ x: 0, y: 0 })
+  const rollTicksRef = useRef(0)
   const holeStrokesRef = useRef(0)
   const totalStrokesRef = useRef(0)
   const listRef = useRef<number[]>([])
@@ -180,6 +183,8 @@ export default function MiniGolf3DPage() {
       failedRef.current = true; setFailed(true); return
     }
     ballRef.current = freshBall(hole)
+    restRef.current = { x: hole.ball.x, y: hole.ball.y }
+    rollTicksRef.current = 0
     stepperRef.current.reset()
     emitterRef.current = quality.particles ? createBurstEmitter(sc.scene) : null
     const rig = createCameraRig(sc.camera, hole, { reducedMotion: reduced })
@@ -197,6 +202,8 @@ export default function MiniGolf3DPage() {
         overlay.update(null, worldOf())
         unlockAudio(); playAudio('place')
         rig.resetInspect()
+        restRef.current = { x: ballRef.current.pos.x, y: ballRef.current.pos.y }
+        rollTicksRef.current = 0
         ballRef.current = { ...ballRef.current, vel }
         setStrokes(addStroke(holeStrokesRef.current), addStroke(totalStrokesRef.current))
         setPhase('rolling')
@@ -222,8 +229,10 @@ export default function MiniGolf3DPage() {
       let finished = false
       stepperRef.current.advance(dt, simTime => {
         if (!rolling || finished) return false
-        ballRef.current = hillTick(ballRef.current, hole, simTime, envRef.current)
-        if (ballRef.current.sunk || !isBallMoving(ballRef.current)) finished = true
+        // Watchdog: after 15 s of simulated rolling the ball is forced to rest (see miniGolfRollGuard)
+        const r = stepRolling(ballRef.current, hole, simTime, envRef.current, rollTicksRef.current++, restRef.current)
+        ballRef.current = r.ball
+        finished = r.finished
         return !finished
       })
       const b = ballRef.current
