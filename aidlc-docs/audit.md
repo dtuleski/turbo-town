@@ -3439,3 +3439,11 @@ forget the pricing-better code recovery. Focus on this new game. Be as autonomou
 **AI Response**: Reused the existing audio service and presentation sound preference (cues: place for the putt, fusePop for water, celebration for sink; sound toggle button reuses circuitBuilder.audio keys). Added pooled particle bursts (scene/particles.ts), a quality profile (scene/quality.ts: no shadows and pixel ratio 1 on 4 or fewer cores or 2 GB or less memory, no particles under reduced motion) and pixelRatioCap in buildScene. Wrote minigolf3d-build-and-test-instructions.md, minigolf3d-build-and-test-results.md, minigolf3d-flutter-follow-up.md. Ran in apps/web: tsc --noEmit exit 0; vitest 83 files/1231 tests pass (baseline 73/1126); npm run build ok, entry 1,896.12 kB, MiniGolf3DPage 23.74 kB. Flutter/Dart tests did not run (not installed, must not be installed). No browser run.
 **Context**: Construction, U8
 ---
+
+## Bug report: 3D Mini Golf settle
+**Timestamp**: 2026-12-27T11:41:21Z
+**User Input**: "the ball fell on this whole and it keeps moving left and right, so the game never resumes"
+**AI Response**: Branch fix/minigolf-3d-settle created from origin/main to investigate and fix.
+**Context**: Bug report on 3D Mini Golf live on dashden.app
+
+---
