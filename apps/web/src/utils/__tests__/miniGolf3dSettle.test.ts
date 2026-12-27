@@ -4,8 +4,8 @@
 // while still catching a ball that never stops. The page watchdog (15 s) fires before a real player waits 20 s.
 import { describe, it, expect } from 'vitest'
 import { PHYSICS } from '../miniGolfData'
-import { type BallState, type EnvironmentConditions, isBallMoving, distance } from '../miniGolfPhysics'
-import { hillTick, type HillHole } from '../miniGolfHills'
+import { type BallState, type EnvironmentConditions, distance } from '../miniGolfPhysics'
+import { hillTick, isHillBallMoving, type HillHole } from '../miniGolfHills'
 import { COURSES_3D } from '../miniGolf3dCourses'
 import { FIXED_STEP_MS } from '../miniGolfFixedStep'
 
@@ -70,7 +70,7 @@ function settleTicks(ball: BallState, hole: HillHole, env: EnvironmentConditions
   let b = ball
   for (let n = 1; n <= MAX_TICKS; n++) {
     b = hillTick(b, hole, n * FIXED_STEP_MS, env)
-    if (b.sunk || !isBallMoving(b)) return n
+    if (b.sunk || !isHillBallMoving(b)) return n
   }
   return null
 }
@@ -99,8 +99,8 @@ describe('3D courses: every ball comes to rest', () => {
     const hole = holes.find(h => h.id === 'valleys-twin')!
     const v = hole.hills![0]
     let b = at(v.x + 20, v.y)
-    for (let n = 1; n <= MAX_TICKS && (n === 1 || isBallMoving(b)); n++) b = hillTick(b, hole, n * FIXED_STEP_MS, calm)
-    expect(isBallMoving(b)).toBe(false)
+    for (let n = 1; n <= MAX_TICKS && (n === 1 || isHillBallMoving(b)); n++) b = hillTick(b, hole, n * FIXED_STEP_MS, calm)
+    expect(isHillBallMoving(b)).toBe(false)
     expect(distance(b.pos, { x: v.x, y: v.y })).toBeLessThan(5)
   })
 })

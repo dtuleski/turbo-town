@@ -1,10 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { type Hole, PHYSICS, COURSES } from '../miniGolfData'
-import { type BallState, type EnvironmentConditions, physicsTick, isBallMoving, length } from '../miniGolfPhysics'
+import { type BallState, type EnvironmentConditions, physicsTick, length } from '../miniGolfPhysics'
 import {
   type Hill,
   type HillHole,
-  HILL_CREEP_SPEED,
   HILL_FLAT_SLOPE,
   HILL_MAX_SPEED,
   heightAt,
@@ -13,6 +12,7 @@ import {
   ballHeightAt,
   isCupFlat,
   hillTick,
+  isHillBallMoving,
 } from '../miniGolfHills'
 
 const calm: EnvironmentConditions = { windSpeed: 0, windDirection: 0, temperature: 20, altitude: 0 }
@@ -97,19 +97,19 @@ describe('no rest on a slope', () => {
   it('a ball at rest on a steep slope starts creeping downhill', () => {
     const s = hillTick(ball(340, 300), room([dome]), 0, calm)
     expect(s.vel.x).toBeGreaterThan(0)
-    expect(length(s.vel)).toBeCloseTo(HILL_CREEP_SPEED)
-    expect(isBallMoving(s)).toBe(true)
+    expect(length(s.vel)).toBeLessThan(PHYSICS.MIN_VELOCITY)
+    expect(isHillBallMoving(s)).toBe(true)
   })
   it('a ball rolling off a dome only stops on flat ground', () => {
     const hole = room([dome])
     const s = run(ball(330, 310, 0.5, 0.2), hole, 1500)
-    expect(isBallMoving(s)).toBe(false)
+    expect(isHillBallMoving(s)).toBe(false)
     expect(length(slopeAt(hole.hills, s.pos.x, s.pos.y))).toBeLessThan(HILL_FLAT_SLOPE)
   })
   it('a ball in a valley settles near the bottom', () => {
     const hole = room([valley])
     const s = run(ball(350, 300, 0, 1), hole, 3000)
-    expect(isBallMoving(s)).toBe(false)
+    expect(isHillBallMoving(s)).toBe(false)
     expect(length(slopeAt(hole.hills, s.pos.x, s.pos.y))).toBeLessThan(HILL_FLAT_SLOPE)
     expect(Math.hypot(s.pos.x - 300, s.pos.y - 300)).toBeLessThan(40)
   })
